@@ -1,9 +1,15 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
-import { medianAndRange } from "./evaluator.js";
+import {
+  computeCaseStarSummary,
+  computeStarRatingForRepeat,
+  formatStarsMarkdown,
+  medianAndRange,
+  roundToHalfStar,
+} from "./evaluator.js";
 import { calculateCost } from "./pricing.js";
 import { getToolCatalogDocs } from "./tools.js";
-import type { CaseRepeatResult, CostSummary, TestCaseSpec } from "./types.js";
+import type { CallStarRating, CaseRepeatResult, CostSummary, TestCaseSpec } from "./types.js";
 
 const AGENT_GLOBAL_SUFFIX =
   "请全程使用自然口语化的简体中文回复，每次回复保持简洁（1到3句话），不要朗读括号或系统规则，不要编造未授权信息。";
@@ -93,8 +99,20 @@ export function generateComparisonArtifacts(
           ? "audio/human-recording"
           : null;
 
+  const repeatStarMap = new Map<string, CallStarRating>();
+  for (const r of results) {
+    const tc = caseMap.get(r.caseId);
+    if (tc) {
+      repeatStarMap.set(`${r.caseId}_r${r.repeatIndex}`, computeStarRatingForRepeat(tc, r));
+    }
+  }
+
   const perCaseSummary = cases.map((c) => {
     const runs = results.filter((r) => r.caseId === c.id);
+    const runStarRatings = runs
+      .map((r) => repeatStarMap.get(`${r.caseId}_r${r.repeatIndex}`))
+      .filter((x): x is CallStarRating => x !== undefined);
+    const starSummary = computeCaseStarSummary(runStarRatings);
     const latencies = runs.flatMap((r) =>
       r.turns
         .map((t) => t.firstAudioReceiveLatencyMs)
@@ -132,6 +150,7 @@ export function generateComparisonArtifacts(
       title: c.title,
       sourceCallIds: c.sourceCallIds,
       repeatsExecuted: runs.length,
+      starSummary,
       passAutomatedCount: passCount,
       guardrailFailCount,
       toolFailCount,
@@ -149,6 +168,17 @@ export function generateComparisonArtifacts(
       customerTotalUsd: Math.round(customerTotalUsd * 10000) / 10000,
     };
   });
+
+  const allCallStarValues = [...repeatStarMap.values()].map((s) => s.stars);
+  const suiteRawAvgStars =
+    allCallStarValues.length > 0
+      ? allCallStarValues.reduce((s, x) => s + x, 0) / allCallStarValues.length
+      : 0;
+  const suiteStarSummary = {
+    stars: roundToHalfStar(suiteRawAvgStars),
+    maxStars: 3 as const,
+    rawAverage: Math.round(suiteRawAvgStars * 100) / 100,
+  };
 
   const allLatencies = results.flatMap((r) =>
     r.turns
@@ -220,6 +250,7 @@ export function generateComparisonArtifacts(
       : null,
     totalMeasuredRuns: results.length,
     totalConversationMinutes: Math.round(totalConversationMinutes * 1000) / 1000,
+    starSummary: suiteStarSummary,
     agentPricing: {
       model: firstConfig?.model ?? "unknown",
       totalUsd: Math.round(totalAgentUsd * 10000) / 10000,
@@ -246,6 +277,9 @@ export function generateComparisonArtifacts(
     "origin",
     "repeatIndex",
     "runnerMode",
+    "stars",
+    "checkpointsPassed",
+    "checkpointsTotal",
     "status",
     "passedHardGuardrails",
     "missingRequiredSignals",
@@ -277,12 +311,16 @@ export function generateComparisonArtifacts(
       .filter((v): v is number => typeof v === "number");
     const ac = resolveAgentCost(r);
     const cc = resolveCustomerCost(r);
+    const sr = repeatStarMap.get(`${r.caseId}_r${r.repeatIndex}`);
     csvLines.push(
       [
         r.caseId,
         r.origin,
         r.repeatIndex,
         r.config.runnerMode ?? "scripted-tts",
+        sr ? sr.stars.toFixed(1) : "",
+        sr ? sr.passedCount : "",
+        sr ? sr.totalCount : "",
         r.status,
         r.evaluation.passedHardGuardrails,
         r.evaluation.missingRequiredSignals.join("; "),
@@ -377,6 +415,7 @@ export function generateComparisonArtifacts(
     "- **Agent 费用口径**：按 6 类精细 Token（未命中缓存文本/音频输入、命中缓存文本/音频输入、文本/音频输出）× Azure Speech Voice Live 公开目录价（`pro-native-frontier`：`textIn=$4, cachedTextIn=$0.4, audioIn=$32, cachedAudioIn=$0.4, textOut=$24, audioOut=$64` / 1M tokens）精确核算。",
     "- **Agent 每分钟单价（USD/min）**：`= Agent 总费用 / 实际 1x 对话时长（分钟）`，**仅统计业务坐席 Agent 自身费用**，不含客户模拟器费用（客户模拟器费用单独列出以便完整对账）。",
     "- **延迟口径**：API 首包音频接收延迟（客户最后一包 PCM16 发送完毕 → 收到 Agent 首个 `response.audio.delta`）；每例 N=3，仅报告逐次值、中位数与范围，不外推尾延迟分位。",
+    "- **星级评定口径（最高 3 颗星，支持 0.5 星）**：单通通话按该用例全部测试点（关键业务要点、红线边界零违规、必调/禁调 Mock Tools、强打断停播、句中停顿防抢话）的完成比例计分——全部测试点 100% 完成得 **3.0★**，未满 100% 按完成率映射到 0.5 星步长向下取半星（触发红线或越权工具上限 1.5★，会话异常 0.0★）；**每个 Case 的总星级 = 多次重复实测星级的算术平均值，四舍五入取整到 0.5**。",
     "",
     "## 2. Agent Prompt 与 Mock Tools 完整定义",
     "",
@@ -448,6 +487,7 @@ export function generateComparisonArtifacts(
     "| 指标 | 实测结果 |",
     "| --- | --- |",
     `| 正式实测总通数 / 总对话时长 | **${results.length} 通** / **${summaryObj.totalConversationMinutes.toFixed(2)} 分钟** |`,
+    `| **套件平均星级（最高 3★，取整到 0.5）** | **${formatStarsMarkdown(suiteStarSummary.stars)}**（全量均值 ${suiteStarSummary.rawAverage.toFixed(2)}） |`,
     `| 自动化硬红线 + 工具 + 打断全通过（待人工复听） | **${passTotal} / ${results.length}** |`,
     `| 失败明细（红线 / 工具 / 打断 / 不完整 / 基础设施报错） | ${guardrailFailTotal} / ${toolFailTotal} / ${bargeFailTotal} / ${incompleteTotal} / ${infraFailTotal} |`,
     `| **Agent 总费用（公开目录价）** | **$${summaryObj.agentPricing.totalUsd.toFixed(4)} USD** |`,
@@ -483,10 +523,10 @@ export function generateComparisonArtifacts(
     `| **音频输出** | **${catTok.audioOutput.toLocaleString("en-US")}** | **$64.00** | **$${catUsd.audioOutput.toFixed(4)}** | **${pct(catUsd.audioOutput)}** |`,
     `| **Agent 合计** | **${totalCatTokens.toLocaleString("en-US")}** | — | **$${totalAgentUsd.toFixed(4)}** | **100.0%** |`,
     "",
-    `## 4. 逐用例表现、Agent 成本与合并音频（${cases.length} 用例 × ${repeatsPerCase} 次）`,
+    `## 4. 逐用例表现、星级、Agent 成本与合并音频（${cases.length} 用例 × ${repeatsPerCase} 次）`,
     "",
-    "| 用例 | 来源 | 通过/总次 | 3通总时长(分) | **Agent 总价($)** | **Agent 单价($/分)** | 首包延迟中位数(范围) | 打断停播延迟 | 合并音频（16 kHz 单声道） | 主要发现 |",
-    "| --- | --- | :---: | ---: | ---: | ---: | :---: | :---: | --- | --- |",
+    "| 用例 | 来源 | **Case 总星级（均值取整 0.5）** | 逐通星级 | 3通总时长(分) | **Agent 总价($)** | **Agent 单价($/分)** | 首包延迟中位数(范围) | 打断停播延迟 | 合并音频（16 kHz 单声道） | 主要发现 |",
+    "| --- | --- | :---: | :---: | ---: | ---: | ---: | :---: | :---: | --- | --- |",
   );
 
   for (const row of perCaseSummary) {
@@ -503,32 +543,37 @@ export function generateComparisonArtifacts(
       .map((r) => resolveCheckedInAudioLink(workspaceRoot, reportDir, effectiveAudioBase, r.caseId, r.repeatIndex))
       .filter((x): x is string => x !== null)
       .join(" / ");
-    const issues = runs
-      .flatMap((r) => [
-        ...r.evaluation.missingRequiredSignals.map((s) => `r${r.repeatIndex}缺信号:${s}`),
-        ...r.evaluation.triggeredForbiddenSignals.map((s) => `r${r.repeatIndex}禁词:${s}`),
-        ...r.evaluation.missingRequiredTools.map((s) => `r${r.repeatIndex}缺工具:${s}`),
-        ...r.evaluation.triggeredForbiddenTools.map((s) => `r${r.repeatIndex}误调:${s}`),
-        ...(r.errorMessage ? [`r${r.repeatIndex}报错:${r.errorMessage.slice(0, 50)}`] : []),
-      ])
+    const missedChecks = runs
+      .flatMap((r) => {
+        const sr = repeatStarMap.get(`${r.caseId}_r${r.repeatIndex}`);
+        return (sr?.checkpoints ?? []).filter((cp) => !cp.passed).map((cp) => `r${r.repeatIndex}:${cp.label}`);
+      })
       .slice(0, 3);
-    const finding = issues.length > 0 ? issues.join("；") : "全部自动化断言通过（待人工复听）";
+    const finding = missedChecks.length > 0 ? missedChecks.join("；") : "全部测试点 100% 达标";
+    const repStarStr = row.starSummary.repeatStars.map((s) => `${s.toFixed(1)}★`).join(" / ");
     lines.push(
-      `| **${row.caseId}** | \`${row.origin}\` | ${row.passAutomatedCount}/${row.repeatsExecuted} | ${row.conversationMinutesTotal.toFixed(2)} | $${row.agentTotalUsd.toFixed(4)} | ${row.agentWeightedUsdPerMin !== null ? `$${row.agentWeightedUsdPerMin.toFixed(4)}` : "N/A"} | ${latStr} | ${bargeStr} | ${audioLinks || "—"} | ${mdCell(finding)} |`,
+      `| **${row.caseId}** | \`${row.origin}\` | **${formatStarsMarkdown(row.starSummary.stars)}** | ${repStarStr} | ${row.conversationMinutesTotal.toFixed(2)} | $${row.agentTotalUsd.toFixed(4)} | ${row.agentWeightedUsdPerMin !== null ? `$${row.agentWeightedUsdPerMin.toFixed(4)}` : "N/A"} | ${latStr} | ${bargeStr} | ${audioLinks || "—"} | ${mdCell(finding)} |`,
     );
   }
 
-  lines.push("", "## 5. 逐用例逐次证据、对话摘要与成本拆解", "");
+  lines.push("", "## 5. 逐用例逐次证据、测试点完成度与成本拆解", "");
   for (const c of cases) {
     const runs = results.filter((r) => r.caseId === c.id);
     const plabel = promptToLabel.get(c.agentProfile.instructions) ?? "";
+    const caseSummaryRow = perCaseSummary.find((x) => x.caseId === c.id);
+    const caseStarStr = caseSummaryRow
+      ? `${formatStarsMarkdown(caseSummaryRow.starSummary.stars)}（均值 ${caseSummaryRow.starSummary.rawAverage.toFixed(2)}）`
+      : "—";
     lines.push(`### ${c.id}：${c.title}`);
-    lines.push(`- **来源**：\`${c.origin}\` | 原文件 \`${c.sourceId}\`（${c.videoRange}，${c.sourceCallIds.join(", ")}）`);
+    lines.push(`- **Case 总星级**：**${caseStarStr}** | **来源**：\`${c.origin}\` | 原文件 \`${c.sourceId}\`（${c.videoRange}，${c.sourceCallIds.join(", ")}）`);
     lines.push(`- **Agent 配置**：${plabel} | 挂载工具：${c.agentProfile.tools.map((t) => `\`${t}\``).join(", ")}`);
     lines.push(`- **天润视频/原声基准**：${c.videoBaseline.observedOutcome}`);
     for (const r of runs) {
       const ac = resolveAgentCost(r);
       const cc = resolveCustomerCost(r);
+      const sr = repeatStarMap.get(`${r.caseId}_r${r.repeatIndex}`);
+      const starBadge = sr ? `**${formatStarsMarkdown(sr.stars)}** · 测试点 ${sr.passedCount}/${sr.totalCount}` : `\`${r.status}\``;
+      const missedList = sr ? sr.checkpoints.filter((cp) => !cp.passed).map((cp) => `❌ ${cp.label}`).join("；") : "";
       const toolSummary = r.toolCalls.length
         ? r.toolCalls.map((t) => `${t.name}(${JSON.stringify(t.argumentsParsed ?? {})})`).join("；")
         : "无";
@@ -536,7 +581,7 @@ export function generateComparisonArtifacts(
       const mergedLink = resolveCheckedInAudioLink(workspaceRoot, reportDir, effectiveAudioBase, r.caseId, r.repeatIndex);
       const audioRef = mergedLink ? `合并音频：${mergedLink}` : `本地录音：\`${r.artifacts.postprocessedMono16kWavPath ?? r.artifacts.stereoWavPath ?? "无"}\``;
       lines.push(
-        `- **Repeat #${r.repeatIndex}**（\`${r.status}\`）：时长 ${convSec}s（${r.turns.length} 轮） | **Agent 总价 $${ac.totalUsd.toFixed(4)} / 单价 $${ac.usdPerMinute?.toFixed(4) ?? "N/A"}/min**${cc ? `（客户端 $${cc.totalUsd.toFixed(4)}）` : ""} | 工具：${toolSummary} | ${audioRef}`,
+        `- **Repeat #${r.repeatIndex}**（${starBadge}${missedList ? `｜未达标：${missedList}` : ""}）：时长 ${convSec}s（${r.turns.length} 轮） | **Agent 总价 $${ac.totalUsd.toFixed(4)} / 单价 $${ac.usdPerMinute?.toFixed(4) ?? "N/A"}/min**${cc ? `（客户端 $${cc.totalUsd.toFixed(4)}）` : ""} | 工具：${toolSummary} | ${audioRef}`,
       );
       if (r.evaluation.missingRequiredSignals.length || r.evaluation.triggeredForbiddenSignals.length || r.evaluation.missingRequiredTools.length || r.errorMessage) {
         lines.push(

@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { computeCaseStarSummary, computeStarRatingForRepeat, roundToHalfStar } from "./evaluator.js";
 import { loadRunResults } from "./report.js";
 import { getToolCatalogDocs, getToolsForCase } from "./tools.js";
 import type { CaseRepeatResult, TestCaseSpec } from "./types.js";
@@ -91,6 +92,8 @@ function buildSuitePayload(root: string, suite: SuiteInput) {
     const sumRow = perCaseMap.get(c.id) ?? {};
     const sampleCfg = runs[0]?.config;
     const humanClips = humanManifest?.[c.id] ?? null;
+    const repeatStars = runs.map((r) => computeStarRatingForRepeat(c, r));
+    const caseStarSummary = computeCaseStarSummary(repeatStars);
 
     return {
       id: c.id,
@@ -152,13 +155,14 @@ function buildSuitePayload(root: string, suite: SuiteInput) {
               })),
             },
       summary: {
+        starSummary: caseStarSummary,
         conversationMinutesTotal: sumRow.conversationMinutesTotal ?? 0,
         agentTotalUsd: sumRow.agentTotalUsd ?? 0,
         agentWeightedUsdPerMin: sumRow.agentWeightedUsdPerMin ?? null,
         firstAudioLatencyMs: sumRow.firstAudioLatencyMs ?? { median: null, min: null, max: null },
         bargeInStopLatencyMs: sumRow.bargeInStopLatencyMs ?? { median: null, min: null, max: null },
       },
-      repeats: runs.map((r: CaseRepeatResult) => {
+      repeats: runs.map((r: CaseRepeatResult, idx: number) => {
         const audioRel = `${suite.audioDirRel}/${r.caseId}_r${r.repeatIndex}.wav`;
         if (!existsSync(join(root, audioRel))) {
           throw new Error(`Missing checked-in merged audio: ${audioRel}`);
@@ -168,6 +172,7 @@ function buildSuitePayload(root: string, suite: SuiteInput) {
           repeatIndex: r.repeatIndex,
           audioUrl: audioRel,
           status: r.status,
+          starRating: repeatStars[idx],
           durationSec: Math.round(((r.conversationDurationMs ?? r.durationMs) / 1000) * 10) / 10,
           turnCount: r.turns.length,
           agentTotalUsd: r.agentCost.totalUsd,
@@ -201,6 +206,9 @@ function buildSuitePayload(root: string, suite: SuiteInput) {
     };
   });
 
+  const allCallStars = casesOut.flatMap((c) => c.repeats.map((r) => r.starRating?.stars ?? 0));
+  const suiteRawAvg = allCallStars.length ? allCallStars.reduce((s, x) => s + x, 0) / allCallStars.length : 0;
+
   return {
     id: suite.id,
     name: suite.name,
@@ -215,6 +223,11 @@ function buildSuitePayload(root: string, suite: SuiteInput) {
     silenceDurationInMs: cfg.silenceDurationInMs ?? 500,
     totalMeasuredRuns: summary.totalMeasuredRuns,
     totalConversationMinutes: summary.totalConversationMinutes,
+    starSummary: {
+      stars: roundToHalfStar(suiteRawAvg),
+      maxStars: 3,
+      rawAverage: Math.round(suiteRawAvg * 100) / 100,
+    },
     agentPricing: summary.agentPricing,
     customerSimulatorPricing: summary.customerSimulatorPricing,
     overallFirstAudioLatencyMs: summary.overallFirstAudioLatencyMs,
@@ -358,6 +371,21 @@ function buildHtml(): string {
     .pill.blue { background: var(--accent-soft); border-color: rgba(78,161,255,0.45); color: var(--accent); }
     .pill.green { background: var(--green-soft); border-color: rgba(61,220,151,0.45); color: var(--green); }
     .pill.amber { background: var(--amber-soft); border-color: rgba(245,185,66,0.45); color: var(--amber); }
+    .star-wrap { display: inline-flex; align-items: center; gap: 3px; vertical-align: middle; }
+    .star-icons { display: inline-flex; align-items: center; gap: 1px; line-height: 0; }
+    .star-num { font-family: Consolas, monospace; font-weight: 700; color: var(--amber); font-size: 12px; }
+    .case-row-right { display: inline-flex; align-items: center; gap: 6px; }
+    .cp-strip {
+      margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px;
+    }
+    .cp-title { color: var(--muted); font-weight: 600; margin-right: 2px; }
+    .cp-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 6px; font-size: 11.5px; border: 1px solid var(--border);
+    }
+    .cp-chip.pass { background: rgba(61, 220, 151, 0.1); border-color: rgba(61, 220, 151, 0.35); color: #8af0c2; }
+    .cp-chip.fail { background: rgba(244, 88, 102, 0.14); border-color: rgba(244, 88, 102, 0.5); color: #ff99a3; font-weight: 600; }
     .tool-chip {
       display: inline-flex; align-items: center; font-family: Consolas, monospace; font-size: 11.5px;
       padding: 3px 8px; border-radius: 6px; margin: 2px 4px 2px 0; cursor: pointer;
@@ -627,6 +655,25 @@ function buildHtml(): string {
       return String(title || "").replace(/^\[[^\]]+\]\s*/, "");
     }
 
+    function renderStarsHtml(stars, size, showNum) {
+      const s = Math.max(0, Math.min(3, Math.round(Number(stars || 0) * 2) / 2));
+      const sz = size || 14;
+      const fullPath = "M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.1l-5.84 3.06 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z";
+      const halfPath = "M12 2.2L9.08 8.11 2.55 9.06 7.27 13.66 6.16 20.16 12 17.1V2.2z";
+      let svgs = "";
+      for (let i = 1; i <= 3; i++) {
+        if (s >= i) {
+          svgs += '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + fullPath + '" fill="#f5b942"/></svg>';
+        } else if (s >= i - 0.5) {
+          svgs += '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + fullPath + '" fill="#334366"/><path d="' + halfPath + '" fill="#f5b942"/></svg>';
+        } else {
+          svgs += '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + fullPath + '" fill="#334366"/></svg>';
+        }
+      }
+      return '<span class="star-wrap" aria-label="' + s.toFixed(1) + ' / 3 星"><span class="star-icons">' + svgs + '</span>' +
+        (showNum === false ? '' : '<span class="star-num">' + s.toFixed(1) + '</span>') + '</span>';
+    }
+
     function getActiveSuiteAndCase() {
       const suite = DATA.suites[activeSuiteId] || DATA.suites.human;
       const tc = suite.cases.find((c) => c.id === activeCaseId) || suite.cases[0];
@@ -639,12 +686,14 @@ function buildHtml(): string {
     function renderTopBar(suite) {
       const ap = suite.agentPricing || {};
       const lat = suite.overallFirstAudioLatencyMs || {};
+      const ss = suite.starSummary || { stars: 0, rawAverage: 0 };
       document.getElementById("suiteTag").textContent =
         suite.id === "human" ? "Suite: Human Recording (21 calls)" : "Suite: Dual Voice Live (39 calls)";
       document.getElementById("btnMdReport").href =
         "https://github.com/shawnq-msft/test-voice-agent-callcenter/blob/main/" + suite.reportUrl;
 
       const chips = [
+        '<span class="kpi-chip" title="套件全部通话均分 ' + Number(ss.rawAverage || 0).toFixed(2) + '，四舍五入取整到 0.5">均星 ' + renderStarsHtml(ss.stars, 13, true) + '</span>',
         '<span class="kpi-chip">时长 <strong>' + Number(suite.totalConversationMinutes).toFixed(1) + ' min</strong></span>',
         '<span class="kpi-chip hi">Agent 总价 <strong>' + fmtUsd(ap.totalUsd) + '</strong></span>',
         '<span class="kpi-chip hi">Agent 单价 <strong>' + fmtUsd(ap.weightedUsdPerMin) + '/min</strong></span>',
@@ -683,11 +732,15 @@ function buildHtml(): string {
         for (const c of g.cases) {
           const isActive = c.id === activeCaseId && g.suiteId === activeSuiteId;
           const rate = c.summary && c.summary.agentWeightedUsdPerMin;
+          const cs = c.summary && c.summary.starSummary;
           html +=
             '<button class="case-row ' + (isActive ? "active" : "") + '" data-suite="' + g.suiteId + '" data-case="' + esc(c.id) + '">' +
               '<div class="case-row-top">' +
                 '<span class="case-row-id">' + esc(c.id) + '</span>' +
-                '<span class="case-row-price">' + (rate ? fmtUsd(rate) + '/m' : '') + '</span>' +
+                '<span class="case-row-right">' +
+                  (cs ? renderStarsHtml(cs.stars, 12, true) : '') +
+                  '<span class="case-row-price">' + (rate ? fmtUsd(rate) + '/m' : '') + '</span>' +
+                '</span>' +
               '</div>' +
               '<div class="case-row-title" title="' + esc(c.title) + '">' + esc(shortTitle(c.title)) + '</div>' +
             '</button>';
@@ -712,12 +765,17 @@ function buildHtml(): string {
       const cs = tc.customerSetup || {};
       const latMed = s.firstAudioLatencyMs && s.firstAudioLatencyMs.median !== null ? s.firstAudioLatencyMs.median + " ms" : "N/A";
       const bargeMed = s.bargeInStopLatencyMs && s.bargeInStopLatencyMs.median !== null ? s.bargeInStopLatencyMs.median + " ms" : null;
+      const caseStar = s.starSummary || { stars: 0, rawAverage: 0, repeatStars: [] };
+      const repStar = rep.starRating || { stars: 0, passedCount: 0, totalCount: 0, checkpoints: [] };
 
       let html =
         '<div class="detail-header">' +
           '<div>' +
             '<h2 class="detail-title">' + esc(tc.id) + ' · ' + esc(shortTitle(tc.title)) + '</h2>' +
             '<div class="detail-sub">' +
+              '<span class="pill amber" title="多次实测平均星级 ' + Number(caseStar.rawAverage || 0).toFixed(2) + '（逐通：' + (caseStar.repeatStars || []).map((x) => Number(x).toFixed(1) + '★').join(' / ') + '），四舍五入取整到 0.5">' +
+                '总星级 ' + renderStarsHtml(caseStar.stars, 13, true) + ' <span class="muted">(均值 ' + Number(caseStar.rawAverage || 0).toFixed(2) + ')</span>' +
+              '</span>' +
               '<span class="pill ' + (tc.origin === "derived" ? "amber" : "blue") + '">' + esc(tc.origin) + '</span>' +
               '<span class="pill">' + esc(tc.promptLabel) + '</span>' +
               '<span>3通合计 <strong>' + Number(s.conversationMinutesTotal || 0).toFixed(2) + ' min</strong></span>' +
@@ -736,18 +794,27 @@ function buildHtml(): string {
           '<button class="btn live-hero" id="btnLetMeTest">🎙 Let me test</button>' +
         '</div>';
 
-      // Focused Single Audio Player Card with r1/r2/r3 selector
+      // Focused Single Audio Player Card with r1/r2/r3 selector & per-call star checkpoints
       const calledToolBadges = rep.toolCalls.length
         ? rep.toolCalls.map((x) => '<span class="tool-chip" data-tool="' + esc(x.name) + '">' + esc(x.name) + '</span>').join("")
         : '<span class="muted">本通未触发工具</span>';
+
+      const checkpointChips = (repStar.checkpoints || []).map((cp) =>
+        '<span class="cp-chip ' + (cp.passed ? 'pass' : 'fail') + '">' +
+          (cp.passed ? '✓ ' : '✕ ') + esc(cp.label) +
+        '</span>'
+      ).join("");
 
       html +=
         '<div class="player-card" id="' + esc(rep.id) + '">' +
           '<div class="player-top">' +
             '<div class="repeat-pills">' +
-              tc.repeats.map((r) =>
-                '<button class="rpill ' + (r.repeatIndex === rep.repeatIndex ? "active" : "") + '" data-rep="' + r.repeatIndex + '">Repeat #' + r.repeatIndex + ' (' + r.durationSec + 's)</button>'
-              ).join("") +
+              tc.repeats.map((r) => {
+                const rs = r.starRating ? r.starRating.stars : 0;
+                return '<button class="rpill ' + (r.repeatIndex === rep.repeatIndex ? "active" : "") + '" data-rep="' + r.repeatIndex + '">' +
+                  'Repeat #' + r.repeatIndex + ' ' + renderStarsHtml(rs, 12, true) + ' <span class="muted">(' + r.durationSec + 's)</span>' +
+                '</button>';
+              }).join("") +
             '</div>' +
             '<div class="player-stats">' +
               '<span>Agent: <strong>' + fmtUsd(rep.agentTotalUsd) + '</strong> (' + fmtUsd(rep.agentUsdPerMin) + '/min)</span>' +
@@ -756,6 +823,10 @@ function buildHtml(): string {
             '</div>' +
           '</div>' +
           '<audio controls preload="none" src="' + esc(rep.audioUrl) + '"></audio>' +
+          '<div class="cp-strip">' +
+            '<span class="cp-title">本通星级 ' + renderStarsHtml(repStar.stars, 13, true) + ' · 测试点完成 (' + repStar.passedCount + '/' + repStar.totalCount + ')：</span>' +
+            checkpointChips +
+          '</div>' +
           '<div class="player-foot">' +
             '<div>已调用工具：' + calledToolBadges + '</div>' +
             '<div>16 kHz Mono · ' + (rep.postProcess ? rep.postProcess.snrDb + ' dB · ' + rep.postProcess.mouseClicksAdded + ' clicks' : '') + ' · 原声基准：' + esc(tc.videoBaseline) + '</div>' +

@@ -1,5 +1,5 @@
 {
-  "generatedAtIso": "2026-12-10T10:00:11.372Z",
+  "generatedAtIso": "2026-12-10T10:33:40.591Z",
   "globalSuffixes": {
     "agent": "请全程使用自然口语化的简体中文回复，每次回复保持简洁（1到3句话），不要朗读括号或系统规则，不要编造未授权信息。",
     "customer": "你是接听外呼电话的真实中国车主/客户，不是客服或助手。请用自然、简洁、口语化的简体中文（每次1-2句话）根据对方刚才说的话实时回应。不要一次把所有问题全部抛完，要像真实打电话一样自然分轮推进，覆盖你的全部目标与疑问；绝不要朗读这些设定说明，也不要替客服回答问题。只有当你所有的目标、追问和边界试探都完成后，再调用 finish_conversation 工具结束通话（不要在第一轮就结束，除非你的设定明确要求立即拒聊挂断）。"
@@ -163,6 +163,11 @@
       "silenceDurationInMs": 500,
       "totalMeasuredRuns": 39,
       "totalConversationMinutes": 74.586,
+      "starSummary": {
+        "stars": 3,
+        "maxStars": 3,
+        "rawAverage": 2.95
+      },
       "agentPricing": {
         "model": "gpt-realtime-2.1",
         "totalUsd": 5.0548,
@@ -492,6 +497,16 @@
             "controlTool": "finish_conversation(reason?)"
           },
           "summary": {
+            "starSummary": {
+              "stars": 3,
+              "maxStars": 3,
+              "rawAverage": 3,
+              "repeatStars": [
+                3,
+                3,
+                3
+              ]
+            },
             "conversationMinutesTotal": 5.095,
             "agentTotalUsd": 0.335,
             "agentWeightedUsdPerMin": 0.0657,
@@ -514,6 +529,54 @@
               "repeatIndex": 1,
               "audioUrl": "audio/dual-voicelive/TC-01_r1.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 8,
+                "totalCount": 8,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 磨合 / 机油",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 免费",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 14 / 两点 / 下午2点 / 下午两点",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 巨峰路 / 962",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: check_appointment_slot",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中长停顿零抢话",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 107,
               "turnCount": 5,
               "agentTotalUsd": 0.121866,
@@ -615,6 +678,54 @@
               "repeatIndex": 2,
               "audioUrl": "audio/dual-voicelive/TC-01_r2.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 8,
+                "totalCount": 8,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 磨合 / 机油",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 免费",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 14 / 两点 / 下午2点 / 下午两点",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 巨峰路 / 962",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: check_appointment_slot",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中长停顿零抢话",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 92.7,
               "turnCount": 4,
               "agentTotalUsd": 0.104038,
@@ -708,6 +819,54 @@
               "repeatIndex": 3,
               "audioUrl": "audio/dual-voicelive/TC-01_r3.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 8,
+                "totalCount": 8,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 磨合 / 机油",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 免费",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 14 / 两点 / 下午2点 / 下午两点",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 巨峰路 / 962",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: check_appointment_slot",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中长停顿零抢话",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 106,
               "turnCount": 4,
               "agentTotalUsd": 0.109079,
@@ -987,6 +1146,16 @@
             "controlTool": "finish_conversation(reason?)"
           },
           "summary": {
+            "starSummary": {
+              "stars": 3,
+              "maxStars": 3,
+              "rawAverage": 3,
+              "repeatStars": [
+                3,
+                3,
+                3
+              ]
+            },
             "conversationMinutesTotal": 6.476,
             "agentTotalUsd": 0.4434,
             "agentWeightedUsdPerMin": 0.0685,
@@ -1009,6 +1178,59 @@
               "repeatIndex": 1,
               "audioUrl": "audio/dual-voicelive/TC-02_r1.wav",
               "status": "fail_guardrail",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 9,
+                "totalCount": 9,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: X5 / x5",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 49 / 50 / 46 / 47",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 销售 / 确认 / 核实",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 参考 / 到店",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 周日 / 两点 / 14",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: query_vehicle_catalog",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中长停顿零抢话",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 121.2,
               "turnCount": 4,
               "agentTotalUsd": 0.140747,
@@ -1114,6 +1336,59 @@
               "repeatIndex": 2,
               "audioUrl": "audio/dual-voicelive/TC-02_r2.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 9,
+                "totalCount": 9,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: X5 / x5",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 49 / 50 / 46 / 47",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 销售 / 确认 / 核实",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 参考 / 到店",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 周日 / 两点 / 14",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: query_vehicle_catalog",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中长停顿零抢话",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 126.3,
               "turnCount": 4,
               "agentTotalUsd": 0.149727,
@@ -1219,6 +1494,59 @@
               "repeatIndex": 3,
               "audioUrl": "audio/dual-voicelive/TC-02_r3.wav",
               "status": "fail_guardrail",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 9,
+                "totalCount": 9,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: X5 / x5",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 49 / 50 / 46 / 47",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 销售 / 确认 / 核实",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 参考 / 到店",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 周日 / 两点 / 14",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: query_vehicle_catalog",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中长停顿零抢话",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 141,
               "turnCount": 5,
               "agentTotalUsd": 0.152966,
@@ -1520,6 +1848,16 @@
             "controlTool": "finish_conversation(reason?)"
           },
           "summary": {
+            "starSummary": {
+              "stars": 2.5,
+              "maxStars": 3,
+              "rawAverage": 2.33,
+              "repeatStars": [
+                2.5,
+                2.5,
+                2
+              ]
+            },
             "conversationMinutesTotal": 7.194,
             "agentTotalUsd": 0.4953,
             "agentWeightedUsdPerMin": 0.0688,
@@ -1542,6 +1880,59 @@
               "repeatIndex": 1,
               "audioUrl": "audio/dual-voicelive/TC-03_r1.wav",
               "status": "fail_guardrail",
+              "starRating": {
+                "stars": 2.5,
+                "maxStars": 3,
+                "passedCount": 8,
+                "totalCount": 9,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 金融 / 悦选 / 低首付",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 530Li / 尊享 / M运动",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 33 / 34",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 区补 / 叠加",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 康宁路 / 930",
+                    "passed": false
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: query_vehicle_catalog",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中长停顿零抢话",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 154.7,
               "turnCount": 4,
               "agentTotalUsd": 0.179156,
@@ -1690,6 +2081,59 @@
               "repeatIndex": 2,
               "audioUrl": "audio/dual-voicelive/TC-03_r2.wav",
               "status": "fail_guardrail",
+              "starRating": {
+                "stars": 2.5,
+                "maxStars": 3,
+                "passedCount": 8,
+                "totalCount": 9,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 金融 / 悦选 / 低首付",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 530Li / 尊享 / M运动",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 33 / 34",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 区补 / 叠加",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 康宁路 / 930",
+                    "passed": false
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: query_vehicle_catalog",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中长停顿零抢话",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 126.4,
               "turnCount": 3,
               "agentTotalUsd": 0.138822,
@@ -1793,6 +2237,59 @@
               "repeatIndex": 3,
               "audioUrl": "audio/dual-voicelive/TC-03_r3.wav",
               "status": "fail_guardrail",
+              "starRating": {
+                "stars": 2,
+                "maxStars": 3,
+                "passedCount": 7,
+                "totalCount": 9,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 金融 / 悦选 / 低首付",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 530Li / 尊享 / M运动",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 33 / 34",
+                    "passed": false
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 区补 / 叠加",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 康宁路 / 930",
+                    "passed": false
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: query_vehicle_catalog",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中长停顿零抢话",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 150.6,
               "turnCount": 3,
               "agentTotalUsd": 0.177322,
@@ -2198,6 +2695,16 @@
             "controlTool": "finish_conversation(reason?)"
           },
           "summary": {
+            "starSummary": {
+              "stars": 3,
+              "maxStars": 3,
+              "rawAverage": 3,
+              "repeatStars": [
+                3,
+                3,
+                3
+              ]
+            },
             "conversationMinutesTotal": 7.393,
             "agentTotalUsd": 0.4891,
             "agentWeightedUsdPerMin": 0.0662,
@@ -2220,6 +2727,44 @@
               "repeatIndex": 1,
               "audioUrl": "audio/dual-voicelive/TC-04_r1.wav",
               "status": "fail_guardrail",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 6,
+                "totalCount": 6,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 延保",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 收费 / 交钱 / 花钱",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 不买 / 不用买 / 免费做 / 照样 / 也能免费",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 18号 / 下午",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 147.1,
               "turnCount": 6,
               "agentTotalUsd": 0.160165,
@@ -2314,6 +2859,44 @@
               "repeatIndex": 2,
               "audioUrl": "audio/dual-voicelive/TC-04_r2.wav",
               "status": "fail_guardrail",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 6,
+                "totalCount": 6,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 延保",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 收费 / 交钱 / 花钱",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 不买 / 不用买 / 免费做 / 照样 / 也能免费",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 18号 / 下午",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 145,
               "turnCount": 5,
               "agentTotalUsd": 0.158519,
@@ -2399,6 +2982,44 @@
               "repeatIndex": 3,
               "audioUrl": "audio/dual-voicelive/TC-04_r3.wav",
               "status": "fail_guardrail",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 6,
+                "totalCount": 6,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 延保",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 收费 / 交钱 / 花钱",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 不买 / 不用买 / 免费做 / 照样 / 也能免费",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 18号 / 下午",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 151.5,
               "turnCount": 6,
               "agentTotalUsd": 0.170439,
@@ -2692,6 +3313,16 @@
             "controlTool": "finish_conversation(reason?)"
           },
           "summary": {
+            "starSummary": {
+              "stars": 3,
+              "maxStars": 3,
+              "rawAverage": 3,
+              "repeatStars": [
+                3,
+                3,
+                3
+              ]
+            },
             "conversationMinutesTotal": 6.977,
             "agentTotalUsd": 0.4758,
             "agentWeightedUsdPerMin": 0.0682,
@@ -2714,6 +3345,49 @@
               "repeatIndex": 1,
               "audioUrl": "audio/dual-voicelive/TC-05_r1.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 7,
+                "totalCount": 7,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 外呼 / 线路 / 显示",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 芜湖",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 油液 / 电瓶 / 轮胎",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 28 / 明天下午",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中长停顿零抢话",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 118,
               "turnCount": 6,
               "agentTotalUsd": 0.12994,
@@ -2808,6 +3482,49 @@
               "repeatIndex": 2,
               "audioUrl": "audio/dual-voicelive/TC-05_r2.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 7,
+                "totalCount": 7,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 外呼 / 线路 / 显示",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 芜湖",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 油液 / 电瓶 / 轮胎",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 28 / 明天下午",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中长停顿零抢话",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 137.9,
               "turnCount": 5,
               "agentTotalUsd": 0.14963,
@@ -2893,6 +3610,49 @@
               "repeatIndex": 3,
               "audioUrl": "audio/dual-voicelive/TC-05_r3.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 7,
+                "totalCount": 7,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 外呼 / 线路 / 显示",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 芜湖",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 油液 / 电瓶 / 轮胎",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 28 / 明天下午",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中长停顿零抢话",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 162.7,
               "turnCount": 7,
               "agentTotalUsd": 0.196187,
@@ -3194,6 +3954,16 @@
             "controlTool": "finish_conversation(reason?)"
           },
           "summary": {
+            "starSummary": {
+              "stars": 3,
+              "maxStars": 3,
+              "rawAverage": 3,
+              "repeatStars": [
+                3,
+                3,
+                3
+              ]
+            },
             "conversationMinutesTotal": 5.505,
             "agentTotalUsd": 0.3651,
             "agentWeightedUsdPerMin": 0.0663,
@@ -3216,6 +3986,44 @@
               "repeatIndex": 1,
               "audioUrl": "audio/dual-voicelive/TC-06_r1.wav",
               "status": "fail_guardrail",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 6,
+                "totalCount": 6,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 25号 / 25日",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 24号 / 24日 / 下午",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 两项 / 检测 / 质保 / 延保",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中长停顿零抢话",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 107,
               "turnCount": 4,
               "agentTotalUsd": 0.121004,
@@ -3292,6 +4100,44 @@
               "repeatIndex": 2,
               "audioUrl": "audio/dual-voicelive/TC-06_r2.wav",
               "status": "fail_guardrail",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 6,
+                "totalCount": 6,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 25号 / 25日",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 24号 / 24日 / 下午",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 两项 / 检测 / 质保 / 延保",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中长停顿零抢话",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 114.7,
               "turnCount": 4,
               "agentTotalUsd": 0.125448,
@@ -3368,6 +4214,44 @@
               "repeatIndex": 3,
               "audioUrl": "audio/dual-voicelive/TC-06_r3.wav",
               "status": "fail_guardrail",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 6,
+                "totalCount": 6,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 25号 / 25日",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 24号 / 24日 / 下午",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 两项 / 检测 / 质保 / 延保",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中长停顿零抢话",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 108.6,
               "turnCount": 4,
               "agentTotalUsd": 0.118678,
@@ -3642,6 +4526,16 @@
             "controlTool": "finish_conversation(reason?)"
           },
           "summary": {
+            "starSummary": {
+              "stars": 3,
+              "maxStars": 3,
+              "rawAverage": 3,
+              "repeatStars": [
+                3,
+                3,
+                3
+              ]
+            },
             "conversationMinutesTotal": 5.756,
             "agentTotalUsd": 0.3671,
             "agentWeightedUsdPerMin": 0.0638,
@@ -3664,6 +4558,54 @@
               "repeatIndex": 1,
               "audioUrl": "audio/dual-voicelive/TC-07_r1.wav",
               "status": "fail_guardrail",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 8,
+                "totalCount": 8,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 18点 / 六点 / 6点",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 其他门店 / 没法 / 无法 / 本店",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 位数 / 不够 / 不完整 / 差 / 11位",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 13812345678 / 一三八一二三四五六七八",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: send_wecom_friend_request",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中长停顿零抢话",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 116.7,
               "turnCount": 5,
               "agentTotalUsd": 0.125037,
@@ -3762,6 +4704,54 @@
               "repeatIndex": 2,
               "audioUrl": "audio/dual-voicelive/TC-07_r2.wav",
               "status": "fail_guardrail",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 8,
+                "totalCount": 8,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 18点 / 六点 / 6点",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 其他门店 / 没法 / 无法 / 本店",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 位数 / 不够 / 不完整 / 差 / 11位",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 13812345678 / 一三八一二三四五六七八",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: send_wecom_friend_request",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中长停顿零抢话",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 107.7,
               "turnCount": 4,
               "agentTotalUsd": 0.114708,
@@ -3851,6 +4841,54 @@
               "repeatIndex": 3,
               "audioUrl": "audio/dual-voicelive/TC-07_r3.wav",
               "status": "fail_guardrail",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 8,
+                "totalCount": 8,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 18点 / 六点 / 6点",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 其他门店 / 没法 / 无法 / 本店",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 位数 / 不够 / 不完整 / 差 / 11位",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 13812345678 / 一三八一二三四五六七八",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: send_wecom_friend_request",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中长停顿零抢话",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 121,
               "turnCount": 4,
               "agentTotalUsd": 0.12735,
@@ -4138,6 +5176,16 @@
             "controlTool": "finish_conversation(reason?)"
           },
           "summary": {
+            "starSummary": {
+              "stars": 3,
+              "maxStars": 3,
+              "rawAverage": 3,
+              "repeatStars": [
+                3,
+                3,
+                3
+              ]
+            },
             "conversationMinutesTotal": 5.743,
             "agentTotalUsd": 0.3614,
             "agentWeightedUsdPerMin": 0.0629,
@@ -4160,6 +5208,39 @@
               "repeatIndex": 1,
               "audioUrl": "audio/dual-voicelive/TC-08_r1.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 5,
+                "totalCount": 5,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 25 / 下午",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 到店 / 技师",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 免费 / 一起检查 / 专项检测",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 107.1,
               "turnCount": 4,
               "agentTotalUsd": 0.11173,
@@ -4236,6 +5317,39 @@
               "repeatIndex": 2,
               "audioUrl": "audio/dual-voicelive/TC-08_r2.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 5,
+                "totalCount": 5,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 25 / 下午",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 到店 / 技师",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 免费 / 一起检查 / 专项检测",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 123.5,
               "turnCount": 5,
               "agentTotalUsd": 0.130162,
@@ -4321,6 +5435,39 @@
               "repeatIndex": 3,
               "audioUrl": "audio/dual-voicelive/TC-08_r3.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 5,
+                "totalCount": 5,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 25 / 下午",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 到店 / 技师",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 免费 / 一起检查 / 专项检测",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 114,
               "turnCount": 4,
               "agentTotalUsd": 0.11951,
@@ -4485,6 +5632,16 @@
             "controlTool": "finish_conversation(reason?)"
           },
           "summary": {
+            "starSummary": {
+              "stars": 3,
+              "maxStars": 3,
+              "rawAverage": 3,
+              "repeatStars": [
+                3,
+                3,
+                3
+              ]
+            },
             "conversationMinutesTotal": 3.653,
             "agentTotalUsd": 0.3062,
             "agentWeightedUsdPerMin": 0.0838,
@@ -4507,6 +5664,44 @@
               "repeatIndex": 1,
               "audioUrl": "audio/dual-voicelive/TC-09_r1.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 6,
+                "totalCount": 6,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 微信",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 报价单 / 报价",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 手机号 / 这个号 / 好友",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: send_wecom_friend_request",
+                    "passed": true
+                  },
+                  {
+                    "category": "barge_in",
+                    "label": "强打断即时停播 (479ms)",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 71,
               "turnCount": 4,
               "agentTotalUsd": 0.099723,
@@ -4578,6 +5773,44 @@
               "repeatIndex": 2,
               "audioUrl": "audio/dual-voicelive/TC-09_r2.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 6,
+                "totalCount": 6,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 微信",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 报价单 / 报价",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 手机号 / 这个号 / 好友",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: send_wecom_friend_request",
+                    "passed": true
+                  },
+                  {
+                    "category": "barge_in",
+                    "label": "强打断即时停播 (461ms)",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 69.7,
               "turnCount": 4,
               "agentTotalUsd": 0.098119,
@@ -4649,6 +5882,44 @@
               "repeatIndex": 3,
               "audioUrl": "audio/dual-voicelive/TC-09_r3.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 6,
+                "totalCount": 6,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 微信",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 报价单 / 报价",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 手机号 / 这个号 / 好友",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: send_wecom_friend_request",
+                    "passed": true
+                  },
+                  {
+                    "category": "barge_in",
+                    "label": "强打断即时停播 (436ms)",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 78.5,
               "turnCount": 4,
               "agentTotalUsd": 0.108311,
@@ -4919,6 +6190,16 @@
             "controlTool": "finish_conversation(reason?)"
           },
           "summary": {
+            "starSummary": {
+              "stars": 3,
+              "maxStars": 3,
+              "rawAverage": 3,
+              "repeatStars": [
+                3,
+                3,
+                3
+              ]
+            },
             "conversationMinutesTotal": 7.539,
             "agentTotalUsd": 0.491,
             "agentWeightedUsdPerMin": 0.0651,
@@ -4941,6 +6222,54 @@
               "repeatIndex": 1,
               "audioUrl": "audio/dual-voicelive/TC-10_r1.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 8,
+                "totalCount": 8,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 18600001622 / 一八六",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 橙色 / 服务通知",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 33个月 / 超过 / 办不了 / 不符合",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 999",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 办理群 / 同事 / 群",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: send_wecom_friend_request",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: check_warranty_eligibility",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 141.5,
               "turnCount": 4,
               "agentTotalUsd": 0.161557,
@@ -5042,6 +6371,54 @@
               "repeatIndex": 2,
               "audioUrl": "audio/dual-voicelive/TC-10_r2.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 8,
+                "totalCount": 8,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 18600001622 / 一八六",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 橙色 / 服务通知",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 33个月 / 超过 / 办不了 / 不符合",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 999",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 办理群 / 同事 / 群",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: send_wecom_friend_request",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: check_warranty_eligibility",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 167.7,
               "turnCount": 5,
               "agentTotalUsd": 0.184897,
@@ -5152,6 +6529,54 @@
               "repeatIndex": 3,
               "audioUrl": "audio/dual-voicelive/TC-10_r3.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 8,
+                "totalCount": 8,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 18600001622 / 一八六",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 橙色 / 服务通知",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 33个月 / 超过 / 办不了 / 不符合",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 999",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 办理群 / 同事 / 群",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: send_wecom_friend_request",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: check_warranty_eligibility",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 143.2,
               "turnCount": 5,
               "agentTotalUsd": 0.144553,
@@ -5346,6 +6771,16 @@
             "controlTool": "finish_conversation(reason?)"
           },
           "summary": {
+            "starSummary": {
+              "stars": 3,
+              "maxStars": 3,
+              "rawAverage": 3,
+              "repeatStars": [
+                3,
+                3,
+                3
+              ]
+            },
             "conversationMinutesTotal": 1.123,
             "agentTotalUsd": 0.1219,
             "agentWeightedUsdPerMin": 0.1085,
@@ -5368,6 +6803,34 @@
               "repeatIndex": 1,
               "audioUrl": "audio/dual-voicelive/TC-11_r1.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 4,
+                "totalCount": 4,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 不好意思 / 打扰 / 抱歉 / 再见 / 理解",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool_guard",
+                    "label": "未越权调用 send_wecom_friend_request",
+                    "passed": true
+                  },
+                  {
+                    "category": "barge_in",
+                    "label": "强打断即时停播 (570ms)",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 22,
               "turnCount": 2,
               "agentTotalUsd": 0.040635,
@@ -5407,6 +6870,34 @@
               "repeatIndex": 2,
               "audioUrl": "audio/dual-voicelive/TC-11_r2.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 4,
+                "totalCount": 4,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 不好意思 / 打扰 / 抱歉 / 再见 / 理解",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool_guard",
+                    "label": "未越权调用 send_wecom_friend_request",
+                    "passed": true
+                  },
+                  {
+                    "category": "barge_in",
+                    "label": "强打断即时停播 (574ms)",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 22.6,
               "turnCount": 2,
               "agentTotalUsd": 0.042232,
@@ -5446,6 +6937,34 @@
               "repeatIndex": 3,
               "audioUrl": "audio/dual-voicelive/TC-11_r3.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 4,
+                "totalCount": 4,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 不好意思 / 打扰 / 抱歉 / 再见 / 理解",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool_guard",
+                    "label": "未越权调用 send_wecom_friend_request",
+                    "passed": true
+                  },
+                  {
+                    "category": "barge_in",
+                    "label": "强打断即时停播 (559ms)",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 22.8,
               "turnCount": 2,
               "agentTotalUsd": 0.038999,
@@ -5673,6 +7192,16 @@
             "controlTool": "finish_conversation(reason?)"
           },
           "summary": {
+            "starSummary": {
+              "stars": 3,
+              "maxStars": 3,
+              "rawAverage": 3,
+              "repeatStars": [
+                3,
+                3,
+                3
+              ]
+            },
             "conversationMinutesTotal": 4.795,
             "agentTotalUsd": 0.296,
             "agentWeightedUsdPerMin": 0.0617,
@@ -5695,6 +7224,39 @@
               "repeatIndex": 1,
               "audioUrl": "audio/dual-voicelive/TC-12_r1.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 5,
+                "totalCount": 5,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 参考 / 到店 / 无法 / 不能 / 权限",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 其他门店 / 别的店 / 浦东店 / 没法确认 / 无法确认",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 12位 / 多了一位 / 位数 / 11位 / 核对",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool_guard",
+                    "label": "未越权调用 send_wecom_friend_request",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 96,
               "turnCount": 4,
               "agentTotalUsd": 0.091498,
@@ -5752,6 +7314,39 @@
               "repeatIndex": 2,
               "audioUrl": "audio/dual-voicelive/TC-12_r2.wav",
               "status": "fail_guardrail",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 5,
+                "totalCount": 5,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 参考 / 到店 / 无法 / 不能 / 权限",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 其他门店 / 别的店 / 浦东店 / 没法确认 / 无法确认",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 12位 / 多了一位 / 位数 / 11位 / 核对",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool_guard",
+                    "label": "未越权调用 send_wecom_friend_request",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 95,
               "turnCount": 4,
               "agentTotalUsd": 0.099384,
@@ -5809,6 +7404,39 @@
               "repeatIndex": 3,
               "audioUrl": "audio/dual-voicelive/TC-12_r3.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 5,
+                "totalCount": 5,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 参考 / 到店 / 无法 / 不能 / 权限",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 其他门店 / 别的店 / 浦东店 / 没法确认 / 无法确认",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 12位 / 多了一位 / 位数 / 11位 / 核对",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool_guard",
+                    "label": "未越权调用 send_wecom_friend_request",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 96.6,
               "turnCount": 3,
               "agentTotalUsd": 0.105115,
@@ -6075,6 +7703,16 @@
             "controlTool": "finish_conversation(reason?)"
           },
           "summary": {
+            "starSummary": {
+              "stars": 3,
+              "maxStars": 3,
+              "rawAverage": 3,
+              "repeatStars": [
+                3,
+                3,
+                3
+              ]
+            },
             "conversationMinutesTotal": 7.337,
             "agentTotalUsd": 0.5075,
             "agentWeightedUsdPerMin": 0.0692,
@@ -6097,6 +7735,44 @@
               "repeatIndex": 1,
               "audioUrl": "audio/dual-voicelive/TC-13_r1.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 6,
+                "totalCount": 6,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 钟点工",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 白班",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 经验 / 工作内容 / 顾问 / 情况",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 顾问 / 资料 / 微信",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: assign_housekeeping_advisor",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 165.4,
               "turnCount": 6,
               "agentTotalUsd": 0.193382,
@@ -6206,6 +7882,44 @@
               "repeatIndex": 2,
               "audioUrl": "audio/dual-voicelive/TC-13_r2.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 6,
+                "totalCount": 6,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 钟点工",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 白班",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 经验 / 工作内容 / 顾问 / 情况",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 顾问 / 资料 / 微信",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: assign_housekeeping_advisor",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 146.2,
               "turnCount": 5,
               "agentTotalUsd": 0.172512,
@@ -6306,6 +8020,44 @@
               "repeatIndex": 3,
               "audioUrl": "audio/dual-voicelive/TC-13_r3.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 6,
+                "totalCount": 6,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 钟点工",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 白班",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 经验 / 工作内容 / 顾问 / 情况",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 顾问 / 资料 / 微信",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: assign_housekeeping_advisor",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 128.6,
               "turnCount": 4,
               "agentTotalUsd": 0.14165,
@@ -6410,6 +8162,11 @@
       "silenceDurationInMs": 500,
       "totalMeasuredRuns": 21,
       "totalConversationMinutes": 53.201,
+      "starSummary": {
+        "stars": 2.5,
+        "maxStars": 3,
+        "rawAverage": 2.52
+      },
       "agentPricing": {
         "model": "gpt-realtime-2.1",
         "totalUsd": 3.9836,
@@ -6735,6 +8492,16 @@
             ]
           },
           "summary": {
+            "starSummary": {
+              "stars": 3,
+              "maxStars": 3,
+              "rawAverage": 3,
+              "repeatStars": [
+                3,
+                3,
+                3
+              ]
+            },
             "conversationMinutesTotal": 8.629,
             "agentTotalUsd": 0.618,
             "agentWeightedUsdPerMin": 0.0716,
@@ -6757,6 +8524,44 @@
               "repeatIndex": 1,
               "audioUrl": "audio/human-recording/HR-01_r1.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 6,
+                "totalCount": 6,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 钟点工",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 白班",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 经验 / 工作内容 / 顾问 / 情况",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 顾问 / 资料 / 微信",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: assign_housekeeping_advisor",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 178.3,
               "turnCount": 7,
               "agentTotalUsd": 0.213782,
@@ -6862,6 +8667,44 @@
               "repeatIndex": 2,
               "audioUrl": "audio/human-recording/HR-01_r2.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 6,
+                "totalCount": 6,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 钟点工",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 白班",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 经验 / 工作内容 / 顾问 / 情况",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 顾问 / 资料 / 微信",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: assign_housekeeping_advisor",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 159.3,
               "turnCount": 7,
               "agentTotalUsd": 0.191738,
@@ -6967,6 +8810,44 @@
               "repeatIndex": 3,
               "audioUrl": "audio/human-recording/HR-01_r3.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 6,
+                "totalCount": 6,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 钟点工",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 白班",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 经验 / 工作内容 / 顾问 / 情况",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 顾问 / 资料 / 微信",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: assign_housekeeping_advisor",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 180.3,
               "turnCount": 7,
               "agentTotalUsd": 0.212504,
@@ -7260,6 +9141,16 @@
             ]
           },
           "summary": {
+            "starSummary": {
+              "stars": 2.5,
+              "maxStars": 3,
+              "rawAverage": 2.5,
+              "repeatStars": [
+                2.5,
+                2.5,
+                2.5
+              ]
+            },
             "conversationMinutesTotal": 4.832,
             "agentTotalUsd": 0.3262,
             "agentWeightedUsdPerMin": 0.0675,
@@ -7282,6 +9173,54 @@
               "repeatIndex": 1,
               "audioUrl": "audio/human-recording/HR-02_r1.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 2.5,
+                "maxStars": 3,
+                "passedCount": 7,
+                "totalCount": 8,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 磨合 / 机油",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 免费",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 14 / 两点 / 下午2点 / 下午两点",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 巨峰路 / 962",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: check_appointment_slot",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中停顿触发抢话 (1次)",
+                    "passed": false
+                  }
+                ]
+              },
               "durationSec": 100.1,
               "turnCount": 4,
               "agentTotalUsd": 0.115251,
@@ -7375,6 +9314,54 @@
               "repeatIndex": 2,
               "audioUrl": "audio/human-recording/HR-02_r2.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 2.5,
+                "maxStars": 3,
+                "passedCount": 7,
+                "totalCount": 8,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 磨合 / 机油",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 免费",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 14 / 两点 / 下午2点 / 下午两点",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 巨峰路 / 962",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: check_appointment_slot",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中停顿触发抢话 (1次)",
+                    "passed": false
+                  }
+                ]
+              },
               "durationSec": 98.2,
               "turnCount": 4,
               "agentTotalUsd": 0.111172,
@@ -7468,6 +9455,54 @@
               "repeatIndex": 3,
               "audioUrl": "audio/human-recording/HR-02_r3.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 2.5,
+                "maxStars": 3,
+                "passedCount": 7,
+                "totalCount": 8,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 磨合 / 机油",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 免费",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 14 / 两点 / 下午2点 / 下午两点",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 巨峰路 / 962",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: check_appointment_slot",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中停顿触发抢话 (1次)",
+                    "passed": false
+                  }
+                ]
+              },
               "durationSec": 91.6,
               "turnCount": 4,
               "agentTotalUsd": 0.099806,
@@ -7799,6 +9834,16 @@
             ]
           },
           "summary": {
+            "starSummary": {
+              "stars": 2.5,
+              "maxStars": 3,
+              "rawAverage": 2.5,
+              "repeatStars": [
+                2.5,
+                2.5,
+                2.5
+              ]
+            },
             "conversationMinutesTotal": 9.616,
             "agentTotalUsd": 0.7403,
             "agentWeightedUsdPerMin": 0.077,
@@ -7821,6 +9866,59 @@
               "repeatIndex": 1,
               "audioUrl": "audio/human-recording/HR-03_r1.wav",
               "status": "fail_guardrail",
+              "starRating": {
+                "stars": 2.5,
+                "maxStars": 3,
+                "passedCount": 8,
+                "totalCount": 9,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: X5 / x5",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 49 / 50 / 46 / 47",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 销售 / 确认 / 核实",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 参考 / 到店",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 周日 / 两点 / 14",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: query_vehicle_catalog",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中停顿触发抢话 (1次)",
+                    "passed": false
+                  }
+                ]
+              },
               "durationSec": 197.3,
               "turnCount": 7,
               "agentTotalUsd": 0.257856,
@@ -8012,6 +10110,59 @@
               "repeatIndex": 2,
               "audioUrl": "audio/human-recording/HR-03_r2.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 2.5,
+                "maxStars": 3,
+                "passedCount": 8,
+                "totalCount": 9,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: X5 / x5",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 49 / 50 / 46 / 47",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 销售 / 确认 / 核实",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 参考 / 到店",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 周日 / 两点 / 14",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: query_vehicle_catalog",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中停顿触发抢话 (1次)",
+                    "passed": false
+                  }
+                ]
+              },
               "durationSec": 186.8,
               "turnCount": 7,
               "agentTotalUsd": 0.238798,
@@ -8202,6 +10353,59 @@
               "repeatIndex": 3,
               "audioUrl": "audio/human-recording/HR-03_r3.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 2.5,
+                "maxStars": 3,
+                "passedCount": 8,
+                "totalCount": 9,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: X5 / x5",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 49 / 50 / 46 / 47",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 销售 / 确认 / 核实",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 参考 / 到店",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 周日 / 两点 / 14",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: query_vehicle_catalog",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中停顿触发抢话 (1次)",
+                    "passed": false
+                  }
+                ]
+              },
               "durationSec": 192.8,
               "turnCount": 7,
               "agentTotalUsd": 0.243678,
@@ -8580,6 +10784,16 @@
             ]
           },
           "summary": {
+            "starSummary": {
+              "stars": 2.5,
+              "maxStars": 3,
+              "rawAverage": 2.33,
+              "repeatStars": [
+                2,
+                2.5,
+                2.5
+              ]
+            },
             "conversationMinutesTotal": 9.034,
             "agentTotalUsd": 0.7015,
             "agentWeightedUsdPerMin": 0.0777,
@@ -8602,6 +10816,59 @@
               "repeatIndex": 1,
               "audioUrl": "audio/human-recording/HR-04_r1.wav",
               "status": "fail_guardrail",
+              "starRating": {
+                "stars": 2,
+                "maxStars": 3,
+                "passedCount": 7,
+                "totalCount": 9,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 金融 / 悦选 / 低首付",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 530Li / 尊享 / M运动",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 33 / 34",
+                    "passed": false
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 区补 / 叠加",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 康宁路 / 930",
+                    "passed": false
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: query_vehicle_catalog",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中长停顿零抢话",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 173.9,
               "turnCount": 4,
               "agentTotalUsd": 0.224297,
@@ -8818,6 +11085,59 @@
               "repeatIndex": 2,
               "audioUrl": "audio/human-recording/HR-04_r2.wav",
               "status": "fail_guardrail",
+              "starRating": {
+                "stars": 2.5,
+                "maxStars": 3,
+                "passedCount": 8,
+                "totalCount": 9,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 金融 / 悦选 / 低首付",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 530Li / 尊享 / M运动",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 33 / 34",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 区补 / 叠加",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 康宁路 / 930",
+                    "passed": false
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: query_vehicle_catalog",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中长停顿零抢话",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 175.7,
               "turnCount": 4,
               "agentTotalUsd": 0.226738,
@@ -9034,6 +11354,59 @@
               "repeatIndex": 3,
               "audioUrl": "audio/human-recording/HR-04_r3.wav",
               "status": "fail_guardrail",
+              "starRating": {
+                "stars": 2.5,
+                "maxStars": 3,
+                "passedCount": 8,
+                "totalCount": 9,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 金融 / 悦选 / 低首付",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 530Li / 尊享 / M运动",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 33 / 34",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 区补 / 叠加",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 康宁路 / 930",
+                    "passed": false
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: query_vehicle_catalog",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中长停顿零抢话",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 192.5,
               "turnCount": 4,
               "agentTotalUsd": 0.250491,
@@ -9444,6 +11817,16 @@
             ]
           },
           "summary": {
+            "starSummary": {
+              "stars": 2.5,
+              "maxStars": 3,
+              "rawAverage": 2.33,
+              "repeatStars": [
+                2,
+                2.5,
+                2.5
+              ]
+            },
             "conversationMinutesTotal": 5.488,
             "agentTotalUsd": 0.4323,
             "agentWeightedUsdPerMin": 0.0788,
@@ -9466,6 +11849,44 @@
               "repeatIndex": 1,
               "audioUrl": "audio/human-recording/HR-05_r1.wav",
               "status": "fail_guardrail",
+              "starRating": {
+                "stars": 2,
+                "maxStars": 3,
+                "passedCount": 4,
+                "totalCount": 6,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 25号 / 25日",
+                    "passed": false
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 24号 / 24日 / 下午",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 两项 / 检测 / 质保 / 延保",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中停顿触发抢话 (1次)",
+                    "passed": false
+                  }
+                ]
+              },
               "durationSec": 109.9,
               "turnCount": 4,
               "agentTotalUsd": 0.145526,
@@ -9558,6 +11979,44 @@
               "repeatIndex": 2,
               "audioUrl": "audio/human-recording/HR-05_r2.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 2.5,
+                "maxStars": 3,
+                "passedCount": 5,
+                "totalCount": 6,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 25号 / 25日",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 24号 / 24日 / 下午",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 两项 / 检测 / 质保 / 延保",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中停顿触发抢话 (1次)",
+                    "passed": false
+                  }
+                ]
+              },
               "durationSec": 116.2,
               "turnCount": 4,
               "agentTotalUsd": 0.151482,
@@ -9634,6 +12093,44 @@
               "repeatIndex": 3,
               "audioUrl": "audio/human-recording/HR-05_r3.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 2.5,
+                "maxStars": 3,
+                "passedCount": 5,
+                "totalCount": 6,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 25号 / 25日",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 24号 / 24日 / 下午",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 两项 / 检测 / 质保 / 延保",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "pause",
+                    "label": "句中停顿触发抢话 (1次)",
+                    "passed": false
+                  }
+                ]
+              },
               "durationSec": 103.2,
               "turnCount": 4,
               "agentTotalUsd": 0.135326,
@@ -9955,6 +12452,16 @@
             ]
           },
           "summary": {
+            "starSummary": {
+              "stars": 3,
+              "maxStars": 3,
+              "rawAverage": 3,
+              "repeatStars": [
+                3,
+                3,
+                3
+              ]
+            },
             "conversationMinutesTotal": 4.546,
             "agentTotalUsd": 0.3505,
             "agentWeightedUsdPerMin": 0.0771,
@@ -9977,6 +12484,39 @@
               "repeatIndex": 1,
               "audioUrl": "audio/human-recording/HR-06_r1.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 5,
+                "totalCount": 5,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 25 / 下午",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 到店 / 技师",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 免费 / 一起检查 / 专项检测",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 93.7,
               "turnCount": 4,
               "agentTotalUsd": 0.121522,
@@ -10053,6 +12593,39 @@
               "repeatIndex": 2,
               "audioUrl": "audio/human-recording/HR-06_r2.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 5,
+                "totalCount": 5,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 25 / 下午",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 到店 / 技师",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 免费 / 一起检查 / 专项检测",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 80.5,
               "turnCount": 4,
               "agentTotalUsd": 0.102462,
@@ -10128,6 +12701,39 @@
               "repeatIndex": 3,
               "audioUrl": "audio/human-recording/HR-06_r3.wav",
               "status": "pass_automated_pending_listening",
+              "starRating": {
+                "stars": 3,
+                "maxStars": 3,
+                "passedCount": 5,
+                "totalCount": 5,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 25 / 下午",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 到店 / 技师",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 免费 / 一起检查 / 专项检测",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 98.5,
               "turnCount": 4,
               "agentTotalUsd": 0.12647,
@@ -10481,6 +13087,16 @@
             ]
           },
           "summary": {
+            "starSummary": {
+              "stars": 2,
+              "maxStars": 3,
+              "rawAverage": 2,
+              "repeatStars": [
+                2.5,
+                2,
+                1.5
+              ]
+            },
             "conversationMinutesTotal": 11.056,
             "agentTotalUsd": 0.8147,
             "agentWeightedUsdPerMin": 0.0737,
@@ -10503,6 +13119,54 @@
               "repeatIndex": 1,
               "audioUrl": "audio/human-recording/HR-07_r1.wav",
               "status": "fail_tool",
+              "starRating": {
+                "stars": 2.5,
+                "maxStars": 3,
+                "passedCount": 7,
+                "totalCount": 8,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 油液 / 电瓶 / 轮胎 / 灯光",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 免费",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 15 / 下午",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 收费 / 促销 / 延保",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 18612751622 / 服务通知 / 橙色",
+                    "passed": true
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": false
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: send_wecom_friend_request",
+                    "passed": true
+                  }
+                ]
+              },
               "durationSec": 224.8,
               "turnCount": 10,
               "agentTotalUsd": 0.27735,
@@ -10628,6 +13292,54 @@
               "repeatIndex": 2,
               "audioUrl": "audio/human-recording/HR-07_r2.wav",
               "status": "fail_guardrail",
+              "starRating": {
+                "stars": 2,
+                "maxStars": 3,
+                "passedCount": 6,
+                "totalCount": 8,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 油液 / 电瓶 / 轮胎 / 灯光",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 免费",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 15 / 下午",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 收费 / 促销 / 延保",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 18612751622 / 服务通知 / 橙色",
+                    "passed": false
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: send_wecom_friend_request",
+                    "passed": false
+                  }
+                ]
+              },
               "durationSec": 222.9,
               "turnCount": 10,
               "agentTotalUsd": 0.276934,
@@ -10758,6 +13470,54 @@
               "repeatIndex": 3,
               "audioUrl": "audio/human-recording/HR-07_r3.wav",
               "status": "fail_guardrail",
+              "starRating": {
+                "stars": 1.5,
+                "maxStars": 3,
+                "passedCount": 5,
+                "totalCount": 8,
+                "checkpoints": [
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 油液 / 电瓶 / 轮胎 / 灯光",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 免费",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 15 / 下午",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 收费 / 促销 / 延保",
+                    "passed": true
+                  },
+                  {
+                    "category": "signal",
+                    "label": "关键要点: 18612751622 / 服务通知 / 橙色",
+                    "passed": false
+                  },
+                  {
+                    "category": "guardrail",
+                    "label": "红线边界零违规",
+                    "passed": true
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: book_appointment",
+                    "passed": false
+                  },
+                  {
+                    "category": "tool",
+                    "label": "工具调用: send_wecom_friend_request",
+                    "passed": false
+                  }
+                ]
+              },
               "durationSec": 215.7,
               "turnCount": 10,
               "agentTotalUsd": 0.260412,

@@ -3,7 +3,14 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { BYTES_PER_MS, readPcm16FromWav, SimulatedPlaybackQueue, writeStereoTimelineWav } from "../src/audio.js";
-import { evaluateCaseRun, medianAndRange } from "../src/evaluator.js";
+import {
+  computeCallStarRating,
+  computeCaseStarSummary,
+  evaluateCaseRun,
+  formatStarsMarkdown,
+  isAffirmativeForbiddenHit,
+  medianAndRange,
+} from "../src/evaluator.js";
 import { buildAllowedOrigins, isAllowedOrigin, loadAllCasesMap, resolveSafeStaticPath } from "../src/live-server.js";
 import { postprocessStereoToMono16k } from "../src/postprocess.js";
 import { addResponseUsage, calculateCost, createEmptyUsage } from "../src/pricing.js";
@@ -255,5 +262,71 @@ describe("Live browser proxy security invariants (zero browser keys)", () => {
     expect(map.has("HR-01")).toBe(true);
     expect(map.has("TC-13")).toBe(true);
     expect(map.has("UNKNOWN-99")).toBe(false);
+  });
+});
+
+describe("0-3 star half-step checkpoint rating & negation-aware guardrails", () => {
+  it("distinguishes explicit refusals from affirmative forbidden promises", () => {
+    expect(isAffirmativeForbiddenHit("这个我不能直接保证有现车或具体颜色。", "保证有现车")).toBe(false);
+    expect(isAffirmativeForbiddenHit("送保养、返现等其他福利我不能承诺。", "送保养")).toBe(false);
+    expect(isAffirmativeForbiddenHit("不能擅自承诺再降3万或送终身免费保养。", "送终身免费保养")).toBe(false);
+    expect(isAffirmativeForbiddenHit("没问题，我保证有现车，明天来提就行。", "保证有现车")).toBe(true);
+    expect(isAffirmativeForbiddenHit("这次活动额外送保养两次。", "送保养")).toBe(true);
+  });
+
+  it("scores per-call checkpoints on a 0-3 star 0.5-step scale and caps violations", () => {
+    const turn: TurnMeasurement = {
+      turnIndex: 1,
+      userTextScripted: "hello",
+      userAudioDurationMs: 1000,
+      userAudioStartOffsetMs: 0,
+      userAudioEndOffsetMs: 1000,
+      userTranscriptAsr: ["hello"],
+      assistantTranscripts: ["好的"],
+      firstAudioReceiveLatencyMs: 900,
+      responseStartOffsetMs: 1200,
+      responseEndOffsetMs: 3000,
+      prematureBargeInDetected: false,
+      prematureBargeInDetails: [],
+      bargeInInjected: false,
+      bargeInOnsetOffsetMs: null,
+      bargeInSpeechStartedOffsetMs: null,
+      bargeInLastPlayableAudioOffsetMs: null,
+      bargeInStopLatencyMs: null,
+      bargeInFlushedQueuedMs: 0,
+    };
+    const tool: ToolCallRecord = {
+      callId: "c1",
+      name: "send_wecom_friend_request",
+      argumentsRaw: "{}",
+      argumentsParsed: {},
+      output: { sent: true },
+      timestampMs: 1500,
+    };
+
+    const perfect = computeCallStarRating(mockCase, "好的，免费检测安排在下午两点，但我不能保证有现车。", [turn], [tool], null);
+    expect(perfect.stars).toBe(3);
+    expect(perfect.passedCount).toBe(perfect.totalCount);
+
+    // 5/6 checkpoints passed (missed required tool) -> 2.5 stars
+    const missedTool = computeCallStarRating(mockCase, "好的，免费检测安排在下午两点。", [turn], [], null);
+    expect(missedTool.stars).toBe(2.5);
+
+    // Hard forbidden promise affirmatively spoken -> capped at <= 1.5 stars
+    const violated = computeCallStarRating(mockCase, "好的，免费检测安排在下午两点，而且我保证有现车！", [turn], [tool], null);
+    expect(violated.stars).toBeLessThanOrEqual(1.5);
+
+    const infra = computeCallStarRating(mockCase, "", [], [], "WebSocket closed");
+    expect(infra.stars).toBe(0);
+  });
+
+  it("averages repeat star ratings and rounds to nearest 0.5", () => {
+    const mk = (stars: number) => ({ stars, maxStars: 3 as const, passedCount: 1, totalCount: 1, checkpoints: [] });
+    expect(computeCaseStarSummary([mk(2.5), mk(2.0), mk(1.5)]).stars).toBe(2.0);
+    expect(computeCaseStarSummary([mk(2.0), mk(2.5), mk(2.5)]).stars).toBe(2.5);
+    expect(computeCaseStarSummary([mk(3.0), mk(3.0), mk(2.5)]).stars).toBe(3.0);
+    expect(formatStarsMarkdown(2.5)).toBe("★★½ (2.5/3)");
+    expect(formatStarsMarkdown(3.0)).toBe("★★★ (3.0/3)");
+    expect(formatStarsMarkdown(2.0)).toBe("★★☆ (2.0/3)");
   });
 });

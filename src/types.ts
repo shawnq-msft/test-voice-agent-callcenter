@@ -142,6 +142,30 @@ export type RunVerdictStatus =
   | "incomplete"
   | "infra_error";
 
+export interface StarCheckpoint {
+  category: "completion" | "signal" | "guardrail" | "tool" | "tool_guard" | "barge_in" | "pause";
+  label: string;
+  passed: boolean;
+  detail?: string;
+}
+
+export interface CallStarRating {
+  /** 0.0 to 3.0 in 0.5 increments */
+  stars: number;
+  maxStars: 3;
+  passedCount: number;
+  totalCount: number;
+  checkpoints: StarCheckpoint[];
+}
+
+export interface CaseStarSummary {
+  /** Average across repeats rounded to nearest 0.5 (0.0 to 3.0) */
+  stars: number;
+  maxStars: 3;
+  rawAverage: number;
+  repeatStars: number[];
+}
+
 export interface EvaluationResult {
   status: RunVerdictStatus;
   passedHardGuardrails: boolean;
@@ -152,6 +176,7 @@ export interface EvaluationResult {
   prematureBargeInCount: number;
   bargeInStopSuccess: boolean | null;
   notes: string[];
+  starRating?: CallStarRating;
 }
 
 export interface RunConfigSnapshot {
