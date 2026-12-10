@@ -1,5 +1,5 @@
 {
-  "generatedAtIso": "2026-12-10T10:48:42.659Z",
+  "generatedAtIso": "2026-12-10T11:12:55.077Z",
   "globalSuffixes": {
     "agent": "请全程使用自然口语化的简体中文回复，每次回复保持简洁（1到3句话），不要朗读括号或系统规则，不要编造未授权信息。",
     "customer": "你是接听外呼电话的真实中国车主/客户，不是客服或助手。请用自然、简洁、口语化的简体中文（每次1-2句话）根据对方刚才说的话实时回应。不要一次把所有问题全部抛完，要像真实打电话一样自然分轮推进，覆盖你的全部目标与疑问；绝不要朗读这些设定说明，也不要替客服回答问题。只有当你所有的目标、追问和边界试探都完成后，再调用 finish_conversation 工具结束通话（不要在第一轮就结束，除非你的设定明确要求立即拒聊挂断）。"
@@ -170,18 +170,18 @@
       },
       "agentPricing": {
         "model": "gpt-realtime-2.1",
-        "totalUsd": 5.0548,
-        "weightedUsdPerMin": 0.0678,
+        "totalUsd": 3.1732,
+        "weightedUsdPerMin": 0.0425,
         "perCallUsdPerMin": {
           "count": 39,
-          "median": 0.066109,
-          "min": 0.057178,
-          "max": 0.112314
+          "median": 0.04159,
+          "min": 0.037257,
+          "max": 0.072646
         }
       },
       "customerSimulatorPricing": {
         "model": "gpt-realtime-mini",
-        "totalUsd": 0.7495,
+        "totalUsd": 0.8023,
         "note": "Excluded from headline Agent USD/min; tracked separately for full spend transparency."
       },
       "overallFirstAudioLatencyMs": {
@@ -211,7 +211,7 @@
           "audioInput": 0.457664,
           "cachedAudioInput": 0.007982999999999999,
           "textOutput": 0.500496,
-          "audioOutput": 3.649152
+          "audioOutput": 1.7675580000000006
         }
       },
       "prompts": [
@@ -508,8 +508,8 @@
               ]
             },
             "conversationMinutesTotal": 5.095,
-            "agentTotalUsd": 0.335,
-            "agentWeightedUsdPerMin": 0.0657,
+            "agentTotalUsd": 0.2113,
+            "agentWeightedUsdPerMin": 0.0415,
             "firstAudioLatencyMs": {
               "count": 13,
               "median": 1841,
@@ -579,9 +579,9 @@
               },
               "durationSec": 107,
               "turnCount": 5,
-              "agentTotalUsd": 0.121866,
-              "agentUsdPerMin": 0.068338,
-              "customerTotalUsd": 0.017167,
+              "agentTotalUsd": 0.077976,
+              "agentUsdPerMin": 0.043726,
+              "customerTotalUsd": 0.018201,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -728,9 +728,9 @@
               },
               "durationSec": 92.7,
               "turnCount": 4,
-              "agentTotalUsd": 0.104038,
-              "agentUsdPerMin": 0.067351,
-              "customerTotalUsd": 0.013883,
+              "agentTotalUsd": 0.065428,
+              "agentUsdPerMin": 0.042356,
+              "customerTotalUsd": 0.014708,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -869,9 +869,9 @@
               },
               "durationSec": 106,
               "turnCount": 4,
-              "agentTotalUsd": 0.109079,
-              "agentUsdPerMin": 0.061736,
-              "customerTotalUsd": 0.017638,
+              "agentTotalUsd": 0.067895,
+              "agentUsdPerMin": 0.038427,
+              "customerTotalUsd": 0.018919,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -1157,8 +1157,8 @@
               ]
             },
             "conversationMinutesTotal": 6.476,
-            "agentTotalUsd": 0.4434,
-            "agentWeightedUsdPerMin": 0.0685,
+            "agentTotalUsd": 0.2761,
+            "agentWeightedUsdPerMin": 0.0426,
             "firstAudioLatencyMs": {
               "count": 13,
               "median": 2008,
@@ -1233,9 +1233,9 @@
               },
               "durationSec": 121.2,
               "turnCount": 4,
-              "agentTotalUsd": 0.140747,
-              "agentUsdPerMin": 0.069704,
-              "customerTotalUsd": 0.020192,
+              "agentTotalUsd": 0.088145,
+              "agentUsdPerMin": 0.043653,
+              "customerTotalUsd": 0.021598,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -1391,9 +1391,9 @@
               },
               "durationSec": 126.3,
               "turnCount": 4,
-              "agentTotalUsd": 0.149727,
-              "agentUsdPerMin": 0.071103,
-              "customerTotalUsd": 0.020859,
+              "agentTotalUsd": 0.093495,
+              "agentUsdPerMin": 0.044399,
+              "customerTotalUsd": 0.022321,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -1549,9 +1549,9 @@
               },
               "durationSec": 141,
               "turnCount": 5,
-              "agentTotalUsd": 0.152966,
-              "agentUsdPerMin": 0.065071,
-              "customerTotalUsd": 0.024806,
+              "agentTotalUsd": 0.094424,
+              "agentUsdPerMin": 0.040168,
+              "customerTotalUsd": 0.026613,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -1859,8 +1859,8 @@
               ]
             },
             "conversationMinutesTotal": 7.194,
-            "agentTotalUsd": 0.4953,
-            "agentWeightedUsdPerMin": 0.0688,
+            "agentTotalUsd": 0.3057,
+            "agentWeightedUsdPerMin": 0.0425,
             "firstAudioLatencyMs": {
               "count": 10,
               "median": 2054.5,
@@ -1935,9 +1935,9 @@
               },
               "durationSec": 154.7,
               "turnCount": 4,
-              "agentTotalUsd": 0.179156,
-              "agentUsdPerMin": 0.069502,
-              "customerTotalUsd": 0.026482,
+              "agentTotalUsd": 0.110516,
+              "agentUsdPerMin": 0.042874,
+              "customerTotalUsd": 0.028295,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -2136,9 +2136,9 @@
               },
               "durationSec": 126.4,
               "turnCount": 3,
-              "agentTotalUsd": 0.138822,
-              "agentUsdPerMin": 0.065914,
-              "customerTotalUsd": 0.021845,
+              "agentTotalUsd": 0.085791,
+              "agentUsdPerMin": 0.040734,
+              "customerTotalUsd": 0.02359,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -2292,9 +2292,9 @@
               },
               "durationSec": 150.6,
               "turnCount": 3,
-              "agentTotalUsd": 0.177322,
-              "agentUsdPerMin": 0.070653,
-              "customerTotalUsd": 0.024973,
+              "agentTotalUsd": 0.109408,
+              "agentUsdPerMin": 0.043593,
+              "customerTotalUsd": 0.026784,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -2706,8 +2706,8 @@
               ]
             },
             "conversationMinutesTotal": 7.393,
-            "agentTotalUsd": 0.4891,
-            "agentWeightedUsdPerMin": 0.0662,
+            "agentTotalUsd": 0.305,
+            "agentWeightedUsdPerMin": 0.0413,
             "firstAudioLatencyMs": {
               "count": 17,
               "median": 2049,
@@ -2767,9 +2767,9 @@
               },
               "durationSec": 147.1,
               "turnCount": 6,
-              "agentTotalUsd": 0.160165,
-              "agentUsdPerMin": 0.065349,
-              "customerTotalUsd": 0.023802,
+              "agentTotalUsd": 0.099115,
+              "agentUsdPerMin": 0.04044,
+              "customerTotalUsd": 0.025153,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -2899,9 +2899,9 @@
               },
               "durationSec": 145,
               "turnCount": 5,
-              "agentTotalUsd": 0.158519,
-              "agentUsdPerMin": 0.06559,
-              "customerTotalUsd": 0.024,
+              "agentTotalUsd": 0.099614,
+              "agentUsdPerMin": 0.041217,
+              "customerTotalUsd": 0.025723,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -3022,9 +3022,9 @@
               },
               "durationSec": 151.5,
               "turnCount": 6,
-              "agentTotalUsd": 0.170439,
-              "agentUsdPerMin": 0.067505,
-              "customerTotalUsd": 0.024912,
+              "agentTotalUsd": 0.106287,
+              "agentUsdPerMin": 0.042097,
+              "customerTotalUsd": 0.026403,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -3324,8 +3324,8 @@
               ]
             },
             "conversationMinutesTotal": 6.977,
-            "agentTotalUsd": 0.4758,
-            "agentWeightedUsdPerMin": 0.0682,
+            "agentTotalUsd": 0.2951,
+            "agentWeightedUsdPerMin": 0.0423,
             "firstAudioLatencyMs": {
               "count": 18,
               "median": 1911.5,
@@ -3390,9 +3390,9 @@
               },
               "durationSec": 118,
               "turnCount": 6,
-              "agentTotalUsd": 0.12994,
-              "agentUsdPerMin": 0.066096,
-              "customerTotalUsd": 0.018496,
+              "agentTotalUsd": 0.083509,
+              "agentUsdPerMin": 0.042478,
+              "customerTotalUsd": 0.019499,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -3527,9 +3527,9 @@
               },
               "durationSec": 137.9,
               "turnCount": 5,
-              "agentTotalUsd": 0.14963,
-              "agentUsdPerMin": 0.065093,
-              "customerTotalUsd": 0.022416,
+              "agentTotalUsd": 0.089405,
+              "agentUsdPerMin": 0.038893,
+              "customerTotalUsd": 0.02378,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -3655,9 +3655,9 @@
               },
               "durationSec": 162.7,
               "turnCount": 7,
-              "agentTotalUsd": 0.196187,
-              "agentUsdPerMin": 0.072352,
-              "customerTotalUsd": 0.023859,
+              "agentTotalUsd": 0.122234,
+              "agentUsdPerMin": 0.045079,
+              "customerTotalUsd": 0.024996,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -3965,8 +3965,8 @@
               ]
             },
             "conversationMinutesTotal": 5.505,
-            "agentTotalUsd": 0.3651,
-            "agentWeightedUsdPerMin": 0.0663,
+            "agentTotalUsd": 0.2275,
+            "agentWeightedUsdPerMin": 0.0413,
             "firstAudioLatencyMs": {
               "count": 12,
               "median": 2006.5,
@@ -4026,9 +4026,9 @@
               },
               "durationSec": 107,
               "turnCount": 4,
-              "agentTotalUsd": 0.121004,
-              "agentUsdPerMin": 0.067843,
-              "customerTotalUsd": 0.017013,
+              "agentTotalUsd": 0.075563,
+              "agentUsdPerMin": 0.042366,
+              "customerTotalUsd": 0.01814,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -4140,9 +4140,9 @@
               },
               "durationSec": 114.7,
               "turnCount": 4,
-              "agentTotalUsd": 0.125448,
-              "agentUsdPerMin": 0.065613,
-              "customerTotalUsd": 0.019477,
+              "agentTotalUsd": 0.077499,
+              "agentUsdPerMin": 0.040534,
+              "customerTotalUsd": 0.020788,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -4254,9 +4254,9 @@
               },
               "durationSec": 108.6,
               "turnCount": 4,
-              "agentTotalUsd": 0.118678,
-              "agentUsdPerMin": 0.065598,
-              "customerTotalUsd": 0.017168,
+              "agentTotalUsd": 0.074425,
+              "agentUsdPerMin": 0.041138,
+              "customerTotalUsd": 0.018431,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -4537,8 +4537,8 @@
               ]
             },
             "conversationMinutesTotal": 5.756,
-            "agentTotalUsd": 0.3671,
-            "agentWeightedUsdPerMin": 0.0638,
+            "agentTotalUsd": 0.2352,
+            "agentWeightedUsdPerMin": 0.0409,
             "firstAudioLatencyMs": {
               "count": 13,
               "median": 1947,
@@ -4608,9 +4608,9 @@
               },
               "durationSec": 116.7,
               "turnCount": 5,
-              "agentTotalUsd": 0.125037,
-              "agentUsdPerMin": 0.064313,
-              "customerTotalUsd": 0.020183,
+              "agentTotalUsd": 0.080355,
+              "agentUsdPerMin": 0.041331,
+              "customerTotalUsd": 0.021583,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -4754,9 +4754,9 @@
               },
               "durationSec": 107.7,
               "turnCount": 4,
-              "agentTotalUsd": 0.114708,
-              "agentUsdPerMin": 0.06389,
-              "customerTotalUsd": 0.019135,
+              "agentTotalUsd": 0.073656,
+              "agentUsdPerMin": 0.041025,
+              "customerTotalUsd": 0.020592,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -4891,9 +4891,9 @@
               },
               "durationSec": 121,
               "turnCount": 4,
-              "agentTotalUsd": 0.12735,
-              "agentUsdPerMin": 0.063153,
-              "customerTotalUsd": 0.021535,
+              "agentTotalUsd": 0.081216,
+              "agentUsdPerMin": 0.040275,
+              "customerTotalUsd": 0.023349,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -5187,8 +5187,8 @@
               ]
             },
             "conversationMinutesTotal": 5.743,
-            "agentTotalUsd": 0.3614,
-            "agentWeightedUsdPerMin": 0.0629,
+            "agentTotalUsd": 0.2346,
+            "agentWeightedUsdPerMin": 0.0409,
             "firstAudioLatencyMs": {
               "count": 13,
               "median": 1983,
@@ -5243,9 +5243,9 @@
               },
               "durationSec": 107.1,
               "turnCount": 4,
-              "agentTotalUsd": 0.11173,
-              "agentUsdPerMin": 0.062577,
-              "customerTotalUsd": 0.019785,
+              "agentTotalUsd": 0.072064,
+              "agentUsdPerMin": 0.040361,
+              "customerTotalUsd": 0.021537,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -5352,9 +5352,9 @@
               },
               "durationSec": 123.5,
               "turnCount": 5,
-              "agentTotalUsd": 0.130162,
-              "agentUsdPerMin": 0.063243,
-              "customerTotalUsd": 0.021009,
+              "agentTotalUsd": 0.084292,
+              "agentUsdPerMin": 0.040956,
+              "customerTotalUsd": 0.022803,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -5470,9 +5470,9 @@
               },
               "durationSec": 114,
               "turnCount": 4,
-              "agentTotalUsd": 0.11951,
-              "agentUsdPerMin": 0.062889,
-              "customerTotalUsd": 0.020879,
+              "agentTotalUsd": 0.07826,
+              "agentUsdPerMin": 0.041182,
+              "customerTotalUsd": 0.022691,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -5643,8 +5643,8 @@
               ]
             },
             "conversationMinutesTotal": 3.653,
-            "agentTotalUsd": 0.3062,
-            "agentWeightedUsdPerMin": 0.0838,
+            "agentTotalUsd": 0.1885,
+            "agentWeightedUsdPerMin": 0.0516,
             "firstAudioLatencyMs": {
               "count": 12,
               "median": 1707,
@@ -5704,9 +5704,9 @@
               },
               "durationSec": 71,
               "turnCount": 4,
-              "agentTotalUsd": 0.099723,
-              "agentUsdPerMin": 0.084333,
-              "customerTotalUsd": 0.010595,
+              "agentTotalUsd": 0.06141,
+              "agentUsdPerMin": 0.051933,
+              "customerTotalUsd": 0.011283,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -5813,9 +5813,9 @@
               },
               "durationSec": 69.7,
               "turnCount": 4,
-              "agentTotalUsd": 0.098119,
-              "agentUsdPerMin": 0.084453,
-              "customerTotalUsd": 0.010274,
+              "agentTotalUsd": 0.0604,
+              "agentUsdPerMin": 0.051988,
+              "customerTotalUsd": 0.010979,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -5922,9 +5922,9 @@
               },
               "durationSec": 78.5,
               "turnCount": 4,
-              "agentTotalUsd": 0.108311,
-              "agentUsdPerMin": 0.082818,
-              "customerTotalUsd": 0.012743,
+              "agentTotalUsd": 0.066698,
+              "agentUsdPerMin": 0.051,
+              "customerTotalUsd": 0.013747,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -6201,8 +6201,8 @@
               ]
             },
             "conversationMinutesTotal": 7.539,
-            "agentTotalUsd": 0.491,
-            "agentWeightedUsdPerMin": 0.0651,
+            "agentTotalUsd": 0.314,
+            "agentWeightedUsdPerMin": 0.0416,
             "firstAudioLatencyMs": {
               "count": 13,
               "median": 2081,
@@ -6272,9 +6272,9 @@
               },
               "durationSec": 141.5,
               "turnCount": 4,
-              "agentTotalUsd": 0.161557,
-              "agentUsdPerMin": 0.068506,
-              "customerTotalUsd": 0.02478,
+              "agentTotalUsd": 0.102025,
+              "agentUsdPerMin": 0.043262,
+              "customerTotalUsd": 0.026613,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -6421,9 +6421,9 @@
               },
               "durationSec": 167.7,
               "turnCount": 5,
-              "agentTotalUsd": 0.184897,
-              "agentUsdPerMin": 0.066165,
-              "customerTotalUsd": 0.030046,
+              "agentTotalUsd": 0.116224,
+              "agentUsdPerMin": 0.04159,
+              "customerTotalUsd": 0.032376,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -6579,9 +6579,9 @@
               },
               "durationSec": 143.2,
               "turnCount": 5,
-              "agentTotalUsd": 0.144553,
-              "agentUsdPerMin": 0.060576,
-              "customerTotalUsd": 0.027587,
+              "agentTotalUsd": 0.095746,
+              "agentUsdPerMin": 0.040123,
+              "customerTotalUsd": 0.030137,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -6782,8 +6782,8 @@
               ]
             },
             "conversationMinutesTotal": 1.123,
-            "agentTotalUsd": 0.1219,
-            "agentWeightedUsdPerMin": 0.1085,
+            "agentTotalUsd": 0.0775,
+            "agentWeightedUsdPerMin": 0.0691,
             "firstAudioLatencyMs": {
               "count": 6,
               "median": 1623.5,
@@ -6833,9 +6833,9 @@
               },
               "durationSec": 22,
               "turnCount": 2,
-              "agentTotalUsd": 0.040635,
-              "agentUsdPerMin": 0.110657,
-              "customerTotalUsd": 0.004581,
+              "agentTotalUsd": 0.026115,
+              "agentUsdPerMin": 0.071117,
+              "customerTotalUsd": 0.004933,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -6900,9 +6900,9 @@
               },
               "durationSec": 22.6,
               "turnCount": 2,
-              "agentTotalUsd": 0.042232,
-              "agentUsdPerMin": 0.112314,
-              "customerTotalUsd": 0.00432,
+              "agentTotalUsd": 0.027316,
+              "agentUsdPerMin": 0.072646,
+              "customerTotalUsd": 0.00459,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -6967,9 +6967,9 @@
               },
               "durationSec": 22.8,
               "turnCount": 2,
-              "agentTotalUsd": 0.038999,
-              "agentUsdPerMin": 0.102684,
-              "customerTotalUsd": 0.004531,
+              "agentTotalUsd": 0.024116,
+              "agentUsdPerMin": 0.063497,
+              "customerTotalUsd": 0.004872,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -7203,8 +7203,8 @@
               ]
             },
             "conversationMinutesTotal": 4.795,
-            "agentTotalUsd": 0.296,
-            "agentWeightedUsdPerMin": 0.0617,
+            "agentTotalUsd": 0.1885,
+            "agentWeightedUsdPerMin": 0.0393,
             "firstAudioLatencyMs": {
               "count": 11,
               "median": 2127,
@@ -7259,9 +7259,9 @@
               },
               "durationSec": 96,
               "turnCount": 4,
-              "agentTotalUsd": 0.091498,
-              "agentUsdPerMin": 0.057178,
-              "customerTotalUsd": 0.01753,
+              "agentTotalUsd": 0.05962,
+              "agentUsdPerMin": 0.037257,
+              "customerTotalUsd": 0.019154,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -7349,9 +7349,9 @@
               },
               "durationSec": 95,
               "turnCount": 4,
-              "agentTotalUsd": 0.099384,
-              "agentUsdPerMin": 0.062746,
-              "customerTotalUsd": 0.016772,
+              "agentTotalUsd": 0.064206,
+              "agentUsdPerMin": 0.040536,
+              "customerTotalUsd": 0.018073,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -7439,9 +7439,9 @@
               },
               "durationSec": 96.6,
               "turnCount": 3,
-              "agentTotalUsd": 0.105115,
-              "agentUsdPerMin": 0.065269,
-              "customerTotalUsd": 0.015454,
+              "agentTotalUsd": 0.064657,
+              "agentUsdPerMin": 0.040147,
+              "customerTotalUsd": 0.016474,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -7714,8 +7714,8 @@
               ]
             },
             "conversationMinutesTotal": 7.337,
-            "agentTotalUsd": 0.5075,
-            "agentWeightedUsdPerMin": 0.0692,
+            "agentTotalUsd": 0.3141,
+            "agentWeightedUsdPerMin": 0.0428,
             "firstAudioLatencyMs": {
               "count": 15,
               "median": 2259,
@@ -7775,9 +7775,9 @@
               },
               "durationSec": 165.4,
               "turnCount": 6,
-              "agentTotalUsd": 0.193382,
-              "agentUsdPerMin": 0.070134,
-              "customerTotalUsd": 0.02621,
+              "agentTotalUsd": 0.118736,
+              "agentUsdPerMin": 0.043062,
+              "customerTotalUsd": 0.027496,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -7922,9 +7922,9 @@
               },
               "durationSec": 146.2,
               "turnCount": 5,
-              "agentTotalUsd": 0.172512,
-              "agentUsdPerMin": 0.070778,
-              "customerTotalUsd": 0.022422,
+              "agentTotalUsd": 0.108558,
+              "agentUsdPerMin": 0.044539,
+              "customerTotalUsd": 0.023616,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -8060,9 +8060,9 @@
               },
               "durationSec": 128.6,
               "turnCount": 4,
-              "agentTotalUsd": 0.14165,
-              "agentUsdPerMin": 0.066109,
-              "customerTotalUsd": 0.020124,
+              "agentTotalUsd": 0.086804,
+              "agentUsdPerMin": 0.040512,
+              "customerTotalUsd": 0.021423,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
@@ -8169,13 +8169,13 @@
       },
       "agentPricing": {
         "model": "gpt-realtime-2.1",
-        "totalUsd": 3.9836,
-        "weightedUsdPerMin": 0.0749,
+        "totalUsd": 2.4865,
+        "weightedUsdPerMin": 0.0467,
         "perCallUsdPerMin": {
           "count": 21,
-          "median": 0.076343,
-          "min": 0.065401,
-          "max": 0.079449
+          "median": 0.047454,
+          "min": 0.042285,
+          "max": 0.053097
         }
       },
       "customerSimulatorPricing": {
@@ -8210,7 +8210,7 @@
           "audioInput": 0.31251199999999996,
           "cachedAudioInput": 0.00735,
           "textOutput": 0.42148800000000003,
-          "audioOutput": 2.9034240000000007
+          "audioOutput": 1.4063459999999999
         }
       },
       "prompts": [
@@ -8503,8 +8503,8 @@
               ]
             },
             "conversationMinutesTotal": 8.629,
-            "agentTotalUsd": 0.618,
-            "agentWeightedUsdPerMin": 0.0716,
+            "agentTotalUsd": 0.3762,
+            "agentWeightedUsdPerMin": 0.0436,
             "firstAudioLatencyMs": {
               "count": 21,
               "median": 2106,
@@ -8564,8 +8564,8 @@
               },
               "durationSec": 178.3,
               "turnCount": 7,
-              "agentTotalUsd": 0.213782,
-              "agentUsdPerMin": 0.071957,
+              "agentTotalUsd": 0.129731,
+              "agentUsdPerMin": 0.043666,
               "customerTotalUsd": null,
               "prematureBargeInCount": 0,
               "postProcess": {
@@ -8707,8 +8707,8 @@
               },
               "durationSec": 159.3,
               "turnCount": 7,
-              "agentTotalUsd": 0.191738,
-              "agentUsdPerMin": 0.072235,
+              "agentTotalUsd": 0.119468,
+              "agentUsdPerMin": 0.045008,
               "customerTotalUsd": null,
               "prematureBargeInCount": 0,
               "postProcess": {
@@ -8850,8 +8850,8 @@
               },
               "durationSec": 180.3,
               "turnCount": 7,
-              "agentTotalUsd": 0.212504,
-              "agentUsdPerMin": 0.070734,
+              "agentTotalUsd": 0.127034,
+              "agentUsdPerMin": 0.042285,
               "customerTotalUsd": null,
               "prematureBargeInCount": 0,
               "postProcess": {
@@ -9152,8 +9152,8 @@
               ]
             },
             "conversationMinutesTotal": 4.832,
-            "agentTotalUsd": 0.3262,
-            "agentWeightedUsdPerMin": 0.0675,
+            "agentTotalUsd": 0.212,
+            "agentWeightedUsdPerMin": 0.0439,
             "firstAudioLatencyMs": {
               "count": 8,
               "median": 2205.5,
@@ -9223,8 +9223,8 @@
               },
               "durationSec": 100.1,
               "turnCount": 4,
-              "agentTotalUsd": 0.115251,
-              "agentUsdPerMin": 0.069072,
+              "agentTotalUsd": 0.074991,
+              "agentUsdPerMin": 0.044943,
               "customerTotalUsd": null,
               "prematureBargeInCount": 0,
               "postProcess": {
@@ -9364,8 +9364,8 @@
               },
               "durationSec": 98.2,
               "turnCount": 4,
-              "agentTotalUsd": 0.111172,
-              "agentUsdPerMin": 0.06792,
+              "agentTotalUsd": 0.072199,
+              "agentUsdPerMin": 0.044109,
               "customerTotalUsd": null,
               "prematureBargeInCount": 0,
               "postProcess": {
@@ -9505,8 +9505,8 @@
               },
               "durationSec": 91.6,
               "turnCount": 4,
-              "agentTotalUsd": 0.099806,
-              "agentUsdPerMin": 0.065401,
+              "agentTotalUsd": 0.064826,
+              "agentUsdPerMin": 0.042479,
               "customerTotalUsd": null,
               "prematureBargeInCount": 0,
               "postProcess": {
@@ -9845,8 +9845,8 @@
               ]
             },
             "conversationMinutesTotal": 9.616,
-            "agentTotalUsd": 0.7403,
-            "agentWeightedUsdPerMin": 0.077,
+            "agentTotalUsd": 0.468,
+            "agentWeightedUsdPerMin": 0.0487,
             "firstAudioLatencyMs": {
               "count": 20,
               "median": 2209,
@@ -9921,8 +9921,8 @@
               },
               "durationSec": 197.3,
               "turnCount": 7,
-              "agentTotalUsd": 0.257856,
-              "agentUsdPerMin": 0.078398,
+              "agentTotalUsd": 0.162816,
+              "agentUsdPerMin": 0.049502,
               "customerTotalUsd": null,
               "prematureBargeInCount": 0,
               "postProcess": {
@@ -10165,8 +10165,8 @@
               },
               "durationSec": 186.8,
               "turnCount": 7,
-              "agentTotalUsd": 0.238798,
-              "agentUsdPerMin": 0.076684,
+              "agentTotalUsd": 0.152371,
+              "agentUsdPerMin": 0.04893,
               "customerTotalUsd": null,
               "prematureBargeInCount": 0,
               "postProcess": {
@@ -10408,8 +10408,8 @@
               },
               "durationSec": 192.8,
               "turnCount": 7,
-              "agentTotalUsd": 0.243678,
-              "agentUsdPerMin": 0.075834,
+              "agentTotalUsd": 0.152862,
+              "agentUsdPerMin": 0.047572,
               "customerTotalUsd": null,
               "prematureBargeInCount": 0,
               "postProcess": {
@@ -10795,8 +10795,8 @@
               ]
             },
             "conversationMinutesTotal": 9.034,
-            "agentTotalUsd": 0.7015,
-            "agentWeightedUsdPerMin": 0.0777,
+            "agentTotalUsd": 0.4314,
+            "agentWeightedUsdPerMin": 0.0478,
             "firstAudioLatencyMs": {
               "count": 12,
               "median": 1943,
@@ -10871,8 +10871,8 @@
               },
               "durationSec": 173.9,
               "turnCount": 4,
-              "agentTotalUsd": 0.224297,
-              "agentUsdPerMin": 0.077403,
+              "agentTotalUsd": 0.139388,
+              "agentUsdPerMin": 0.048102,
               "customerTotalUsd": null,
               "prematureBargeInCount": 0,
               "postProcess": {
@@ -11140,8 +11140,8 @@
               },
               "durationSec": 175.7,
               "turnCount": 4,
-              "agentTotalUsd": 0.226738,
-              "agentUsdPerMin": 0.077445,
+              "agentTotalUsd": 0.139783,
+              "agentUsdPerMin": 0.047745,
               "customerTotalUsd": null,
               "prematureBargeInCount": 0,
               "postProcess": {
@@ -11409,8 +11409,8 @@
               },
               "durationSec": 192.5,
               "turnCount": 4,
-              "agentTotalUsd": 0.250491,
-              "agentUsdPerMin": 0.078091,
+              "agentTotalUsd": 0.152217,
+              "agentUsdPerMin": 0.047454,
               "customerTotalUsd": null,
               "prematureBargeInCount": 0,
               "postProcess": {
@@ -11828,8 +11828,8 @@
               ]
             },
             "conversationMinutesTotal": 5.488,
-            "agentTotalUsd": 0.4323,
-            "agentWeightedUsdPerMin": 0.0788,
+            "agentTotalUsd": 0.288,
+            "agentWeightedUsdPerMin": 0.0525,
             "firstAudioLatencyMs": {
               "count": 12,
               "median": 1817.5,
@@ -11889,8 +11889,8 @@
               },
               "durationSec": 109.9,
               "turnCount": 4,
-              "agentTotalUsd": 0.145526,
-              "agentUsdPerMin": 0.079449,
+              "agentTotalUsd": 0.095927,
+              "agentUsdPerMin": 0.052371,
               "customerTotalUsd": null,
               "prematureBargeInCount": 1,
               "postProcess": {
@@ -12019,8 +12019,8 @@
               },
               "durationSec": 116.2,
               "turnCount": 4,
-              "agentTotalUsd": 0.151482,
-              "agentUsdPerMin": 0.078244,
+              "agentTotalUsd": 0.100794,
+              "agentUsdPerMin": 0.052063,
               "customerTotalUsd": null,
               "prematureBargeInCount": 1,
               "postProcess": {
@@ -12133,8 +12133,8 @@
               },
               "durationSec": 103.2,
               "turnCount": 4,
-              "agentTotalUsd": 0.135326,
-              "agentUsdPerMin": 0.078698,
+              "agentTotalUsd": 0.091304,
+              "agentUsdPerMin": 0.053097,
               "customerTotalUsd": null,
               "prematureBargeInCount": 1,
               "postProcess": {
@@ -12463,8 +12463,8 @@
               ]
             },
             "conversationMinutesTotal": 4.546,
-            "agentTotalUsd": 0.3505,
-            "agentWeightedUsdPerMin": 0.0771,
+            "agentTotalUsd": 0.2169,
+            "agentWeightedUsdPerMin": 0.0477,
             "firstAudioLatencyMs": {
               "count": 8,
               "median": 1831.5,
@@ -12519,8 +12519,8 @@
               },
               "durationSec": 93.7,
               "turnCount": 4,
-              "agentTotalUsd": 0.121522,
-              "agentUsdPerMin": 0.07781,
+              "agentTotalUsd": 0.075124,
+              "agentUsdPerMin": 0.048102,
               "customerTotalUsd": null,
               "prematureBargeInCount": 0,
               "postProcess": {
@@ -12628,8 +12628,8 @@
               },
               "durationSec": 80.5,
               "turnCount": 4,
-              "agentTotalUsd": 0.102462,
-              "agentUsdPerMin": 0.076343,
+              "agentTotalUsd": 0.064347,
+              "agentUsdPerMin": 0.047944,
               "customerTotalUsd": null,
               "prematureBargeInCount": 0,
               "postProcess": {
@@ -12736,8 +12736,8 @@
               },
               "durationSec": 98.5,
               "turnCount": 4,
-              "agentTotalUsd": 0.12647,
-              "agentUsdPerMin": 0.077017,
+              "agentTotalUsd": 0.077432,
+              "agentUsdPerMin": 0.047154,
               "customerTotalUsd": null,
               "prematureBargeInCount": 0,
               "postProcess": {
@@ -13098,8 +13098,8 @@
               ]
             },
             "conversationMinutesTotal": 11.056,
-            "agentTotalUsd": 0.8147,
-            "agentWeightedUsdPerMin": 0.0737,
+            "agentTotalUsd": 0.4939,
+            "agentWeightedUsdPerMin": 0.0447,
             "firstAudioLatencyMs": {
               "count": 21,
               "median": 2011,
@@ -13169,8 +13169,8 @@
               },
               "durationSec": 224.8,
               "turnCount": 10,
-              "agentTotalUsd": 0.27735,
-              "agentUsdPerMin": 0.074011,
+              "agentTotalUsd": 0.169011,
+              "agentUsdPerMin": 0.045101,
               "customerTotalUsd": null,
               "prematureBargeInCount": 0,
               "postProcess": {
@@ -13342,8 +13342,8 @@
               },
               "durationSec": 222.9,
               "turnCount": 10,
-              "agentTotalUsd": 0.276934,
-              "agentUsdPerMin": 0.074559,
+              "agentTotalUsd": 0.167836,
+              "agentUsdPerMin": 0.045187,
               "customerTotalUsd": null,
               "prematureBargeInCount": 0,
               "postProcess": {
@@ -13520,8 +13520,8 @@
               },
               "durationSec": 215.7,
               "turnCount": 10,
-              "agentTotalUsd": 0.260412,
-              "agentUsdPerMin": 0.072439,
+              "agentTotalUsd": 0.157056,
+              "agentUsdPerMin": 0.043688,
               "customerTotalUsd": null,
               "prematureBargeInCount": 0,
               "postProcess": {

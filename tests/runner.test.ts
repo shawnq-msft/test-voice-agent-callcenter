@@ -183,12 +183,24 @@ describe("Agent total price and USD/min pricing calculation", () => {
     expect(usage.inputAudioTokens).toBe(19);
     expect(usage.inputCachedAudioTokens).toBe(64);
 
-    // 30s conversation = 0.5 min
-    const cost = calculateCost(usage, "gpt-realtime-2.1", 30_000);
-    const expectedTotal =
+    // 30s conversation = 0.5 min; default voiceType is "azure-standard" ($31/1M audio output per Scenario 2)
+    const costStd = calculateCost(usage, "gpt-realtime-2.1", 30_000, "azure-standard");
+    const expectedStd =
+      (135 * 4 + 960 * 0.4 + 19 * 32 + 64 * 0.4 + 46 * 24 + 175 * 31) / 1_000_000;
+    expect(costStd.totalUsd).toBeCloseTo(expectedStd, 6);
+    expect(costStd.usdPerMinute).toBeCloseTo(expectedStd * 2, 6);
+
+    // Native S2S voice output uses $64/1M audio output
+    const costNative = calculateCost(usage, "gpt-realtime-2.1", 30_000, "openai-native");
+    const expectedNative =
       (135 * 4 + 960 * 0.4 + 19 * 32 + 64 * 0.4 + 46 * 24 + 175 * 64) / 1_000_000;
-    expect(cost.totalUsd).toBeCloseTo(expectedTotal, 6);
-    expect(cost.usdPerMinute).toBeCloseTo(expectedTotal * 2, 6);
+    expect(costNative.totalUsd).toBeCloseTo(expectedNative, 6);
+
+    // Voice Live Standard (gpt-realtime-mini + Azure Standard voice per Scenario 3): cachedText=$0.10, audioOut=$26
+    const costMini = calculateCost(usage, "gpt-realtime-mini", 30_000, "azure-standard");
+    const expectedMini =
+      (135 * 0.66 + 960 * 0.1 + 19 * 11 + 64 * 0.33 + 46 * 2.64 + 175 * 26) / 1_000_000;
+    expect(costMini.totalUsd).toBeCloseTo(expectedMini, 6);
   });
 });
 

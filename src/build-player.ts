@@ -6,6 +6,7 @@ import {
   resolveVerifiedPrematureTurns,
   roundToHalfStar,
 } from "./evaluator.js";
+import { calculateCost } from "./pricing.js";
 import { loadRunResults } from "./report.js";
 import { getToolCatalogDocs, getToolsForCase } from "./tools.js";
 import type { CaseRepeatResult, TestCaseSpec } from "./types.js";
@@ -51,22 +52,31 @@ function buildSuitePayload(root: string, suite: SuiteInput) {
     }
   }
 
-  // Aggregate 6-category Agent tokens & USD
+  // Aggregate 6-category Agent tokens & USD using current official rate card (Scenario 2: Azure Standard Voice)
   const catTok = { textInput: 0, cachedTextInput: 0, audioInput: 0, cachedAudioInput: 0, textOutput: 0, audioOutput: 0 };
   const catUsd = { textInput: 0, cachedTextInput: 0, audioInput: 0, cachedAudioInput: 0, textOutput: 0, audioOutput: 0 };
+  const resolvedCosts = new Map<string, { agent: ReturnType<typeof calculateCost>; customer: ReturnType<typeof calculateCost> | null }>();
   for (const r of results) {
+    const convMs = r.conversationDurationMs ?? r.durationMs;
+    const ac = calculateCost(r.usage, r.config.model, convMs, "azure-standard");
+    const cc =
+      r.customerUsage && r.config.customerModel
+        ? calculateCost(r.customerUsage, r.config.customerModel, convMs, "azure-standard")
+        : null;
+    resolvedCosts.set(`${r.caseId}_r${r.repeatIndex}`, { agent: ac, customer: cc });
+
     catTok.textInput += r.usage.inputTextTokens;
     catTok.cachedTextInput += r.usage.inputCachedTextTokens;
     catTok.audioInput += r.usage.inputAudioTokens;
     catTok.cachedAudioInput += r.usage.inputCachedAudioTokens;
     catTok.textOutput += r.usage.outputTextTokens;
     catTok.audioOutput += r.usage.outputAudioTokens;
-    catUsd.textInput += r.agentCost.byCategoryUsd.textInput;
-    catUsd.cachedTextInput += r.agentCost.byCategoryUsd.cachedTextInput;
-    catUsd.audioInput += r.agentCost.byCategoryUsd.audioInput;
-    catUsd.cachedAudioInput += r.agentCost.byCategoryUsd.cachedAudioInput;
-    catUsd.textOutput += r.agentCost.byCategoryUsd.textOutput;
-    catUsd.audioOutput += r.agentCost.byCategoryUsd.audioOutput;
+    catUsd.textInput += ac.byCategoryUsd.textInput;
+    catUsd.cachedTextInput += ac.byCategoryUsd.cachedTextInput;
+    catUsd.audioInput += ac.byCategoryUsd.audioInput;
+    catUsd.cachedAudioInput += ac.byCategoryUsd.cachedAudioInput;
+    catUsd.textOutput += ac.byCategoryUsd.textOutput;
+    catUsd.audioOutput += ac.byCategoryUsd.audioOutput;
   }
 
   const perCaseSummary = (summary.perCase as Array<Record<string, unknown>>) ?? [];
@@ -173,6 +183,7 @@ function buildSuitePayload(root: string, suite: SuiteInput) {
           throw new Error(`Missing checked-in merged audio: ${audioRel}`);
         }
         const verifiedCutIns = resolveVerifiedPrematureTurns(r, root);
+        const rc = resolvedCosts.get(`${r.caseId}_r${r.repeatIndex}`);
         return {
           id: `${r.caseId}_r${r.repeatIndex}`,
           repeatIndex: r.repeatIndex,
@@ -181,9 +192,9 @@ function buildSuitePayload(root: string, suite: SuiteInput) {
           starRating: repeatStars[idx],
           durationSec: Math.round(((r.conversationDurationMs ?? r.durationMs) / 1000) * 10) / 10,
           turnCount: r.turns.length,
-          agentTotalUsd: r.agentCost.totalUsd,
-          agentUsdPerMin: r.agentCost.usdPerMinute,
-          customerTotalUsd: r.customerCost?.totalUsd ?? null,
+          agentTotalUsd: rc ? rc.agent.totalUsd : r.agentCost.totalUsd,
+          agentUsdPerMin: rc ? rc.agent.usdPerMinute : r.agentCost.usdPerMinute,
+          customerTotalUsd: rc && rc.customer ? rc.customer.totalUsd : null,
           prematureBargeInCount: verifiedCutIns.size,
           postProcess: r.audioPostProcess
             ? {
@@ -1253,13 +1264,13 @@ function buildHtml(): string {
       const totalUsd =
         (LIVE.usage.textIn * 4 + LIVE.usage.cachedTextIn * 0.4 +
          LIVE.usage.audioIn * 32 + LIVE.usage.cachedAudioIn * 0.4 +
-         LIVE.usage.textOut * 24 + LIVE.usage.audioOut * 64) / 1_000_000;
+         LIVE.usage.textOut * 24 + LIVE.usage.audioOut * 31) / 1_000_000;
       const elapsedSec = Math.max(1, (Date.now() - LIVE.startedAtMs) / 1000);
       const perMin = totalUsd / (elapsedSec / 60);
       const costEl = document.getElementById("liveCostTicker");
       if (costEl) {
         costEl.innerHTML =
-          '实时 Agent 费用（Pro Native 目录价）：<strong>' + fmtUsd(totalUsd) + '</strong> (' +
+          '实时 Agent 费用（Voice Live Pro · Azure Standard 音色目录价）：<strong>' + fmtUsd(totalUsd) + '</strong> (' +
           fmtUsd(perMin) + '/min · ' + elapsedSec.toFixed(1) + 's · ' + LIVE.usage.total.toLocaleString() + ' tok)';
       }
     }
@@ -1721,11 +1732,11 @@ function buildHtml(): string {
           (suite.customerModel ? '<tr><th>Customer Model</th><td><code>' + esc(suite.customerModel) + '</code></td><th>Customer Voice</th><td><code>' + esc(suite.customerVoiceName) + '</code></td></tr>' : '') +
           '<tr><th>Audio Post-Process</th><td colspan="3">' + esc(vl.postProcessSummary) + '</td></tr>' +
         '</tbody></table>' +
-        '<h3 style="margin:16px 0 8px;font-size:14px;">Agent 6 类 Token 成本明细（' + suite.totalMeasuredRuns + ' 通 · ' + Number(suite.totalConversationMinutes).toFixed(2) + ' 分钟）</h3>' +
+        '<h3 style="margin:16px 0 8px;font-size:14px;">Agent 6 类 Token 成本明细（' + suite.totalMeasuredRuns + ' 通 · ' + Number(suite.totalConversationMinutes).toFixed(2) + ' 分钟 · <a href="https://azure.microsoft.com/en-us/pricing/details/speech/" target="_blank" rel="noopener">官方目录价 Scenario 2</a>）</h3>' +
         '<table><thead><tr><th>计费维度</th><th>Tokens</th><th>单价 ($/1M)</th><th>费用 (USD)</th><th>占比</th></tr></thead><tbody>' +
-          '<tr><td>音频输出</td><td>' + Number(cb.tokens.audioOutput || 0).toLocaleString() + '</td><td>$64.00</td><td><strong>' + fmtUsd(cb.usd.audioOutput) + '</strong></td><td>' + pct(cb.usd.audioOutput) + '</td></tr>' +
-          '<tr><td>文本输出</td><td>' + Number(cb.tokens.textOutput || 0).toLocaleString() + '</td><td>$24.00</td><td>' + fmtUsd(cb.usd.textOutput) + '</td><td>' + pct(cb.usd.textOutput) + '</td></tr>' +
-          '<tr><td>音频输入（未缓存）</td><td>' + Number(cb.tokens.audioInput || 0).toLocaleString() + '</td><td>$32.00</td><td>' + fmtUsd(cb.usd.audioInput) + '</td><td>' + pct(cb.usd.audioInput) + '</td></tr>' +
+          '<tr><td>音频输出（Audio - Standard 音色）</td><td>' + Number(cb.tokens.audioOutput || 0).toLocaleString() + '</td><td>$31.00</td><td><strong>' + fmtUsd(cb.usd.audioOutput) + '</strong></td><td>' + pct(cb.usd.audioOutput) + '</td></tr>' +
+          '<tr><td>文本输出（Output 2: gpt-realtime-2.1）</td><td>' + Number(cb.tokens.textOutput || 0).toLocaleString() + '</td><td>$24.00</td><td>' + fmtUsd(cb.usd.textOutput) + '</td><td>' + pct(cb.usd.textOutput) + '</td></tr>' +
+          '<tr><td>音频输入（Native 未缓存）</td><td>' + Number(cb.tokens.audioInput || 0).toLocaleString() + '</td><td>$32.00</td><td>' + fmtUsd(cb.usd.audioInput) + '</td><td>' + pct(cb.usd.audioInput) + '</td></tr>' +
           '<tr><td>文本输入（未缓存）</td><td>' + Number(cb.tokens.textInput || 0).toLocaleString() + '</td><td>$4.00</td><td>' + fmtUsd(cb.usd.textInput) + '</td><td>' + pct(cb.usd.textInput) + '</td></tr>' +
           '<tr><td>文本输入（命中缓存）</td><td>' + Number(cb.tokens.cachedTextInput || 0).toLocaleString() + '</td><td>$0.40</td><td>' + fmtUsd(cb.usd.cachedTextInput) + '</td><td>' + pct(cb.usd.cachedTextInput) + '</td></tr>' +
           '<tr><td>音频输入（命中缓存）</td><td>' + Number(cb.tokens.cachedAudioInput || 0).toLocaleString() + '</td><td>$0.40</td><td>' + fmtUsd(cb.usd.cachedAudioInput) + '</td><td>' + pct(cb.usd.cachedAudioInput) + '</td></tr>' +

@@ -1,5 +1,7 @@
 import type { TokenUsageSummary } from "./types.js";
 
+export type VoiceBillingType = "azure-standard" | "openai-native" | "azure-custom";
+
 export interface ModelRateCard {
   id: string;
   model: string;
@@ -7,24 +9,27 @@ export interface ModelRateCard {
   currency: "USD";
   retrievedAt: string;
   source: string;
-  /** USD per 1,000,000 tokens (inclusive Voice Live public list prices) */
+  /** USD per 1,000,000 tokens (official Azure Speech Voice Live East US 2 public list prices) */
   rates: {
     textInput: number;
     cachedTextInput: number;
     audioInput: number;
     cachedAudioInput: number;
     textOutput: number;
+    /** Default Audio Output rate (Azure Standard TTS voice per Voice Live Scenario 2/3) */
     audioOutput: number;
   };
+  /** Audio Output USD per 1M tokens by voice type (Azure Standard vs Native S2S vs Azure Custom) */
+  audioOutputByVoiceType?: Partial<Record<VoiceBillingType, number>>;
 }
 
 export const RATE_CARDS: Record<string, ModelRateCard> = {
   "gpt-realtime-2.1": {
-    id: "pro-native-frontier",
+    id: "pro-native-in-azure-std-out",
     model: "gpt-realtime-2.1",
-    label: "Pro native (gpt-realtime-2.1)",
+    label: "Voice Live Pro (gpt-realtime-2.1 + Azure Standard Voice)",
     currency: "USD",
-    retrievedAt: "2026-09-20",
+    retrievedAt: "2026-12-10",
     source: "https://azure.microsoft.com/en-us/pricing/details/speech/",
     rates: {
       textInput: 4.0,
@@ -32,47 +37,62 @@ export const RATE_CARDS: Record<string, ModelRateCard> = {
       audioInput: 32.0,
       cachedAudioInput: 0.4,
       textOutput: 24.0,
-      audioOutput: 64.0,
+      audioOutput: 31.0,
+    },
+    audioOutputByVoiceType: {
+      "azure-standard": 31.0,
+      "openai-native": 64.0,
+      "azure-custom": 55.0,
     },
   },
   "gpt-realtime": {
-    id: "pro-native-gpt-realtime",
+    id: "pro-gpt-realtime-azure-std-out",
     model: "gpt-realtime",
-    label: "Pro native (gpt-realtime)",
+    label: "Voice Live Pro (gpt-realtime + Azure Standard Voice)",
     currency: "USD",
-    retrievedAt: "2026-09-20",
+    retrievedAt: "2026-12-10",
     source: "https://azure.microsoft.com/en-us/pricing/details/speech/",
     rates: {
       textInput: 4.0,
       cachedTextInput: 0.4,
       audioInput: 32.0,
       cachedAudioInput: 0.4,
-      textOutput: 24.0,
-      audioOutput: 64.0,
+      textOutput: 16.0,
+      audioOutput: 31.0,
+    },
+    audioOutputByVoiceType: {
+      "azure-standard": 31.0,
+      "openai-native": 64.0,
+      "azure-custom": 55.0,
     },
   },
   "gpt-realtime-mini": {
-    id: "standard-native",
+    id: "standard-native-in-azure-std-out",
     model: "gpt-realtime-mini",
-    label: "Standard native (gpt-realtime-mini)",
+    label: "Voice Live Standard (gpt-realtime-mini + Azure Standard Voice)",
     currency: "USD",
-    retrievedAt: "2026-09-20",
+    retrievedAt: "2026-12-10",
     source: "https://azure.microsoft.com/en-us/pricing/details/speech/",
     rates: {
       textInput: 0.66,
-      cachedTextInput: 0.33,
+      cachedTextInput: 0.1,
       audioInput: 11.0,
       cachedAudioInput: 0.33,
       textOutput: 2.64,
-      audioOutput: 22.0,
+      audioOutput: 26.0,
+    },
+    audioOutputByVoiceType: {
+      "azure-standard": 26.0,
+      "openai-native": 22.0,
+      "azure-custom": 50.0,
     },
   },
   "gpt-4.1": {
     id: "pro-standard-gpt41",
     model: "gpt-4.1",
-    label: "Pro standard voice (gpt-4.1)",
+    label: "Voice Live Pro (gpt-4.1 + Azure Standard Voice)",
     currency: "USD",
-    retrievedAt: "2026-09-20",
+    retrievedAt: "2026-12-10",
     source: "https://azure.microsoft.com/en-us/pricing/details/speech/",
     rates: {
       textInput: 4.0,
@@ -81,6 +101,10 @@ export const RATE_CARDS: Record<string, ModelRateCard> = {
       cachedAudioInput: 0.4,
       textOutput: 16.0,
       audioOutput: 31.0,
+    },
+    audioOutputByVoiceType: {
+      "azure-standard": 31.0,
+      "azure-custom": 55.0,
     },
   },
 };
@@ -180,9 +204,11 @@ export function calculateCost(
   usage: TokenUsageSummary,
   model: string,
   conversationDurationMs: number,
+  voiceType: VoiceBillingType = "azure-standard",
 ): CostBreakdown {
   const card = getRateCard(model);
   const r = card.rates;
+  const audioOutputRate = card.audioOutputByVoiceType?.[voiceType] ?? r.audioOutput;
 
   const byCategoryUsd = {
     textInput: (usage.inputTextTokens * r.textInput) / 1_000_000,
@@ -190,7 +216,7 @@ export function calculateCost(
     audioInput: (usage.inputAudioTokens * r.audioInput) / 1_000_000,
     cachedAudioInput: (usage.inputCachedAudioTokens * r.cachedAudioInput) / 1_000_000,
     textOutput: (usage.outputTextTokens * r.textOutput) / 1_000_000,
-    audioOutput: (usage.outputAudioTokens * r.audioOutput) / 1_000_000,
+    audioOutput: (usage.outputAudioTokens * audioOutputRate) / 1_000_000,
   };
 
   const totalUsd =

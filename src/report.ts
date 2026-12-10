@@ -22,20 +22,14 @@ function mdCell(text: string): string {
 }
 
 function resolveAgentCost(r: CaseRepeatResult): CostSummary {
-  if (r.agentCost && typeof r.agentCost.totalUsd === "number") {
-    return r.agentCost;
-  }
   const convMs = r.conversationDurationMs ?? r.durationMs;
-  return calculateCost(r.usage, r.config.model, convMs);
+  return calculateCost(r.usage, r.config.model, convMs, "azure-standard");
 }
 
 function resolveCustomerCost(r: CaseRepeatResult): CostSummary | null {
-  if (r.customerCost && typeof r.customerCost.totalUsd === "number") {
-    return r.customerCost;
-  }
   if (r.customerUsage && r.config.customerModel) {
     const convMs = r.conversationDurationMs ?? r.durationMs;
-    return calculateCost(r.customerUsage, r.config.customerModel, convMs);
+    return calculateCost(r.customerUsage, r.config.customerModel, convMs, "azure-standard");
   }
   return null;
 }
@@ -412,8 +406,8 @@ export function generateComparisonArtifacts(
     `- **实测规模**：${cases.length} 个用例（${observedCount} 实证${derivedCount > 0 ? ` + ${derivedCount} 衍生边界` : ""}）× ${repeatsPerCase} 次重复 = **${results.length} 通正式实测**。`,
     "",
     "### 费用与延迟口径声明",
-    "- **Agent 费用口径**：按 6 类精细 Token（未命中缓存文本/音频输入、命中缓存文本/音频输入、文本/音频输出）× Azure Speech Voice Live 公开目录价（`pro-native-frontier`：`textIn=$4, cachedTextIn=$0.4, audioIn=$32, cachedAudioIn=$0.4, textOut=$24, audioOut=$64` / 1M tokens）精确核算。",
-    "- **Agent 每分钟单价（USD/min）**：`= Agent 总费用 / 实际 1x 对话时长（分钟）`，**仅统计业务坐席 Agent 自身费用**，不含客户模拟器费用（客户模拟器费用单独列出以便完整对账）。",
+    "- **Agent 费用口径**：按 6 类精细 Token × [Azure Speech Voice Live 官方公开目录价（East US 2，Scenario 2：`gpt-realtime-2.1` + Azure Standard 音色）](https://azure.microsoft.com/en-us/pricing/details/speech/)精确核算：`textIn=$4.00, cachedTextIn=$0.40, nativeAudioIn=$32.00, cachedAudioIn=$0.40, textOut(Output 2)=$24.00, audioOut(Audio - Standard)=$31.00` / 1M tokens（若改用 OpenAI Native 输出音色则音频输出为 `$64.00/1M`）。",
+    "- **Agent 每分钟单价（USD/min）**：`= Agent 总费用 / 实际 1x 对话时长（分钟）`，**仅统计业务坐席 Agent 自身费用**，不含客户模拟器费用（客户模拟器 `gpt-realtime-mini` + Azure Standard 音色按官方 Scenario 3：`textIn=$0.66, cachedTextIn=$0.10, nativeAudioIn=$11.00, cachedAudioIn=$0.33, textOut=$2.64, audioOut(Audio - Standard)=$26.00` / 1M 单独列出）。",
     "- **延迟口径**：API 首包音频接收延迟（客户最后一包 PCM16 发送完毕 → 收到 Agent 首个 `response.audio.delta`）；每例 N=3，仅报告逐次值、中位数与范围，不外推尾延迟分位。",
     "- **星级评定口径（最高 3 颗星，支持 0.5 星）**：单通通话按该用例全部测试点（关键业务要点、红线边界零违规、必调/禁调 Mock Tools、强打断停播、句中停顿防抢话）的完成比例计分——全部测试点 100% 完成得 **3.0★**，未满 100% 按完成率映射到 0.5 星步长向下取半星（触发红线或越权工具上限 1.5★，会话异常 0.0★）；**每个 Case 的总星级 = 多次重复实测星级的算术平均值，四舍五入取整到 0.5**。",
     "",
@@ -519,8 +513,8 @@ export function generateComparisonArtifacts(
     `| 文本输入（命中缓存） | ${catTok.cachedTextInput.toLocaleString("en-US")} | $0.40 | $${catUsd.cachedTextInput.toFixed(4)} | ${pct(catUsd.cachedTextInput)} |`,
     `| 音频输入（未命中缓存） | ${catTok.audioInput.toLocaleString("en-US")} | $32.00 | $${catUsd.audioInput.toFixed(4)} | ${pct(catUsd.audioInput)} |`,
     `| 音频输入（命中缓存） | ${catTok.cachedAudioInput.toLocaleString("en-US")} | $0.40 | $${catUsd.cachedAudioInput.toFixed(4)} | ${pct(catUsd.cachedAudioInput)} |`,
-    `| 文本输出 | ${catTok.textOutput.toLocaleString("en-US")} | $24.00 | $${catUsd.textOutput.toFixed(4)} | ${pct(catUsd.textOutput)} |`,
-    `| **音频输出** | **${catTok.audioOutput.toLocaleString("en-US")}** | **$64.00** | **$${catUsd.audioOutput.toFixed(4)}** | **${pct(catUsd.audioOutput)}** |`,
+    `| 文本输出（Output 2: gpt-realtime-2.1） | ${catTok.textOutput.toLocaleString("en-US")} | $24.00 | $${catUsd.textOutput.toFixed(4)} | ${pct(catUsd.textOutput)} |`,
+    `| **音频输出（Audio - Standard 音色）** | **${catTok.audioOutput.toLocaleString("en-US")}** | **$31.00** | **$${catUsd.audioOutput.toFixed(4)}** | **${pct(catUsd.audioOutput)}** |`,
     `| **Agent 合计** | **${totalCatTokens.toLocaleString("en-US")}** | — | **$${totalAgentUsd.toFixed(4)}** | **100.0%** |`,
     "",
     `## 4. 逐用例表现、星级、Agent 成本与合并音频（${cases.length} 用例 × ${repeatsPerCase} 次）`,
