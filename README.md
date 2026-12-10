@@ -74,8 +74,11 @@ npm run build
 # Rebuild static HTML5 audio player (index.html + player-data.json)
 npm run build:player
 
-# Note: "🎙 Let me test" works directly on GitHub Pages (BYOK: enter your own Azure Endpoint/Region + API Key in-browser; zero keys stored in repo).
-# Optional local Entra ID proxy (no API key needed locally):
+# Note: "🎙 Let me test" works directly on GitHub Pages (supports both API Key and Entra ID Access Token in-browser; zero keys stored in repo).
+# Get an Entra ID Access Token via Azure CLI (requires custom subdomain endpoint, e.g. https://<resource>.services.ai.azure.com):
+az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv
+
+# Optional local Entra ID proxy (no API key or manual token paste needed locally):
 npm run live
 
 # Human Recording Suite (7 scenarios x 3 repeats)

@@ -267,6 +267,34 @@
       grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between;
       align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted);
     }
+    .auth-tabs {
+      grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+    }
+    .auth-tab {
+      padding: 6px 12px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--muted); font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .auth-tab.active {
+      background: var(--accent-soft); border-color: var(--accent); color: #fff;
+    }
+    .az-help {
+      grid-column: 1 / -1; padding: 10px 12px; border-radius: 8px;
+      background: rgba(11, 16, 32, 0.78); border: 1px solid var(--border); font-size: 12px;
+    }
+    .az-help-title {
+      font-weight: 700; color: var(--accent); margin-bottom: 6px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .cmd-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #070b15; border: 1px solid var(--border); border-radius: 6px;
+      padding: 6px 8px; margin-top: 5px;
+    }
+    .cmd-row code {
+      font-family: Consolas, monospace; font-size: 11.5px; color: #dbe9ff;
+      white-space: pre-wrap; word-break: break-all; flex: 1;
+    }
+    .btn.xs { padding: 3px 8px; font-size: 11.5px; white-space: nowrap; }
     .live-bar {
       display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
       padding: 12px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border);
@@ -475,7 +503,7 @@
         '<div class="let-me-test-bar">' +
           '<div class="let-me-test-copy">' +
             '<strong>用你的麦克风实时体验 ' + esc(tc.id) + '（与评测配置完全一致）</strong>' +
-            '输入你自己的 Azure Endpoint / Region 和 API Key 直连 Azure Voice Live，支持自然打断与本地 Mock Tools 回调（仅留存在当前浏览器，仓库不含任何密钥）。' +
+            '支持 API Key 或 Entra ID Access Token（<code>az</code> CLI 获取）直连 Azure Voice Live，支持自然打断与本地 Mock Tools 回调（凭证仅留存在当前标签页，仓库不含任何密钥）。' +
           '</div>' +
           '<button class="btn live-hero" id="btnLetMeTest">🎙 Let me test</button>' +
         '</div>';
@@ -638,6 +666,7 @@
       pendingToolResponseCreate: false,
       userCurrentlySpeaking: false,
       usage: null,
+      authMode: "key",
     };
 
     const BROWSER_VEHICLE_CATALOG = [
@@ -737,38 +766,94 @@
       return { error: "UNKNOWN_TOOL", message: "Unregistered mock tool: " + name };
     }
 
-    function resolveAzureVoiceLiveWsUrl(endpointOrRegion, apiKey, model, apiVersion) {
+    function inspectJwtExpiry(rawToken) {
+      const cleaned = String(rawToken || "").trim().replace(/^Bearer\s+/i, "").replace(/^["']|["']$/g, "");
+      const parts = cleaned.split(".");
+      if (parts.length !== 3) return { cleaned, isJwt: false, expired: false, remainingMin: null };
+      try {
+        const b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+        const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+        const payload = JSON.parse(atob(padded));
+        const expMs = typeof payload.exp === "number" ? payload.exp * 1000 : null;
+        if (!expMs) return { cleaned, isJwt: true, expired: false, remainingMin: null };
+        const diffMs = expMs - Date.now();
+        return {
+          cleaned,
+          isJwt: true,
+          expired: diffMs <= 0,
+          remainingMin: Math.max(0, Math.round(diffMs / 60000)),
+          expText: new Date(expMs).toLocaleTimeString(),
+        };
+      } catch {
+        return { cleaned, isJwt: false, expired: false, remainingMin: null };
+      }
+    }
+
+    function resolveAzureVoiceLiveWsUrl(endpointOrRegion, authMode, secretValue, model, apiVersion) {
       const raw = String(endpointOrRegion || "").trim();
-      const key = String(apiKey || "").trim();
-      if (!raw) throw new Error("请先输入 Azure Resource Endpoint 或 Region（如 https://<resource>.services.ai.azure.com 或 eastus2）");
-      if (!key) throw new Error("请先输入你的 Azure API Key");
+      const mode = authMode === "token" ? "token" : "key";
+      const rawSecret = String(secretValue || "").trim().replace(/^["']|["']$/g, "");
+
+      if (!raw) {
+        throw new Error(
+          mode === "token"
+            ? "请先输入 Azure 自定义子域名 Endpoint（如 https://<resource>.services.ai.azure.com 或 https://<resource>.cognitiveservices.azure.com）"
+            : "请先输入 Azure Resource Endpoint 或 Region（如 https://<resource>.services.ai.azure.com 或 eastus2）"
+        );
+      }
+      if (!rawSecret) {
+        throw new Error(mode === "token" ? "请先粘贴由 az CLI 获取的 Entra ID Access Token" : "请先输入你的 Azure API Key");
+      }
 
       let baseUrl;
       if (/^[a-z0-9-]+$/i.test(raw)) {
-        // Bare Azure region (e.g. eastus2, swedencentral, westus2)
+        if (mode === "token") {
+          throw new Error("Entra ID Token 模式要求填写资源的自定义子域名 Endpoint（例如 https://<resource>.services.ai.azure.com），Azure 不支持用区域名进行 Token 鉴权。");
+        }
         baseUrl = "https://" + raw.toLowerCase() + ".api.cognitive.microsoft.com/";
       } else {
         baseUrl = /^https?:\/\//i.test(raw) ? raw : "https://" + raw;
       }
 
       const u = new URL(baseUrl);
-      const hostOk = /^[a-z0-9][a-z0-9-]*\.(?:services\.ai\.azure\.com|cognitiveservices\.azure\.com|api\.cognitive\.microsoft\.com)$/i.test(u.hostname);
-      if (!hostOk) {
+      const isCustomSubdomain = /^[a-z0-9][a-z0-9-]*\.(?:services\.ai\.azure\.com|cognitiveservices\.azure\.com)$/i.test(u.hostname);
+      const isRegionalHost = /^[a-z0-9][a-z0-9-]*\.api\.cognitive\.microsoft\.com$/i.test(u.hostname);
+      if (mode === "token" && !isCustomSubdomain) {
+        if (isRegionalHost) {
+          throw new Error("Entra ID Token 鉴权不支持 *.api.cognitive.microsoft.com 区域域名，请改填资源的自定义子域名（*.services.ai.azure.com 或 *.cognitiveservices.azure.com）。");
+        }
+        throw new Error("为保护你的 Token，仅允许连接官方 Azure 自定义子域名（*.services.ai.azure.com / *.cognitiveservices.azure.com）");
+      }
+      if (mode === "key" && !isCustomSubdomain && !isRegionalHost) {
         throw new Error("为保护你的密钥，仅允许连接官方 Azure 域名（*.services.ai.azure.com / *.cognitiveservices.azure.com / *.api.cognitive.microsoft.com）");
       }
+
       u.protocol = "wss:";
       u.pathname = "/voice-live/realtime";
       u.search = "";
       u.searchParams.set("api-version", apiVersion || "2026-07-15");
       u.searchParams.set("model", model || "gpt-realtime-2.1");
-      u.searchParams.set("api-key", key);
-      return u.toString();
+
+      if (mode === "token") {
+        const jwtInfo = inspectJwtExpiry(rawSecret);
+        if (!jwtInfo.cleaned) throw new Error("请先粘贴有效的 Entra ID Access Token");
+        if (jwtInfo.expired) {
+          throw new Error("该 Access Token 已于 " + jwtInfo.expText + " 过期，请重新执行下方 az 命令获取新 Token。");
+        }
+        // Verified against Azure Voice Live browser wire protocol: ?authorization=Bearer <jwt>
+        u.searchParams.set("authorization", "Bearer " + jwtInfo.cleaned);
+        return { url: u.toString(), tokenRemainingMin: jwtInfo.remainingMin };
+      }
+
+      u.searchParams.set("api-key", rawSecret);
+      return { url: u.toString(), tokenRemainingMin: null };
     }
 
     function redactSecret(msg) {
       return String(msg || "")
-        .replace(/([?&](?:api-key|key|token|access_token)=)[^&#\s]*/gi, "$1[redacted]")
-        .replace(/Bearer\s+\S+/gi, "Bearer [redacted]");
+        .replace(/([?&](?:api-key|authorization|key|token|access_token)=)[^&#\s]*/gi, "$1[redacted]")
+        .replace(/Bearer\s+\S+/gi, "Bearer [redacted]")
+        .replace(/eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g, "[redacted-jwt]");
     }
 
     function int16ToBase64(int16Arr) {
@@ -940,27 +1025,37 @@
       const epEl = document.getElementById("liveEndpointInput");
       const keyEl = document.getElementById("liveKeyInput");
       const epVal = epEl ? epEl.value.trim() : "";
-      const keyVal = keyEl ? keyEl.value.trim() : "";
+      const secretVal = keyEl ? keyEl.value.trim() : "";
+      const authMode = LIVE.authMode === "token" ? "token" : "key";
       const vl = tc.voiceLiveSettings || {};
 
-      let wsUrl;
+      let resolved;
       try {
-        wsUrl = resolveAzureVoiceLiveWsUrl(epVal, keyVal, vl.model || "gpt-realtime-2.1", vl.apiVersion || "2026-07-15");
+        resolved = resolveAzureVoiceLiveWsUrl(epVal, authMode, secretVal, vl.model || "gpt-realtime-2.1", vl.apiVersion || "2026-07-15");
       } catch (err) {
-        setLiveUiState("warn", "请先填写有效的 Azure Endpoint / Region 和 API Key");
+        setLiveUiState("warn", authMode === "token" ? "请填写有效的自定义子域名 Endpoint 和未过期的 Access Token" : "请先填写有效的 Azure Endpoint / Region 和 API Key");
         appendLiveFeed('<div class="live-sys" style="color:#ff8e99;">' + esc(err.message) + '</div>');
         return;
       }
+      const wsUrl = resolved.url;
 
       sessionStorage.setItem("vl_byok_endpoint", epVal);
-      sessionStorage.setItem("vl_byok_key", keyVal);
+      sessionStorage.setItem("vl_byok_auth_mode", authMode);
+      if (authMode === "token") {
+        sessionStorage.setItem("vl_byok_token", secretVal);
+      } else {
+        sessionStorage.setItem("vl_byok_key", secretVal);
+      }
 
       stopLiveCall();
       LIVE.activeCaseId = tc.id;
       LIVE.startedAtMs = Date.now();
       LIVE.greetingPending = true;
       LIVE.usage = null;
-      setLiveUiState("connecting", "正在请求麦克风权限并直连 Azure Voice Live...");
+      const tokenHint = authMode === "token" && resolved.tokenRemainingMin !== null
+        ? "（Token 剩余约 " + resolved.tokenRemainingMin + " 分钟）"
+        : "";
+      setLiveUiState("connecting", "正在请求麦克风权限并直连 Azure Voice Live" + tokenHint + "...");
 
       try {
         LIVE.micStream = await navigator.mediaDevices.getUserMedia({
@@ -1157,9 +1252,10 @@
       };
 
       ws.onerror = () => {
-        appendLiveFeed(
-          '<div class="live-sys" style="color:#ff8e99;">连接 Azure Voice Live 失败：请核对 Endpoint / Region（如 https://&lt;resource&gt;.services.ai.azure.com 或 eastus2）、API Key 权限以及该区域是否支持 ' + esc(vl.model) + '。</div>'
-        );
+        const hint = authMode === "token"
+          ? "连接 Azure Voice Live 失败：请核对自定义子域名 Endpoint（如 https://<resource>.services.ai.azure.com）、Access Token 未过期，以及当前账号在该资源上拥有 Cognitive Services User / Azure AI User RBAC 权限。"
+          : "连接 Azure Voice Live 失败：请核对 Endpoint / Region（如 https://<resource>.services.ai.azure.com 或 eastus2）、API Key 权限以及该区域是否支持 " + vl.model + "。";
+        appendLiveFeed('<div class="live-sys" style="color:#ff8e99;">' + esc(hint) + '</div>');
       };
 
       ws.onclose = (ev) => {
@@ -1172,8 +1268,16 @@
     function openLiveTestModal(tc) {
       stopLiveCall();
       const vl = tc.voiceLiveSettings || {};
+      const savedMode = sessionStorage.getItem("vl_byok_auth_mode") === "token" ? "token" : "key";
+      LIVE.authMode = savedMode;
       const savedEp = sessionStorage.getItem("vl_byok_endpoint") || "";
       const savedKey = sessionStorage.getItem("vl_byok_key") || "";
+      const savedTok = sessionStorage.getItem("vl_byok_token") || "";
+
+      const azCmdGeneric = "az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv";
+      const azCmdPsClip = "az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv | Set-Clipboard";
+      const azCmdMacClip = "az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv | pbcopy";
+
       const body =
         '<div class="detail-sub" style="margin-top:0;margin-bottom:10px;">' +
           '<span class="pill blue">' + esc(vl.model) + '</span>' +
@@ -1182,17 +1286,35 @@
           '<span class="pill">' + esc(tc.promptLabel) + ' · ' + tc.mountedTools.length + ' Mock Tools</span>' +
         '</div>' +
         '<div class="cred-grid">' +
-          '<div class="field">' +
-            '<label for="liveEndpointInput">Azure Endpoint 或 Region</label>' +
-            '<input id="liveEndpointInput" type="text" placeholder="https://<resource>.services.ai.azure.com 或 eastus2" value="' + esc(savedEp) + '" />' +
+          '<div class="auth-tabs">' +
+            '<span style="font-size:12px;color:var(--muted);font-weight:600;">鉴权方式：</span>' +
+            '<button class="auth-tab ' + (savedMode === "key" ? "active" : "") + '" id="tabAuthKey" type="button">🔑 API Key</button>' +
+            '<button class="auth-tab ' + (savedMode === "token" ? "active" : "") + '" id="tabAuthToken" type="button">🪪 Entra ID Token (az CLI)</button>' +
           '</div>' +
           '<div class="field">' +
-            '<label for="liveKeyInput">Azure API Key (BYOK)</label>' +
-            '<input id="liveKeyInput" type="password" autocomplete="off" placeholder="粘贴你的 Azure AI Services / Speech Key" value="' + esc(savedKey) + '" />' +
+            '<label id="liveEndpointLabel" for="liveEndpointInput">' + (savedMode === "token" ? "Azure 自定义子域名 Endpoint（必填）" : "Azure Endpoint 或 Region") + '</label>' +
+            '<input id="liveEndpointInput" type="text" placeholder="' + (savedMode === "token" ? "https://<resource>.services.ai.azure.com" : "https://<resource>.services.ai.azure.com 或 eastus2") + '" value="' + esc(savedEp) + '" />' +
+          '</div>' +
+          '<div class="field">' +
+            '<label id="liveKeyLabel" for="liveKeyInput">' + (savedMode === "token" ? "Entra ID Access Token (JWT)" : "Azure API Key (BYOK)") + '</label>' +
+            '<input id="liveKeyInput" type="password" autocomplete="off" placeholder="' + (savedMode === "token" ? "粘贴 az account get-access-token 输出的 eyJ...（可带或不带 Bearer）" : "粘贴你的 Azure AI Services / Speech Key") + '" value="' + esc(savedMode === "token" ? savedTok : savedKey) + '" />' +
+          '</div>' +
+          '<div class="az-help" id="azHelpBox" style="display:' + (savedMode === "token" ? "block" : "none") + ';">' +
+            '<div class="az-help-title">' +
+              '<span>💡 如何用 Azure CLI (<code>az</code>) 获取 Entra ID Access Token（免 Key，有效期约 60 分钟）</span>' +
+              '<span class="muted" style="font-weight:400;">前置条件：已 <code>az login</code> 且对目标资源有 <code>Cognitive Services User</code> / <code>Azure AI User</code> 权限</span>' +
+            '</div>' +
+            '<div class="muted">1) 通用命令（Bash / PowerShell，也支持 <code>--resource https://cognitiveservices.azure.com</code>）：</div>' +
+            '<div class="cmd-row"><code>' + esc(azCmdGeneric) + '</code><button class="btn xs" type="button" data-copy="' + esc(azCmdGeneric) + '">📋 复制</button></div>' +
+            '<div class="muted" style="margin-top:6px;">2) Windows PowerShell 直接复制到剪贴板：</div>' +
+            '<div class="cmd-row"><code>' + esc(azCmdPsClip) + '</code><button class="btn xs" type="button" data-copy="' + esc(azCmdPsClip) + '">📋 复制</button></div>' +
+            '<div class="muted" style="margin-top:6px;">3) macOS 直接复制到剪贴板：</div>' +
+            '<div class="cmd-row"><code>' + esc(azCmdMacClip) + '</code><button class="btn xs" type="button" data-copy="' + esc(azCmdMacClip) + '">📋 复制</button></div>' +
+            '<div class="muted" style="margin-top:6px;">注意：Token 鉴权需填写资源的自定义子域名 Endpoint（<code>https://&lt;resource&gt;.services.ai.azure.com</code> 或 <code>*.cognitiveservices.azure.com</code>），不能只填区域名。</div>' +
           '</div>' +
           '<div class="cred-note">' +
-            '<span>🔒 Key 仅保存在当前标签页 <code>sessionStorage</code>，浏览器直连官方 Azure Voice Live，绝不上传第三方。</span>' +
-            '<button class="btn" id="btnLiveClearKey" type="button">清除 Key</button>' +
+            '<span>🔒 Key / Token 仅保存在当前标签页 <code>sessionStorage</code>，浏览器直连官方 Azure Voice Live，绝不上传第三方。</span>' +
+            '<button class="btn" id="btnLiveClearKey" type="button">清除凭证</button>' +
           '</div>' +
         '</div>' +
         '<div class="live-bar">' +
@@ -1200,7 +1322,7 @@
           '<button class="btn" id="btnLiveMute" disabled>🔇 静音</button>' +
           '<button class="btn danger" id="btnLiveStop" disabled>🔴 挂断</button>' +
           '<span class="dot warn" id="liveDot"></span>' +
-          '<span id="liveStatusText" style="font-size:12.5px;">填入 Endpoint/Region 与 Key 后点击「开始通话」</span>' +
+          '<span id="liveStatusText" style="font-size:12.5px;">' + (savedMode === "token" ? "填入自定义 Endpoint 与 az Token 后点击「开始通话」" : "填入 Endpoint/Region 与 Key 后点击「开始通话」") + '</span>' +
           '<div class="meter-wrap" title="麦克风音量"><div class="meter-fill" id="liveMeterFill"></div></div>' +
         '</div>' +
         '<div id="liveCostTicker" class="muted" style="font-size:12px;margin-bottom:8px;">实时 Agent 费用：待通话开始</div>' +
@@ -1209,6 +1331,54 @@
         '</div>';
 
       openModal("🎙 Let me test · " + tc.id + " (" + shortTitle(tc.title) + ")", body);
+
+      const switchAuthMode = (nextMode) => {
+        const keyEl = document.getElementById("liveKeyInput");
+        if (keyEl) {
+          if (LIVE.authMode === "token") sessionStorage.setItem("vl_byok_token", keyEl.value.trim());
+          else sessionStorage.setItem("vl_byok_key", keyEl.value.trim());
+        }
+        LIVE.authMode = nextMode;
+        sessionStorage.setItem("vl_byok_auth_mode", nextMode);
+        document.getElementById("tabAuthKey").classList.toggle("active", nextMode === "key");
+        document.getElementById("tabAuthToken").classList.toggle("active", nextMode === "token");
+        document.getElementById("azHelpBox").style.display = nextMode === "token" ? "block" : "none";
+        document.getElementById("liveEndpointLabel").textContent = nextMode === "token"
+          ? "Azure 自定义子域名 Endpoint（必填）"
+          : "Azure Endpoint 或 Region";
+        document.getElementById("liveEndpointInput").placeholder = nextMode === "token"
+          ? "https://<resource>.services.ai.azure.com"
+          : "https://<resource>.services.ai.azure.com 或 eastus2";
+        document.getElementById("liveKeyLabel").textContent = nextMode === "token"
+          ? "Entra ID Access Token (JWT)"
+          : "Azure API Key (BYOK)";
+        if (keyEl) {
+          keyEl.placeholder = nextMode === "token"
+            ? "粘贴 az account get-access-token 输出的 eyJ...（可带或不带 Bearer）"
+            : "粘贴你的 Azure AI Services / Speech Key";
+          keyEl.value = sessionStorage.getItem(nextMode === "token" ? "vl_byok_token" : "vl_byok_key") || "";
+        }
+        setLiveUiState("warn", nextMode === "token"
+          ? "填入自定义 Endpoint 与 az Token 后点击「开始通话」"
+          : "填入 Endpoint/Region 与 Key 后点击「开始通话」");
+      };
+
+      document.getElementById("tabAuthKey").addEventListener("click", () => switchAuthMode("key"));
+      document.getElementById("tabAuthToken").addEventListener("click", () => switchAuthMode("token"));
+
+      document.querySelectorAll("#azHelpBox [data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const text = btn.getAttribute("data-copy") || "";
+          try {
+            await navigator.clipboard.writeText(text);
+            const orig = btn.textContent;
+            btn.textContent = "✅ 已复制";
+            setTimeout(() => { btn.textContent = orig; }, 1400);
+          } catch {
+            btn.textContent = "请手动复制";
+          }
+        });
+      });
 
       document.getElementById("btnLiveStart").addEventListener("click", () => startLiveCall(tc));
       document.getElementById("btnLiveStop").addEventListener("click", () => stopLiveCall());
@@ -1220,11 +1390,12 @@
       document.getElementById("btnLiveClearKey").addEventListener("click", () => {
         sessionStorage.removeItem("vl_byok_endpoint");
         sessionStorage.removeItem("vl_byok_key");
+        sessionStorage.removeItem("vl_byok_token");
         const epEl = document.getElementById("liveEndpointInput");
         const keyEl = document.getElementById("liveKeyInput");
         if (epEl) epEl.value = "";
         if (keyEl) keyEl.value = "";
-        setLiveUiState("warn", "已清除本页保存的 Endpoint 与 Key");
+        setLiveUiState("warn", "已清除本页保存的 Endpoint、Key 与 Token");
       });
     }
 
