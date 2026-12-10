@@ -506,13 +506,13 @@ function buildHtml(): string {
       background: var(--accent-soft); border-color: var(--accent); color: #fff;
     }
     .az-help {
-      grid-column: 1 / -1; padding: 10px 12px; border-radius: 8px;
+      grid-column: 1 / -1; margin-top: 0; padding: 8px 12px; border-radius: 8px;
       background: rgba(11, 16, 32, 0.78); border: 1px solid var(--border); font-size: 12px;
     }
-    .az-help-title {
-      font-weight: 700; color: var(--accent); margin-bottom: 6px;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    .az-help > summary {
+      font-weight: 600; color: var(--accent); cursor: pointer; user-select: none;
     }
+    .az-help-body { margin-top: 8px; }
     .cmd-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       background: #070b15; border: 1px solid var(--border); border-radius: 6px;
@@ -1527,19 +1527,19 @@ function buildHtml(): string {
             '<label id="liveKeyLabel" for="liveKeyInput">' + (savedMode === "token" ? "Entra ID Access Token (JWT)" : "Azure API Key (BYOK)") + '</label>' +
             '<input id="liveKeyInput" type="password" autocomplete="off" placeholder="' + (savedMode === "token" ? "粘贴 az account get-access-token 输出的 eyJ...（可带或不带 Bearer）" : "粘贴你的 Azure AI Services / Speech Key") + '" value="' + esc(savedMode === "token" ? savedTok : savedKey) + '" />' +
           '</div>' +
-          '<div class="az-help" id="azHelpBox" style="display:' + (savedMode === "token" ? "block" : "none") + ';">' +
-            '<div class="az-help-title">' +
-              '<span>💡 如何用 Azure CLI (<code>az</code>) 获取 Entra ID Access Token（免 Key，有效期约 60 分钟）</span>' +
-              '<span class="muted" style="font-weight:400;">前置条件：已 <code>az login</code> 且对目标资源有 <code>Cognitive Services User</code> / <code>Azure AI User</code> 权限</span>' +
+          '<details class="az-help" id="azHelpBox" style="display:' + (savedMode === "token" ? "block" : "none") + ';">' +
+            '<summary>💡 如何用 Azure CLI (<code>az</code>) 获取 Entra ID Access Token（点击展开复制命令，有效期约 60 分钟）</summary>' +
+            '<div class="az-help-body">' +
+              '<div class="muted" style="margin-bottom:6px;">前置条件：已 <code>az login</code> 且对目标资源有 <code>Cognitive Services User</code> / <code>Azure AI User</code> 权限。</div>' +
+              '<div class="muted">1) 通用命令（Bash / PowerShell，也支持 <code>--resource https://cognitiveservices.azure.com</code>）：</div>' +
+              '<div class="cmd-row"><code>' + esc(azCmdGeneric) + '</code><button class="btn xs" type="button" data-copy="' + esc(azCmdGeneric) + '">📋 复制</button></div>' +
+              '<div class="muted" style="margin-top:6px;">2) Windows PowerShell 直接复制到剪贴板：</div>' +
+              '<div class="cmd-row"><code>' + esc(azCmdPsClip) + '</code><button class="btn xs" type="button" data-copy="' + esc(azCmdPsClip) + '">📋 复制</button></div>' +
+              '<div class="muted" style="margin-top:6px;">3) macOS 直接复制到剪贴板：</div>' +
+              '<div class="cmd-row"><code>' + esc(azCmdMacClip) + '</code><button class="btn xs" type="button" data-copy="' + esc(azCmdMacClip) + '">📋 复制</button></div>' +
+              '<div class="muted" style="margin-top:6px;">注意：Token 鉴权需填写资源的自定义子域名 Endpoint（<code>https://&lt;resource&gt;.services.ai.azure.com</code> 或 <code>*.cognitiveservices.azure.com</code>），不能只填区域名。</div>' +
             '</div>' +
-            '<div class="muted">1) 通用命令（Bash / PowerShell，也支持 <code>--resource https://cognitiveservices.azure.com</code>）：</div>' +
-            '<div class="cmd-row"><code>' + esc(azCmdGeneric) + '</code><button class="btn xs" type="button" data-copy="' + esc(azCmdGeneric) + '">📋 复制</button></div>' +
-            '<div class="muted" style="margin-top:6px;">2) Windows PowerShell 直接复制到剪贴板：</div>' +
-            '<div class="cmd-row"><code>' + esc(azCmdPsClip) + '</code><button class="btn xs" type="button" data-copy="' + esc(azCmdPsClip) + '">📋 复制</button></div>' +
-            '<div class="muted" style="margin-top:6px;">3) macOS 直接复制到剪贴板：</div>' +
-            '<div class="cmd-row"><code>' + esc(azCmdMacClip) + '</code><button class="btn xs" type="button" data-copy="' + esc(azCmdMacClip) + '">📋 复制</button></div>' +
-            '<div class="muted" style="margin-top:6px;">注意：Token 鉴权需填写资源的自定义子域名 Endpoint（<code>https://&lt;resource&gt;.services.ai.azure.com</code> 或 <code>*.cognitiveservices.azure.com</code>），不能只填区域名。</div>' +
-          '</div>' +
+          '</details>' +
           '<div class="cred-note">' +
             '<span>🔒 Key / Token 仅保存在当前标签页 <code>sessionStorage</code>，浏览器直连官方 Azure Voice Live，绝不上传第三方。</span>' +
             '<button class="btn" id="btnLiveClearKey" type="button">清除凭证</button>' +
