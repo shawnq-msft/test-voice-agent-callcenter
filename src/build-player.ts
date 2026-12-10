@@ -230,17 +230,18 @@ function buildHtml(): string {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Azure Voice Live Call-Center Benchmark — Audio Player & Report</title>
+  <title>Azure Voice Live Call-Center Benchmark Player</title>
   <style>
     :root {
       --bg: #0b1020;
-      --surface: #121a2e;
-      --surface-2: #18233d;
-      --border: #253457;
+      --surface: #11182b;
+      --surface-2: #17213a;
+      --surface-hover: #1d2a4a;
+      --border: #243356;
       --text: #e6edf7;
-      --muted: #93a4c3;
+      --muted: #8fa1c2;
       --accent: #4ea1ff;
-      --accent-soft: rgba(78, 161, 255, 0.14);
+      --accent-soft: rgba(78, 161, 255, 0.15);
       --green: #3ddc97;
       --green-soft: rgba(61, 220, 151, 0.14);
       --amber: #f5b942;
@@ -253,141 +254,250 @@ function buildHtml(): string {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.5;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .container { max-width: 1240px; margin: 0 auto; padding: 24px 20px 64px; }
-    header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
-      gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 22px;
+    code { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+
+    /* Compact sticky top bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 16, 32, 0.94); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
     }
-    header h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: -0.01em; }
-    header p { margin: 0; color: var(--muted); font-size: 14px; }
-    .header-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .topbar-inner {
+      max-width: 1400px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .brand h1 { margin: 0; font-size: 16px; font-weight: 700; }
+    .brand .tag {
+      font-size: 11.5px; color: var(--muted);
+      padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+    }
+    .kpi-strip {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px;
+    }
+    .kpi-chip {
+      padding: 4px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .kpi-chip strong { color: var(--text); }
+    .kpi-chip.hi { border-color: rgba(61, 220, 151, 0.45); background: var(--green-soft); }
+    .kpi-chip.hi strong { color: var(--green); }
+    .top-actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); font-size: 13px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 11px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 12.5px; cursor: pointer;
     }
-    .btn:hover { background: var(--surface-2); text-decoration: none; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
-    .tab {
-      padding: 9px 16px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--muted); font-size: 14px; font-weight: 600; cursor: pointer;
+    .btn:hover { background: var(--surface-hover); text-decoration: none; }
+    .btn.primary { background: var(--accent-soft); border-color: var(--accent); color: #fff; }
+
+    /* Master-detail shell */
+    .shell {
+      max-width: 1400px; margin: 0 auto; padding: 16px 20px 48px;
+      display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 18px; align-items: start;
     }
-    .tab.active { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 12px; margin-bottom: 20px;
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { position: static !important; max-height: none !important; }
     }
-    .kpi {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+
+    /* Left sidebar */
+    .sidebar {
+      position: sticky; top: 64px; max-height: calc(100vh - 82px); overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
     }
-    .kpi .label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-    .kpi .val { font-size: 20px; font-weight: 700; color: var(--text); }
-    .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
-    .kpi.highlight { border-color: rgba(61, 220, 151, 0.45); background: linear-gradient(180deg, rgba(61,220,151,0.08), var(--surface)); }
-    .toolbar {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-      margin-bottom: 16px;
-    }
+    .sidebar-controls { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
     .search {
-      flex: 1; min-width: 240px; padding: 9px 13px; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 14px;
+      width: 100%; padding: 7px 10px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 13px;
     }
-    .cost-bar-wrap {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-      padding: 14px 16px; margin-bottom: 20px; font-size: 13px;
+    .filter-pills { display: flex; gap: 5px; }
+    .fpill {
+      flex: 1; padding: 5px 6px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; text-align: center;
     }
-    .cost-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .fpill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+    .group-label {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--muted); padding: 10px 6px 5px; display: flex; justify-content: space-between;
+    }
+    .case-row {
+      display: block; width: 100%; text-align: left; border: 1px solid transparent;
+      background: transparent; color: var(--text); border-radius: 8px; padding: 8px 10px;
+      cursor: pointer; margin-bottom: 3px; transition: background 0.12s;
+    }
+    .case-row:hover { background: var(--surface-2); }
+    .case-row.active { background: var(--accent-soft); border-color: var(--accent); }
+    .case-row-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 13px; }
+    .case-row-id { font-weight: 700; }
+    .case-row-price { font-size: 11.5px; color: var(--green); font-family: Consolas, monospace; }
+    .case-row-title {
+      font-size: 12px; color: var(--muted); margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* Right focused pane */
+    .detail-pane {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+      min-width: 0;
+    }
+    .detail-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .detail-title { margin: 0; font-size: 18px; font-weight: 700; }
+    .detail-sub { font-size: 12.5px; color: var(--muted); margin-top: 5px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .pill {
-      padding: 4px 10px; border-radius: 999px; font-size: 12px;
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px; font-size: 11.5px;
       background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
     }
-    .pill.green { background: var(--green-soft); border-color: rgba(61,220,151,0.4); color: var(--green); }
-    .pill.amber { background: var(--amber-soft); border-color: rgba(245,185,66,0.4); color: var(--amber); }
-    .pill.blue { background: var(--accent-soft); border-color: rgba(78,161,255,0.4); color: var(--accent); }
-    .case-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 18px; margin-bottom: 16px; transition: border-color 0.2s;
-    }
-    .case-card.focused { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(78, 161, 255, 0.25); }
-    .case-head {
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-start;
-      margin-bottom: 12px;
-    }
-    .case-title { margin: 0; font-size: 16px; font-weight: 700; }
-    .case-meta { font-size: 12px; color: var(--muted); margin-top: 4px; display: flex; flex-wrap: wrap; gap: 10px; }
-    .repeats-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 12px;
-    }
-    .repeat-box {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
-    }
-    .repeat-box.focused { border-color: var(--green); box-shadow: 0 0 0 2px rgba(61, 220, 151, 0.25); }
-    .repeat-top {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      margin-bottom: 8px; font-size: 13px;
-    }
-    .repeat-top strong { color: var(--text); }
-    .repeat-stats { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
-    audio { width: 100%; height: 38px; border-radius: 6px; margin-bottom: 8px; }
-    details {
-      margin-top: 8px; background: rgba(11, 16, 32, 0.55); border: 1px solid var(--border);
-      border-radius: 8px; padding: 8px 12px; font-size: 13px;
-    }
-    summary { cursor: pointer; font-weight: 600; color: var(--accent); user-select: none; }
-    pre {
-      white-space: pre-wrap; word-break: break-word; background: #0a0f1d; padding: 10px 12px;
-      border-radius: 6px; border: 1px solid var(--border); font-size: 12px; color: #dbe6f7;
-      margin: 8px 0 0; font-family: Consolas, "Courier New", monospace;
-    }
-    .turn-item { border-top: 1px dashed var(--border); padding: 8px 0; font-size: 12.5px; }
-    .turn-item:first-child { border-top: none; }
-    .spk-u { color: var(--amber); font-weight: 600; }
-    .spk-a { color: var(--green); font-weight: 600; }
+    .pill.blue { background: var(--accent-soft); border-color: rgba(78,161,255,0.45); color: var(--accent); }
+    .pill.green { background: var(--green-soft); border-color: rgba(61,220,151,0.45); color: var(--green); }
+    .pill.amber { background: var(--amber-soft); border-color: rgba(245,185,66,0.45); color: var(--amber); }
     .tool-chip {
-      display: inline-block; font-family: Consolas, monospace; font-size: 11.5px;
-      padding: 2px 7px; border-radius: 6px; margin: 2px 4px 2px 0;
+      display: inline-flex; align-items: center; font-family: Consolas, monospace; font-size: 11.5px;
+      padding: 3px 8px; border-radius: 6px; margin: 2px 4px 2px 0; cursor: pointer;
       background: rgba(181, 139, 255, 0.14); border: 1px solid rgba(181, 139, 255, 0.4); color: var(--purple);
     }
-    .ref-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 18px; margin-bottom: 16px;
+    .tool-chip:hover { background: rgba(181, 139, 255, 0.25); }
+
+    /* Single focused audio player box */
+    .player-card {
+      margin-top: 16px; padding: 14px 16px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
     }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
-    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    .player-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .repeat-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .rpill {
+      padding: 5px 12px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .rpill.active { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .player-stats { font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .player-stats strong { color: var(--text); }
+    audio { width: 100%; height: 40px; border-radius: 6px; display: block; }
+    .player-foot {
+      margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 12px; color: var(--muted);
+    }
+
+    /* Sub-tabs inside detail pane */
+    .subtabs {
+      display: flex; gap: 6px; flex-wrap: wrap;
+      margin-top: 18px; border-bottom: 1px solid var(--border); padding-bottom: 8px;
+    }
+    .subtab {
+      padding: 6px 13px; border-radius: 7px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .subtab:hover { background: var(--surface-2); color: var(--text); }
+    .subtab.active { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+    .subpanel { margin-top: 14px; }
+
+    /* Chat transcript bubbles */
+    .chat-list { display: flex; flex-direction: column; gap: 10px; }
+    .msg {
+      padding: 10px 13px; border-radius: 10px; font-size: 13.5px; max-width: 92%;
+      border: 1px solid var(--border);
+    }
+    .msg.agent { align-self: flex-start; background: #142238; border-color: rgba(61, 220, 151, 0.3); }
+    .msg.user { align-self: flex-end; background: #211f35; border-color: rgba(245, 185, 66, 0.3); }
+    .msg-head { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .msg-head .who-a { color: var(--green); font-weight: 700; }
+    .msg-head .who-u { color: var(--amber); font-weight: 700; }
+    .msg-body { white-space: pre-wrap; word-break: break-word; }
+
+    pre {
+      white-space: pre-wrap; word-break: break-word; background: #0a0f1d; padding: 12px 14px;
+      border-radius: 8px; border: 1px solid var(--border); font-size: 12.5px; color: #dbe6f7;
+      margin: 8px 0 0; font-family: Consolas, "Courier New", monospace;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+    th, td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; vertical-align: top; }
     th { background: var(--surface-2); color: var(--muted); font-weight: 600; }
+    details {
+      margin-top: 10px; background: rgba(11, 16, 32, 0.5); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; font-size: 12.5px;
+    }
+    summary { cursor: pointer; font-weight: 600; color: var(--accent); user-select: none; }
     .muted { color: var(--muted); }
-    .footer-note { margin-top: 28px; color: var(--muted); font-size: 12px; text-align: center; }
+
+    /* Modal for Global Settings / Cost / All Mock Tools */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50; background: rgba(5, 8, 18, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(920px, 100%); max-height: 86vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .modal-head h2 { margin: 0; font-size: 17px; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>Azure Voice Live Call-Center Benchmark Player</h1>
-        <p>16 kHz Mono Merged Audio Samples (42 dB soft comfort noise + ESC-50 ambient clicks) · Agent Prompts · Mock Tools · 6-Category Pricing</p>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Azure Voice Live Benchmark</h1>
+        <span class="tag" id="suiteTag">Human Recording Suite</span>
       </div>
-      <div class="header-links">
-        <a class="btn" href="https://github.com/shawnq-msft/test-voice-agent-callcenter" target="_blank" rel="noopener">GitHub Repo</a>
-        <a class="btn" href="https://github.com/shawnq-msft/test-voice-agent-callcenter/blob/main/docs/comparison_report.md" target="_blank" rel="noopener">Dual Report (MD)</a>
-        <a class="btn" href="https://github.com/shawnq-msft/test-voice-agent-callcenter/blob/main/docs/human_recording_report.md" target="_blank" rel="noopener">Human Report (MD)</a>
+      <div class="kpi-strip" id="kpiStrip"></div>
+      <div class="top-actions">
+        <button class="btn" id="btnSettings">⚙ Settings &amp; Cost</button>
+        <button class="btn" id="btnTools">🔧 Mock Tools</button>
+        <a class="btn" id="btnMdReport" href="https://github.com/shawnq-msft/test-voice-agent-callcenter/blob/main/docs/human_recording_report.md" target="_blank" rel="noopener">📄 MD Report</a>
+        <a class="btn" href="https://github.com/shawnq-msft/test-voice-agent-callcenter" target="_blank" rel="noopener">GitHub</a>
       </div>
-    </header>
+    </div>
+  </div>
 
-    <div class="tabs" id="tabs"></div>
-    <div id="app">Loading benchmark data...</div>
-    <div class="footer-note">
-      All audio files use <code>preload="none"</code> and play on demand. Starting one sample automatically pauses others.
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sidebar-controls">
+        <input id="searchInput" class="search" type="search" placeholder="搜索用例 / 工具 / 关键词..." />
+        <div class="filter-pills">
+          <button class="fpill active" data-filter="all">全部 (20)</button>
+          <button class="fpill" data-filter="human">Human (7)</button>
+          <button class="fpill" data-filter="dual">Dual (13)</button>
+        </div>
+      </div>
+      <div id="caseList">Loading...</div>
+    </aside>
+
+    <main class="detail-pane" id="detailPane">
+      <p class="muted">Loading benchmark data...</p>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h2 id="modalTitle">Details</h2>
+        <button class="btn" id="btnCloseModal">✕ 关闭</button>
+      </div>
+      <div id="modalBody"></div>
     </div>
   </div>
 
   <script>
     let DATA = null;
-    let activeTab = "dual";
+    let listFilter = "all";
     let searchQuery = "";
+    let activeSuiteId = "human"; // Default: HR suite on top
+    let activeCaseId = "HR-01";
+    let activeRepeatIndex = 1;
+    let activeSubTab = "transcript"; // transcript | prompt | customer
 
     function esc(s) {
       return String(s ?? "")
@@ -412,259 +522,342 @@ function buildHtml(): string {
       });
     }
 
-    function renderTabs() {
-      const dual = DATA.suites.dual;
-      const human = DATA.suites.human;
-      const items = [
-        { id: "dual", label: "Suite 1: Dual Voice Live (" + dual.totalMeasuredRuns + " calls)" },
-        { id: "human", label: "Suite 2: Voice Live vs Human Recording (" + human.totalMeasuredRuns + " calls)" },
-        { id: "prompts", label: "Agent Prompts & Mock Tools (" + DATA.tools.length + " tools)" },
-      ];
-      document.getElementById("tabs").innerHTML = items
-        .map((it) => '<button class="tab ' + (activeTab === it.id ? "active" : "") + '" data-tab="' + it.id + '">' + esc(it.label) + "</button>")
-        .join("");
-      document.querySelectorAll(".tab").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeTab = btn.getAttribute("data-tab");
-          searchQuery = "";
-          render();
-        });
-      });
+    function shortTitle(title) {
+      return String(title || "").replace(/^\[[^\]]+\]\s*/, "");
     }
 
-    function renderSuite(suite) {
+    function getActiveSuiteAndCase() {
+      const suite = DATA.suites[activeSuiteId] || DATA.suites.human;
+      const tc = suite.cases.find((c) => c.id === activeCaseId) || suite.cases[0];
+      activeCaseId = tc.id;
+      const rep = tc.repeats.find((r) => r.repeatIndex === activeRepeatIndex) || tc.repeats[0];
+      activeRepeatIndex = rep.repeatIndex;
+      return { suite, tc, rep };
+    }
+
+    function renderTopBar(suite) {
+      const ap = suite.agentPricing || {};
+      const lat = suite.overallFirstAudioLatencyMs || {};
+      document.getElementById("suiteTag").textContent =
+        suite.id === "human" ? "Suite: Human Recording (21 calls)" : "Suite: Dual Voice Live (39 calls)";
+      document.getElementById("btnMdReport").href =
+        "https://github.com/shawnq-msft/test-voice-agent-callcenter/blob/main/" + suite.reportUrl;
+
+      const chips = [
+        '<span class="kpi-chip">时长 <strong>' + Number(suite.totalConversationMinutes).toFixed(1) + ' min</strong></span>',
+        '<span class="kpi-chip hi">Agent 总价 <strong>' + fmtUsd(ap.totalUsd) + '</strong></span>',
+        '<span class="kpi-chip hi">Agent 单价 <strong>' + fmtUsd(ap.weightedUsdPerMin) + '/min</strong></span>',
+        '<span class="kpi-chip">首包延迟 <strong>' + (lat.median ?? "N/A") + ' ms</strong></span>',
+      ];
+      if (suite.customerModel) {
+        chips.push('<span class="kpi-chip">客户模拟 <strong>' + fmtUsd(suite.customerSimulatorPricing && suite.customerSimulatorPricing.totalUsd) + '</strong></span>');
+      }
+      document.getElementById("kpiStrip").innerHTML = chips.join("");
+    }
+
+    function renderSidebar() {
       const q = searchQuery.trim().toLowerCase();
-      const filtered = suite.cases.filter((c) => {
+      const match = (c) => {
         if (!q) return true;
         return (
           c.id.toLowerCase().includes(q) ||
           c.title.toLowerCase().includes(q) ||
-          c.mountedTools.some((t) => t.toLowerCase().includes(q)) ||
-          c.origin.toLowerCase().includes(q)
+          c.mountedTools.some((t) => t.toLowerCase().includes(q))
         );
-      });
+      };
 
-      const ap = suite.agentPricing || {};
-      const lat = suite.overallFirstAudioLatencyMs || {};
-      const barge = suite.overallBargeInStopLatencyMs || {};
-      const cb = suite.costBreakdown || { tokens: {}, usd: {} };
-
-      const kpis = [
-        { label: "Calls / 1x Duration", val: suite.totalMeasuredRuns + " calls", sub: Number(suite.totalConversationMinutes).toFixed(2) + " min total" },
-        { label: "Agent Total Cost (List)", val: fmtUsd(ap.totalUsd), sub: suite.model + " + " + suite.voiceName.split(":")[0], hi: true },
-        { label: "Agent USD / min (Weighted)", val: fmtUsd(ap.weightedUsdPerMin) + "/min", sub: "Median: " + fmtUsd(ap.perCallUsdPerMin && ap.perCallUsdPerMin.median) + "/min", hi: true },
-        { label: "First-Audio API Latency", val: (lat.median ?? "N/A") + " ms", sub: "Range " + (lat.min ?? "N/A") + "–" + (lat.max ?? "N/A") + " ms (n=" + (lat.count ?? 0) + ")" },
-        barge.count > 0
-          ? { label: "Barge-In Stop Latency", val: barge.median + " ms", sub: "Range " + barge.min + "–" + barge.max + " ms (n=" + barge.count + ")" }
-          : { label: "Post-Processing", val: "16 kHz Mono", sub: "42 dB soft noise + ESC-50 clicks" },
-      ];
-      if (suite.customerModel) {
-        kpis.push({
-          label: "Customer Sim Cost (Excluded)",
-          val: fmtUsd(suite.customerSimulatorPricing && suite.customerSimulatorPricing.totalUsd),
-          sub: suite.customerModel + " + Yunjie HD Flash",
-        });
+      // HR suite strictly on top, Dual suite below
+      const groups = [];
+      if (listFilter === "all" || listFilter === "human") {
+        groups.push({ suiteId: "human", label: "Human Recording (HR)", cases: DATA.suites.human.cases.filter(match) });
+      }
+      if (listFilter === "all" || listFilter === "dual") {
+        groups.push({ suiteId: "dual", label: "Dual Voice Live (TC)", cases: DATA.suites.dual.cases.filter(match) });
       }
 
-      let html = '<div class="kpi-grid">' + kpis.map((k) =>
-        '<div class="kpi ' + (k.hi ? "highlight" : "") + '"><div class="label">' + esc(k.label) +
-        '</div><div class="val">' + esc(k.val) + '</div><div class="sub">' + esc(k.sub) + "</div></div>"
-      ).join("") + "</div>";
-
-      html += '<div class="cost-bar-wrap"><strong>Agent 6-Category Token Cost Breakdown</strong> (<code>' + esc(suite.model) + '</code>):' +
-        '<div class="cost-pills">' +
-        '<span class="pill">Audio Out ($64/1M): <strong>' + fmtUsd(cb.usd.audioOutput) + '</strong> (' + Number(cb.tokens.audioOutput || 0).toLocaleString() + ' tok)</span>' +
-        '<span class="pill">Text Out ($24/1M): <strong>' + fmtUsd(cb.usd.textOutput) + '</strong> (' + Number(cb.tokens.textOutput || 0).toLocaleString() + ' tok)</span>' +
-        '<span class="pill">Audio In ($32/1M): <strong>' + fmtUsd(cb.usd.audioInput) + '</strong> (' + Number(cb.tokens.audioInput || 0).toLocaleString() + ' tok)</span>' +
-        '<span class="pill">Text In ($4/1M): <strong>' + fmtUsd(cb.usd.textInput) + '</strong> (' + Number(cb.tokens.textInput || 0).toLocaleString() + ' tok)</span>' +
-        '<span class="pill">Cached Text ($0.4/1M): <strong>' + fmtUsd(cb.usd.cachedTextInput) + '</strong> (' + Number(cb.tokens.cachedTextInput || 0).toLocaleString() + ' tok)</span>' +
-        '<span class="pill">Cached Audio ($0.4/1M): <strong>' + fmtUsd(cb.usd.cachedAudioInput) + '</strong> (' + Number(cb.tokens.cachedAudioInput || 0).toLocaleString() + ' tok)</span>' +
-        '</div></div>';
-
-      html += '<div class="toolbar">' +
-        '<input id="searchInput" class="search" type="search" placeholder="Filter by Case ID (e.g. TC-03, HR-01), keyword, or tool name..." value="' + esc(searchQuery) + '" />' +
-        '<span class="muted">Showing ' + filtered.length + " / " + suite.cases.length + " cases (" + filtered.reduce((s, c) => s + c.repeats.length, 0) + " audio samples)</span>" +
-        "</div>";
-
-      for (const c of filtered) {
-        const s = c.summary || {};
-        html += '<section class="case-card" id="' + esc(c.id) + '">' +
-          '<div class="case-head">' +
-            '<div>' +
-              '<h2 class="case-title">' + esc(c.id) + ' · ' + esc(c.title) + '</h2>' +
-              '<div class="case-meta">' +
-                '<span class="pill ' + (c.origin === "derived" ? "amber" : "blue") + '">' + esc(c.origin) + '</span>' +
-                '<span class="pill">' + esc(c.promptLabel) + '</span>' +
-                '<span>3-Call: <strong>' + Number(s.conversationMinutesTotal || 0).toFixed(2) + ' min</strong></span>' +
-                '<span>Agent: <strong>' + fmtUsd(s.agentTotalUsd) + '</strong> (' + fmtUsd(s.agentWeightedUsdPerMin) + '/min)</span>' +
-                '<span>Latency med: <strong>' + (s.firstAudioLatencyMs && s.firstAudioLatencyMs.median !== null ? s.firstAudioLatencyMs.median + " ms" : "N/A") + '</strong></span>' +
-                '<span>Source: <code>' + esc(c.sourceId) + '</code> (' + esc(c.videoRange) + ')</span>' +
+      let html = "";
+      for (const g of groups) {
+        if (!g.cases.length) continue;
+        html += '<div class="group-label"><span>' + esc(g.label) + '</span><span>' + g.cases.length + '</span></div>';
+        for (const c of g.cases) {
+          const isActive = c.id === activeCaseId && g.suiteId === activeSuiteId;
+          const rate = c.summary && c.summary.agentWeightedUsdPerMin;
+          html +=
+            '<button class="case-row ' + (isActive ? "active" : "") + '" data-suite="' + g.suiteId + '" data-case="' + esc(c.id) + '">' +
+              '<div class="case-row-top">' +
+                '<span class="case-row-id">' + esc(c.id) + '</span>' +
+                '<span class="case-row-price">' + (rate ? fmtUsd(rate) + '/m' : '') + '</span>' +
               '</div>' +
-            '</div>' +
-            '<div>' + c.mountedTools.map((t) => '<span class="tool-chip">' + esc(t) + '</span>').join("") + '</div>' +
-          '</div>';
-
-        html += '<div class="repeats-grid">';
-        for (const r of c.repeats) {
-          const toolBadges = r.toolCalls.length
-            ? r.toolCalls.map((tc) => '<span class="tool-chip">' + esc(tc.name) + '</span>').join("")
-            : '<span class="muted">No tool calls</span>';
-          html += '<div class="repeat-box" id="' + esc(r.id) + '">' +
-            '<div class="repeat-top">' +
-              '<strong>' + esc(r.id) + ' (' + r.durationSec + 's · ' + r.turnCount + ' turns)</strong>' +
-              '<a href="' + esc(r.audioUrl) + '" download="' + esc(r.id) + '.wav" style="font-size:12px;">Download WAV</a>' +
-            '</div>' +
-            '<div class="repeat-stats">' +
-              'Agent: <strong>' + fmtUsd(r.agentTotalUsd) + '</strong> (' + fmtUsd(r.agentUsdPerMin) + '/min)' +
-              (r.customerTotalUsd !== null ? ' · Cust: ' + fmtUsd(r.customerTotalUsd) : '') +
-              (r.postProcess ? ' · ' + r.postProcess.sampleRateHz + 'Hz · ' + r.postProcess.snrDb + 'dB · ' + r.postProcess.mouseClicksAdded + ' clicks' : '') +
-            '</div>' +
-            '<audio controls preload="none" src="' + esc(r.audioUrl) + '"></audio>' +
-            '<div>' + toolBadges + '</div>' +
-            '<details><summary>Transcript &amp; Tool Calls (' + r.turns.length + ' turns)</summary>' +
-              (r.greetingTranscript ? '<div class="turn-item"><span class="spk-a">Agent (Greeting):</span> ' + esc(r.greetingTranscript) + '</div>' : '') +
-              r.turns.map((t) =>
-                '<div class="turn-item">' +
-                  '<div><span class="spk-u">Customer T' + t.turnIndex + ':</span> ' + esc(t.userText) + '</div>' +
-                  '<div><span class="spk-a">Agent T' + t.turnIndex + ':</span> ' + esc(t.assistantText) +
-                    (t.firstAudioLatencyMs !== null ? ' <span class="muted">(' + t.firstAudioLatencyMs + ' ms)</span>' : '') +
-                    (t.bargeInStopLatencyMs !== null ? ' <span class="pill green">Barge-in stop: ' + t.bargeInStopLatencyMs + ' ms</span>' : '') +
-                  '</div>' +
-                '</div>'
-              ).join("") +
-              (r.toolCalls.length ? '<pre>' + esc(JSON.stringify(r.toolCalls, null, 2)) + '</pre>' : '') +
-            '</details>' +
-          '</div>';
+              '<div class="case-row-title" title="' + esc(c.title) + '">' + esc(shortTitle(c.title)) + '</div>' +
+            '</button>';
         }
-        html += '</div>';
+      }
+      if (!html) html = '<p class="muted" style="padding:10px;">无匹配用例</p>';
+      document.getElementById("caseList").innerHTML = html;
 
-        const vl = c.voiceLiveSettings || {};
-        const cs = c.customerSetup || {};
-        const toolDetailRows = (c.mountedToolDetails || []).map((td) => {
+      document.querySelectorAll(".case-row").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSuiteId = btn.getAttribute("data-suite");
+          activeCaseId = btn.getAttribute("data-case");
+          activeRepeatIndex = 1;
+          history.replaceState(null, "", "#" + activeCaseId + "_r1");
+          render();
+        });
+      });
+    }
+
+    function renderDetail(suite, tc, rep) {
+      const s = tc.summary || {};
+      const cs = tc.customerSetup || {};
+      const latMed = s.firstAudioLatencyMs && s.firstAudioLatencyMs.median !== null ? s.firstAudioLatencyMs.median + " ms" : "N/A";
+      const bargeMed = s.bargeInStopLatencyMs && s.bargeInStopLatencyMs.median !== null ? s.bargeInStopLatencyMs.median + " ms" : null;
+
+      let html =
+        '<div class="detail-header">' +
+          '<div>' +
+            '<h2 class="detail-title">' + esc(tc.id) + ' · ' + esc(shortTitle(tc.title)) + '</h2>' +
+            '<div class="detail-sub">' +
+              '<span class="pill ' + (tc.origin === "derived" ? "amber" : "blue") + '">' + esc(tc.origin) + '</span>' +
+              '<span class="pill">' + esc(tc.promptLabel) + '</span>' +
+              '<span>3通合计 <strong>' + Number(s.conversationMinutesTotal || 0).toFixed(2) + ' min</strong></span>' +
+              '<span>Agent <strong>' + fmtUsd(s.agentTotalUsd) + '</strong> (' + fmtUsd(s.agentWeightedUsdPerMin) + '/min)</span>' +
+              '<span>首包延迟 <strong>' + esc(latMed) + '</strong></span>' +
+              (bargeMed ? '<span class="pill green">强打断 ' + esc(bargeMed) + '</span>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div>' + tc.mountedTools.map((t) => '<button class="tool-chip" data-tool="' + esc(t) + '" title="点击查看工具定义">🔧 ' + esc(t) + '</button>').join("") + '</div>' +
+        '</div>';
+
+      // Focused Single Audio Player Card with r1/r2/r3 selector
+      const calledToolBadges = rep.toolCalls.length
+        ? rep.toolCalls.map((x) => '<span class="tool-chip" data-tool="' + esc(x.name) + '">' + esc(x.name) + '</span>').join("")
+        : '<span class="muted">本通未触发工具</span>';
+
+      html +=
+        '<div class="player-card" id="' + esc(rep.id) + '">' +
+          '<div class="player-top">' +
+            '<div class="repeat-pills">' +
+              tc.repeats.map((r) =>
+                '<button class="rpill ' + (r.repeatIndex === rep.repeatIndex ? "active" : "") + '" data-rep="' + r.repeatIndex + '">Repeat #' + r.repeatIndex + ' (' + r.durationSec + 's)</button>'
+              ).join("") +
+            '</div>' +
+            '<div class="player-stats">' +
+              '<span>Agent: <strong>' + fmtUsd(rep.agentTotalUsd) + '</strong> (' + fmtUsd(rep.agentUsdPerMin) + '/min)</span>' +
+              (rep.customerTotalUsd !== null ? '<span>客户模拟: ' + fmtUsd(rep.customerTotalUsd) + '</span>' : '') +
+              '<a class="btn" href="' + esc(rep.audioUrl) + '" download="' + esc(rep.id) + '.wav">⬇ 下载 WAV</a>' +
+            '</div>' +
+          '</div>' +
+          '<audio controls preload="none" src="' + esc(rep.audioUrl) + '"></audio>' +
+          '<div class="player-foot">' +
+            '<div>已调用工具：' + calledToolBadges + '</div>' +
+            '<div>16 kHz Mono · ' + (rep.postProcess ? rep.postProcess.snrDb + ' dB · ' + rep.postProcess.mouseClicksAdded + ' clicks' : '') + ' · 原声基准：' + esc(tc.videoBaseline) + '</div>' +
+          '</div>' +
+        '</div>';
+
+      // 3 clean sub-tabs
+      const custTabLabel = cs.mode === "human-recording"
+        ? "Customer 真实原声 & 台词 (" + (cs.clips ? cs.clips.length : 0) + " 段)"
+        : "Customer TTS & Persona Prompt";
+      html +=
+        '<div class="subtabs">' +
+          '<button class="subtab ' + (activeSubTab === "transcript" ? "active" : "") + '" data-sub="transcript">对话转写 (' + rep.turns.length + ' 轮)</button>' +
+          '<button class="subtab ' + (activeSubTab === "prompt" ? "active" : "") + '" data-sub="prompt">Agent Prompt &amp; Tools (' + tc.mountedTools.length + ')</button>' +
+          '<button class="subtab ' + (activeSubTab === "customer" ? "active" : "") + '" data-sub="customer">' + esc(custTabLabel) + '</button>' +
+        '</div>' +
+        '<div class="subpanel" id="subpanel"></div>';
+
+      document.getElementById("detailPane").innerHTML = html;
+
+      // Render active subpanel
+      const sp = document.getElementById("subpanel");
+      if (activeSubTab === "transcript") {
+        let thtml = '<div class="chat-list">';
+        if (rep.greetingTranscript) {
+          thtml +=
+            '<div class="msg agent">' +
+              '<div class="msg-head"><span class="who-a">Agent (开场白)</span></div>' +
+              '<div class="msg-body">' + esc(rep.greetingTranscript) + '</div>' +
+            '</div>';
+        }
+        for (const t of rep.turns) {
+          thtml +=
+            '<div class="msg user">' +
+              '<div class="msg-head"><span class="who-u">' + (cs.mode === "human-recording" ? "Human" : "Customer") + ' T' + t.turnIndex + '</span>' +
+              (t.prematureBargeIn ? '<span class="pill amber">句中停顿触发抢话</span>' : '') + '</div>' +
+              '<div class="msg-body">' + esc(t.userText) + '</div>' +
+            '</div>' +
+            '<div class="msg agent">' +
+              '<div class="msg-head"><span class="who-a">Agent T' + t.turnIndex + '</span>' +
+              (t.firstAudioLatencyMs !== null ? '<span>首包 ' + t.firstAudioLatencyMs + ' ms</span>' : '') +
+              (t.bargeInStopLatencyMs !== null ? '<span class="pill green">打断停播 ' + t.bargeInStopLatencyMs + ' ms</span>' : '') +
+              '</div>' +
+              '<div class="msg-body">' + esc(t.assistantText || "(无语音输出)") + '</div>' +
+            '</div>';
+        }
+        thtml += '</div>';
+        if (rep.toolCalls.length) {
+          thtml += '<details><summary>查看本通工具调用入参 &amp; 返回明细 (' + rep.toolCalls.length + ' 次)</summary><pre>' + esc(JSON.stringify(rep.toolCalls, null, 2)) + '</pre></details>';
+        }
+        sp.innerHTML = thtml;
+      } else if (activeSubTab === "prompt") {
+        const toolRows = (tc.mountedToolDetails || []).map((td) => {
           const pStr = Object.entries(td.parameters || {}).map(([k, v]) =>
             '<code>' + esc(k) + (v.required ? '*' : '') + '</code> (' + esc(v.type) + '): ' + esc(v.description)
           ).join('<br>');
-          return '<tr><td><code>' + esc(td.name) + '</code></td><td>' + esc(td.description) + '</td><td>' + (pStr || 'None') + '</td><td>' + esc(td.mockBehaviorSummary) + '</td></tr>';
+          return '<tr><td><code>' + esc(td.name) + '</code></td><td>' + esc(td.description) + '</td><td>' + (pStr || "无") + '</td><td>' + esc(td.mockBehaviorSummary) + '</td></tr>';
         }).join("");
-
-        let customerPanelHtml = "";
-        if (cs.mode === "dual-voicelive") {
-          customerPanelHtml =
-            '<details><summary>Customer Setup (Voice Live Simulator · ' + esc(cs.model) + ' + ' + esc(cs.voiceName) + ')</summary>' +
-            '<div class="case-meta" style="margin-top:8px;">' +
-              '<span class="pill">Model: <code>' + esc(cs.model) + '</code></span>' +
+        sp.innerHTML =
+          '<div style="font-size:13px;"><strong>外呼开场白 (Proactive Greeting)：</strong>' + esc(tc.proactiveGreeting) + '</div>' +
+          '<div style="font-size:13px;margin-top:10px;"><strong>Agent System Prompt (' + esc(tc.promptLabel) + ')：</strong></div>' +
+          '<pre>' + esc(tc.agentPrompt) + '</pre>' +
+          '<div class="muted" style="font-size:12px;margin-top:6px;">+ 全局后缀：' + esc(DATA.globalSuffixes.agent) + '</div>' +
+          '<div style="font-size:13px;margin-top:14px;"><strong>本用例挂载 Mock Tools (<code>toolChoice: "auto"</code>)：</strong></div>' +
+          '<table><thead><tr><th>Tool</th><th>说明</th><th>入参 (* 必填)</th><th>Mock 返回逻辑</th></tr></thead><tbody>' + toolRows + '</tbody></table>';
+      } else {
+        if (cs.mode === "human-recording") {
+          const clipRows = (cs.clips || []).map((cl) =>
+            '<tr>' +
+              '<td style="white-space:nowrap;"><strong>T' + cl.turnIndex + '</strong><br><span class="muted">' + (cl.durationMs / 1000).toFixed(2) + 's' + (cl.pauseMs ? ' · 停顿 ' + cl.pauseMs + 'ms' : '') + '</span></td>' +
+              '<td>' + esc(cl.text) + '<br><span class="muted" style="font-size:11px;">' + esc(cl.originClip) + '</span></td>' +
+              '<td style="min-width:230px;"><audio controls preload="none" src="' + esc(cl.audioUrl) + '"></audio></td>' +
+            '</tr>'
+          ).join("");
+          sp.innerHTML =
+            '<div class="detail-sub" style="margin-top:0;margin-bottom:8px;">' +
+              '<span class="pill blue">' + esc(cs.audioMode) + '</span>' +
+              '<span>原文件：<code>' + esc(cs.sourceId) + '</code> (' + esc(tc.videoRange) + ')</span>' +
+            '</div>' +
+            '<p class="muted" style="font-size:12.5px;margin:0 0 8px;">' + esc(cs.note) + '</p>' +
+            '<table><thead><tr><th>轮次</th><th>真实原声台词 &amp; 源时间戳</th><th>原始客户裁剪音频 (24 kHz)</th></tr></thead><tbody>' + clipRows + '</tbody></table>';
+        } else {
+          sp.innerHTML =
+            '<div class="detail-sub" style="margin-top:0;margin-bottom:10px;">' +
+              '<span class="pill blue">Model: <code>' + esc(cs.model) + '</code></span>' +
               '<span class="pill">TTS Voice: <code>' + esc(cs.voiceName) + '</code></span>' +
               '<span class="pill">Max Turns: <strong>' + esc(cs.maxTurns) + '</strong></span>' +
               '<span class="pill">Control Tool: <code>' + esc(cs.controlTool) + '</code></span>' +
-              (cs.bargeInAfterGreetingMs ? '<span class="pill amber">Barge-in Greeting: +' + cs.bargeInAfterGreetingMs + 'ms</span>' : '') +
-              (cs.bargeInAfterTurn1Ms ? '<span class="pill amber">Barge-in Turn 1: +' + cs.bargeInAfterTurn1Ms + 'ms</span>' : '') +
+              (cs.bargeInAfterGreetingMs ? '<span class="pill amber">开场打断 +' + cs.bargeInAfterGreetingMs + 'ms</span>' : '') +
+              (cs.bargeInAfterTurn1Ms ? '<span class="pill amber">第1轮打断 +' + cs.bargeInAfterTurn1Ms + 'ms</span>' : '') +
             '</div>' +
-            '<div style="margin-top:8px;"><strong>Customer Persona Prompt:</strong></div>' +
+            '<div style="font-size:13px;"><strong>Customer Persona Prompt：</strong></div>' +
             '<pre>' + esc(cs.personaPrompt) + '</pre>' +
-            '<div style="margin-top:8px;" class="muted"><strong>+ Global Customer Suffix:</strong> ' + esc(DATA.globalSuffixes.customer) + '</div>' +
-            '</details>';
-        } else {
-          const clipRows = (cs.clips || []).map((cl) =>
-            '<tr>' +
-              '<td style="white-space:nowrap;"><strong>T' + cl.turnIndex + '</strong><br><span class="muted">' + (cl.durationMs / 1000).toFixed(2) + 's' + (cl.pauseMs ? ' · pause ' + cl.pauseMs + 'ms' : '') + '</span></td>' +
-              '<td>' + esc(cl.text) + '<br><span class="muted" style="font-size:11px;">' + esc(cl.originClip) + '</span></td>' +
-              '<td style="min-width:220px;"><audio controls preload="none" src="' + esc(cl.audioUrl) + '" style="margin:0;"></audio></td>' +
-            '</tr>'
-          ).join("");
-          customerPanelHtml =
-            '<details><summary>Customer Input (Real Human Recording · ' + (cs.clips ? cs.clips.length : 0) + ' clipped turns + Script)</summary>' +
-            '<div class="case-meta" style="margin-top:8px;">' +
-              '<span class="pill blue">' + esc(cs.audioMode) + '</span>' +
-              '<span>Source: <code>' + esc(cs.sourceId) + '</code></span>' +
-            '</div>' +
-            '<p class="muted" style="font-size:12px;margin:6px 0 8px;">' + esc(cs.note) + '</p>' +
-            '<table><thead><tr><th>Turn</th><th>Human Recording Script &amp; Source Timestamp</th><th>Raw Human Clip (24 kHz)</th></tr></thead><tbody>' + clipRows + '</tbody></table>' +
-            '</details>';
+            '<div class="muted" style="font-size:12px;margin-top:6px;">+ 全局后缀：' + esc(DATA.globalSuffixes.customer) + '</div>';
         }
-
-        html +=
-          '<details><summary>Voice Live Settings (Model / Voice / VAD / Post-Process)</summary>' +
-            '<table><tbody>' +
-              '<tr><th>Runner Mode</th><td><code>' + esc(vl.runnerMode) + '</code></td><th>API Version / Region</th><td><code>' + esc(vl.apiVersion) + '</code> · <code>' + esc(vl.region) + '</code></td></tr>' +
-              '<tr><th>Agent Model</th><td><code>' + esc(vl.model) + '</code></td><th>Agent TTS Voice</th><td><code>' + esc(vl.voiceName) + '</code></td></tr>' +
-              '<tr><th>Turn Detection (VAD)</th><td><code>' + esc(vl.vadType) + '</code> (silence=' + esc(vl.silenceDurationInMs) + 'ms, EOU=' + esc(vl.eouModel || 'none') + ')</td><th>Input PCM Format</th><td>PCM16 · ' + esc(vl.inputSampleRateHz) + ' Hz mono</td></tr>' +
-              '<tr><th>Audio Post-Process</th><td colspan="3">' + esc(vl.postProcessSummary) + '</td></tr>' +
-            '</tbody></table>' +
-          '</details>' +
-          '<details><summary>Agent Prompt (' + esc(c.promptLabel) + ') &amp; Mounted Tools (' + (c.mountedToolDetails ? c.mountedToolDetails.length : 0) + ')</summary>' +
-            '<div style="margin-top:8px;"><strong>Proactive Greeting:</strong> ' + esc(c.proactiveGreeting) + '</div>' +
-            '<div style="margin-top:8px;"><strong>Agent System Prompt:</strong></div>' +
-            '<pre>' + esc(c.agentPrompt) + '</pre>' +
-            '<div style="margin-top:6px;" class="muted"><strong>+ Global Agent Suffix:</strong> ' + esc(DATA.globalSuffixes.agent) + '</div>' +
-            '<div style="margin-top:10px;"><strong>Mounted Mock Tools (<code>toolChoice: "auto"</code>):</strong></div>' +
-            '<table><thead><tr><th>Tool</th><th>Description</th><th>Parameters (* required)</th><th>Mock Return Behavior</th></tr></thead><tbody>' + toolDetailRows + '</tbody></table>' +
-          '</details>' +
-          customerPanelHtml;
-        html += '</section>';
       }
 
-      document.getElementById("app").innerHTML = html;
-      const inp = document.getElementById("searchInput");
-      if (inp) {
-        inp.addEventListener("input", (e) => {
-          searchQuery = e.target.value;
+      // Wire events inside detail pane
+      document.querySelectorAll(".rpill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeRepeatIndex = Number(btn.getAttribute("data-rep"));
+          history.replaceState(null, "", "#" + activeCaseId + "_r" + activeRepeatIndex);
           render();
-          const fresh = document.getElementById("searchInput");
-          if (fresh) { fresh.focus(); fresh.setSelectionRange(fresh.value.length, fresh.value.length); }
         });
-      }
+      });
+      document.querySelectorAll(".subtab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSubTab = btn.getAttribute("data-sub");
+          render();
+        });
+      });
+      document.querySelectorAll(".tool-chip[data-tool]").forEach((btn) => {
+        btn.addEventListener("click", () => openToolsModal(btn.getAttribute("data-tool")));
+      });
       wireExclusiveAudio();
     }
 
-    function renderPromptsAndTools() {
-      let html = '<div class="ref-card"><h2>Global Runner Prompt Suffixes</h2>' +
-        '<p><strong>Agent Session Global Suffix:</strong></p><pre>' + esc(DATA.globalSuffixes.agent) + '</pre>' +
-        '<p style="margin-top:12px;"><strong>Customer Simulator Global Suffix (Dual Suite):</strong></p><pre>' + esc(DATA.globalSuffixes.customer) + '</pre>' +
-        '<p class="muted" style="margin-top:10px;">Customer simulator also mounts <code>finish_conversation(reason?)</code> to end the call once all goals are covered.</p></div>';
+    function openModal(title, bodyHtml) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = bodyHtml;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
 
-      html += '<div class="ref-card"><h2>Agent Mock Tools Catalog (' + DATA.tools.length + ' Deterministic Business Tools)</h2>' +
-        '<table><thead><tr><th>Tool Name</th><th>Description</th><th>Parameters (* required)</th><th>Mock Return Behavior</th></tr></thead><tbody>' +
-        DATA.tools.map((t) => {
-          const params = Object.entries(t.parameters).map(([k, v]) =>
-            '<code>' + esc(k) + (v.required ? '*' : '') + '</code> (' + esc(v.type) + '): ' + esc(v.description)
-          ).join('<br>');
-          return '<tr><td><code>' + esc(t.name) + '</code></td><td>' + esc(t.description) + '</td><td>' + (params || "None") + '</td><td>' + esc(t.mockBehaviorSummary) + '</td></tr>';
-        }).join("") +
-        '</tbody></table></div>';
+    function openSettingsModal() {
+      const { suite } = getActiveSuiteAndCase();
+      const vl = suite.cases[0].voiceLiveSettings || {};
+      const cb = suite.costBreakdown || { tokens: {}, usd: {} };
+      const totUsd = suite.agentPricing && suite.agentPricing.totalUsd ? suite.agentPricing.totalUsd : 0;
+      const pct = (u) => (totUsd > 0 ? ((u / totUsd) * 100).toFixed(1) + "%" : "0%");
 
-      html += '<div class="ref-card"><h2>Agent System Prompts (Suite 1: TC-01–TC-13)</h2>' +
-        DATA.suites.dual.prompts.map((p) =>
-          '<div style="margin-top:14px;"><strong>' + esc(p.label) + '</strong> · Cases: <code>' + esc(p.caseIds.join(", ")) + '</code> · Tools: ' +
-          p.tools.map((t) => '<span class="tool-chip">' + esc(t) + '</span>').join("") +
-          '<pre>' + esc(p.text) + '</pre></div>'
-        ).join("") + '</div>';
+      const html =
+        '<h3 style="margin:0 0 8px;font-size:14px;">Voice Live 全局配置（' + esc(suite.name) + '）</h3>' +
+        '<table><tbody>' +
+          '<tr><th>Runner Mode</th><td><code>' + esc(vl.runnerMode) + '</code></td><th>API Version / Region</th><td><code>' + esc(vl.apiVersion) + '</code> · <code>' + esc(vl.region) + '</code></td></tr>' +
+          '<tr><th>Agent Model</th><td><code>' + esc(vl.model) + '</code></td><th>Agent TTS Voice</th><td><code>' + esc(vl.voiceName) + '</code></td></tr>' +
+          '<tr><th>Turn Detection</th><td><code>' + esc(vl.vadType) + '</code> (silence=' + esc(vl.silenceDurationInMs) + 'ms, EOU=' + esc(vl.eouModel || "none") + ')</td><th>Input PCM</th><td>PCM16 · ' + esc(vl.inputSampleRateHz) + ' Hz mono</td></tr>' +
+          (suite.customerModel ? '<tr><th>Customer Model</th><td><code>' + esc(suite.customerModel) + '</code></td><th>Customer Voice</th><td><code>' + esc(suite.customerVoiceName) + '</code></td></tr>' : '') +
+          '<tr><th>Audio Post-Process</th><td colspan="3">' + esc(vl.postProcessSummary) + '</td></tr>' +
+        '</tbody></table>' +
+        '<h3 style="margin:16px 0 8px;font-size:14px;">Agent 6 类 Token 成本明细（' + suite.totalMeasuredRuns + ' 通 · ' + Number(suite.totalConversationMinutes).toFixed(2) + ' 分钟）</h3>' +
+        '<table><thead><tr><th>计费维度</th><th>Tokens</th><th>单价 ($/1M)</th><th>费用 (USD)</th><th>占比</th></tr></thead><tbody>' +
+          '<tr><td>音频输出</td><td>' + Number(cb.tokens.audioOutput || 0).toLocaleString() + '</td><td>$64.00</td><td><strong>' + fmtUsd(cb.usd.audioOutput) + '</strong></td><td>' + pct(cb.usd.audioOutput) + '</td></tr>' +
+          '<tr><td>文本输出</td><td>' + Number(cb.tokens.textOutput || 0).toLocaleString() + '</td><td>$24.00</td><td>' + fmtUsd(cb.usd.textOutput) + '</td><td>' + pct(cb.usd.textOutput) + '</td></tr>' +
+          '<tr><td>音频输入（未缓存）</td><td>' + Number(cb.tokens.audioInput || 0).toLocaleString() + '</td><td>$32.00</td><td>' + fmtUsd(cb.usd.audioInput) + '</td><td>' + pct(cb.usd.audioInput) + '</td></tr>' +
+          '<tr><td>文本输入（未缓存）</td><td>' + Number(cb.tokens.textInput || 0).toLocaleString() + '</td><td>$4.00</td><td>' + fmtUsd(cb.usd.textInput) + '</td><td>' + pct(cb.usd.textInput) + '</td></tr>' +
+          '<tr><td>文本输入（命中缓存）</td><td>' + Number(cb.tokens.cachedTextInput || 0).toLocaleString() + '</td><td>$0.40</td><td>' + fmtUsd(cb.usd.cachedTextInput) + '</td><td>' + pct(cb.usd.cachedTextInput) + '</td></tr>' +
+          '<tr><td>音频输入（命中缓存）</td><td>' + Number(cb.tokens.cachedAudioInput || 0).toLocaleString() + '</td><td>$0.40</td><td>' + fmtUsd(cb.usd.cachedAudioInput) + '</td><td>' + pct(cb.usd.cachedAudioInput) + '</td></tr>' +
+        '</tbody></table>';
+      openModal("Voice Live Settings & 6-Category Agent Cost", html);
+    }
 
-      document.getElementById("app").innerHTML = html;
+    function openToolsModal(highlightTool) {
+      const rows = DATA.tools.map((t) => {
+        const pStr = Object.entries(t.parameters || {}).map(([k, v]) =>
+          '<code>' + esc(k) + (v.required ? '*' : '') + '</code> (' + esc(v.type) + '): ' + esc(v.description)
+        ).join('<br>');
+        const hi = highlightTool && t.name === highlightTool ? ' style="background:rgba(78,161,255,0.12);"' : '';
+        return '<tr' + hi + '><td><code>' + esc(t.name) + '</code></td><td>' + esc(t.description) + '</td><td>' + (pStr || "无") + '</td><td>' + esc(t.mockBehaviorSummary) + '</td></tr>';
+      }).join("");
+      openModal(
+        highlightTool ? "Mock Tool: " + highlightTool : "全部 Agent Mock Tools (" + DATA.tools.length + ")",
+        '<table><thead><tr><th>Tool</th><th>用途说明</th><th>入参 (* 必填)</th><th>Mock 返回逻辑</th></tr></thead><tbody>' + rows + '</tbody></table>'
+      );
     }
 
     function render() {
-      renderTabs();
-      if (activeTab === "prompts") renderPromptsAndTools();
-      else renderSuite(DATA.suites[activeTab]);
+      const { suite, tc, rep } = getActiveSuiteAndCase();
+      renderTopBar(suite);
+      renderSidebar();
+      renderDetail(suite, tc, rep);
     }
 
     function applyHashNavigation() {
       const raw = (location.hash || "").replace(/^#/, "");
       if (!raw || !DATA) return;
       if (raw === "prompts" || raw === "tools") {
-        activeTab = "prompts";
         render();
+        openToolsModal(null);
         return;
       }
-      if (raw.startsWith("HR-")) activeTab = "human";
-      else if (raw.startsWith("TC-")) activeTab = "dual";
-      render();
-      const target = document.getElementById(raw);
-      if (target) {
-        target.classList.add("focused");
-        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      const m = raw.match(/^(HR-\d+|TC-\d+)(?:_r(\d+))?$/);
+      if (m) {
+        activeCaseId = m[1];
+        activeSuiteId = activeCaseId.startsWith("HR-") ? "human" : "dual";
+        activeRepeatIndex = m[2] ? Number(m[2]) : 1;
+        render();
+        const activeBtn = document.querySelector('.case-row.active');
+        if (activeBtn) activeBtn.scrollIntoView({ block: "nearest" });
       }
     }
+
+    document.getElementById("btnSettings").addEventListener("click", openSettingsModal);
+    document.getElementById("btnTools").addEventListener("click", () => openToolsModal(null));
+    document.getElementById("btnCloseModal").addEventListener("click", () => {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    });
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "modalBackdrop") e.target.classList.remove("open");
+    });
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderSidebar();
+    });
+    document.querySelectorAll(".fpill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        listFilter = btn.getAttribute("data-filter");
+        document.querySelectorAll(".fpill").forEach((b) => b.classList.toggle("active", b === btn));
+        renderSidebar();
+      });
+    });
 
     fetch("player-data.json")
       .then((r) => {
@@ -678,9 +871,8 @@ function buildHtml(): string {
         window.addEventListener("hashchange", applyHashNavigation);
       })
       .catch((err) => {
-        document.getElementById("app").innerHTML =
-          '<div class="ref-card"><strong>Failed to load player-data.json:</strong> ' + esc(err.message) +
-          '<br><span class="muted">If opening locally via file://, run a local HTTP server (e.g. <code>python -m http.server 8080</code>) or open the GitHub Pages URL.</span></div>';
+        document.getElementById("detailPane").innerHTML =
+          '<p><strong>Failed to load player-data.json:</strong> ' + esc(err.message) + '</p>';
       });
   </script>
 </body>
