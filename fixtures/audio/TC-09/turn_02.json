@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-09",
+  "turnIndex": 2,
+  "wavPath": "fixtures/audio/TC-09/turn_02.wav",
+  "text": "可以，就用我现在这个手机号加微信吧。",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 2660,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

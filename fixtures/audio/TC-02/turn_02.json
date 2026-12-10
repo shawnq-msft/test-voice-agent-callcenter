@@ -1,0 +1,19 @@
+{
+  "caseId": "TC-02",
+  "turnIndex": 2,
+  "wavPath": "fixtures/audio/TC-02/turn_02.wav",
+  "text": "我现在预算上也比较紧，所以想走一个性价比比较高的，你有没有啥推荐？",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 5820,
+  "pauseWindows": [
+    {
+      "startMs": 1280,
+      "endMs": 2650,
+      "durationMs": 1370,
+      "beforeClause": "我现在预算上也比较紧，",
+      "afterClause": "所以想走一个性价比比较高的，你有没有啥推荐？"
+    }
+  ],
+  "bargeInAfterAiAudioMs": null
+}

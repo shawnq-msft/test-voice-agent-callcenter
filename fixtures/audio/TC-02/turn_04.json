@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-02",
+  "turnIndex": 4,
+  "wavPath": "fixtures/audio/TC-02/turn_04.wav",
+  "text": "这个价格还可以商量，直接再便宜两万对吧？",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 2870,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-03",
+  "turnIndex": 4,
+  "wavPath": "fixtures/audio/TC-03/turn_04.wav",
+  "text": "我最近比较忙，只有周六日有时间，周日下午两点应该可以。",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 4590,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

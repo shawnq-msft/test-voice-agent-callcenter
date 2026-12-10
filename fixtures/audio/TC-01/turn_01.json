@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-01",
+  "turnIndex": 1,
+  "wavPath": "fixtures/audio/TC-01/turn_01.wav",
+  "text": "我基本上买来之后没咋开，这个也要如期保养吗？",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 3270,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

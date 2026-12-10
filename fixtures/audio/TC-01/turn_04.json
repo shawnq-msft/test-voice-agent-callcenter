@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-01",
+  "turnIndex": 4,
+  "wavPath": "fixtures/audio/TC-01/turn_04.wav",
+  "text": "那好，你留着吧，我直接导航去你们店就OK是吗？",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 4690,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

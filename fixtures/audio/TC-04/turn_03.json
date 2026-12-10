@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-04",
+  "turnIndex": 3,
+  "wavPath": "fixtures/audio/TC-04/turn_03.wav",
+  "text": "那等星期天，也就是10月18号下午我过去看看吧。",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 3250,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

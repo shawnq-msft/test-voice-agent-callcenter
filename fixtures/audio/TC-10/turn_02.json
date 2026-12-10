@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-10",
+  "turnIndex": 2,
+  "wavPath": "fixtures/audio/TC-10/turn_02.wav",
+  "text": "收到了通过了。顺便帮我看看我这台普拉多4万公里，2022年买的，能不能办那个延保？",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 7350,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

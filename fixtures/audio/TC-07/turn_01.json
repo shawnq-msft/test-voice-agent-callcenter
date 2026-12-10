@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-07",
+  "turnIndex": 1,
+  "wavPath": "fixtures/audio/TC-07/turn_01.wav",
+  "text": "你们几点关门？安宁那边的店没有这个活动吗？",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 3370,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

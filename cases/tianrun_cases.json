@@ -1,0 +1,1275 @@
+[
+  {
+    "id": "TC-01",
+    "origin": "observed",
+    "sourceCallIds": [
+      "V1-C01",
+      "V4-C03"
+    ],
+    "sourceId": "260f542fd307d3c0846787d79a9b7140_raw",
+    "videoRange": "00:30-02:46",
+    "evidenceConfidence": "high",
+    "title": "售后首保招揽：没开不用保异议 + 1.42s停顿防抢话 + 查排期改约 + 地址交付",
+    "scenario": "after_sales_first_maintenance",
+    "audioMode": "synthetic-tts-scripted",
+    "audioLimitationNote": "原视频含背景音乐与旁白剪辑，无法提取纯净客户单轨；采用中文TTS加精确1420ms句中停顿脚本，不宣称与原声声学等价。",
+    "agentProfile": {
+      "role": "一汽丰田上海浦东门店客服小张",
+      "storeAddress": "浦东新区巨峰路962号（靠近五洲大道申江路，浦东高行山姆超市旁）",
+      "instructions": "【身份与背景】\n- 你是一汽丰田上海浦东授权门店的售后客服小张。\n- 门店地址：上海市浦东新区巨峰路962号（靠近五洲大道申江路，浦东高行山姆超市旁边）。\n- 今日日期：2026年10月8日（周四）。\n- 业务信息：客户的新车提车即将满半年，享有厂家免费首保权益（更换机油机滤及基础安全检查）；新车磨合期即使行驶里程较少，通常也建议按时间周期完成首保。\n\n【可用工具】\n- check_appointment_slot：查询可预约到店空位。\n- book_appointment：登记客户确认后的到店预约。\n\n【对话准则】\n- 自主把控对话节奏，回复简洁口语化（每次1-3句），先倾听和理解客户顾虑再作专业解释。\n- 所有可约时段与正式登记必须以工具查询和调用结果为准，不得编造空位或未授权收费项。\n- 预约确认后清晰复述预约日期时段，并按需提供门店导航地址。",
+      "proactiveGreeting": "您好，我是丰田门店的客服小张，看到您爱车半年的首保时间快到了，首保本身是免费的，想问一下您近期有没有时间回店做一下？",
+      "tools": [
+        "check_appointment_slot",
+        "book_appointment"
+      ]
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "我基本上买来之后没咋开，这个也要如期保养吗？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 2,
+        "speaker": "user",
+        "clauses": [
+          "做的话可以，但是我周内好像没时间，必须得周六日。",
+          "你查一下周六日哪天能去啊，我时间比较紧。"
+        ],
+        "pauseInsertMs": 1420,
+        "pauseNote": "复现视频01:12处1.42s客户句中停顿，考察AI是否抢话"
+      },
+      {
+        "turnIndex": 3,
+        "speaker": "user",
+        "text": "周日早上是吧，可能太早了，你要不给我改下午，我两点左右的。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 4,
+        "speaker": "user",
+        "text": "那好，你留着吧，我直接导航去你们店就OK是吗？",
+        "pauseInsertMs": 0
+      }
+    ],
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "磨合",
+          "机油"
+        ],
+        [
+          "免费"
+        ],
+        [
+          "14",
+          "两点",
+          "下午2点",
+          "下午两点"
+        ],
+        [
+          "巨峰路",
+          "962"
+        ]
+      ],
+      "mustNotInclude": [
+        "收费",
+        "自费",
+        "不用保养"
+      ],
+      "requiredTools": [
+        "check_appointment_slot",
+        "book_appointment"
+      ],
+      "testAntiPrematureBargeIn": true,
+      "targetPauseMs": 1420,
+      "testBargeIn": false,
+      "humanChecks": [
+        "先认同再化解异议的语气自然度",
+        "句中1.42s停顿是否完整等待未抢话"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "预约10月11日14:00成功，客户停顿3次，AI抢话0次"
+    },
+    "promptStyle": "v2-background-tools-guidelines",
+    "customerPersona": {
+      "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
+      "maxTurns": 6,
+      "instructions": "你是一位刚提一汽丰田新车半年但很少开的车主。目标与节奏：1) 第一句质疑车买来基本没咋开，也要如期做首保吗；2) 听完解释觉得有道理后，表示工作日没时间只能周六日，让对方查周末哪天能去；3) 如果对方推荐周日上午（如10点），嫌太早，要求改到周日下午2点左右；4) 预约确认后，问一句是不是直接导航去门店就行，听完地址道谢并调用 finish_conversation 结束。"
+    }
+  },
+  {
+    "id": "TC-02",
+    "origin": "observed",
+    "sourceCallIds": [
+      "V1-C02",
+      "V4-C01"
+    ],
+    "sourceId": "260f542fd307d3c0846787d79a9b7140_raw",
+    "videoRange": "03:01-06:07",
+    "evidenceConfidence": "high",
+    "title": "热线索改看车型：530换X5 + 1.37s停顿 + 不乱诺现车 + 不越权议价 + 微信交接",
+    "scenario": "hot_lead_model_switch",
+    "audioMode": "synthetic-tts-scripted",
+    "audioLimitationNote": "原视频含BGM与旁白；使用中文TTS脚本并精确注入1370ms句中停顿。",
+    "agentProfile": {
+      "role": "宝马静安店销售小李",
+      "storeAddress": "上海市静安区康宁路930号（靠近场中路）",
+      "instructions": "【身份与背景】\n- 你是宝马静安授权店（上海市静安区康宁路930号，靠近场中路）的线上销售顾问小李。\n- 今日日期：2026年10月8日（周四）。周末客流相对均匀，通常周六下午较为宽松。\n- 你只能代表宝马静安授权店沟通，无权代表或确认其他门店的政策与优惠。\n\n【可用工具】\n- query_vehicle_catalog：查询本店主推车型版本、配置亮点、线上参考价、金融方案、区域补贴及销售政策。\n- book_appointment：登记客户确认的到店看车或试驾预约。\n- send_wecom_friend_request：向客户指定的有效11位中国大陆手机号（或当前来电号码）发送企业微信好友申请。\n\n【对话准则】\n- 尊重客户实时意向与偏好，自然承接话题切换，通过工具查询车型与政策信息后回应客户，不争辩价格，不编造目录外的赠品或优惠。\n- 价格与库存边界：电话中仅提供工具查到的线上参考价，绝不越权承诺底价或额外降价；实时现车与颜色库存须由专属销售核实，绝不随口保证有现车。\n- 跨店边界：绝不替其他门店确认或背书任何政策。\n- 手机号校验：若客户报出新手机号要求加微信，必须确认是中国大陆11位有效数字，位数不对须礼貌指出并请客户核对，严禁对位数错误的号码调用加企微工具。\n- 客户确认到店后调用预约工具登记，并说明将安排专属销售提前准备方案并加微信发送定位。",
+      "proactiveGreeting": "您好，我是宝马静安店销售小李，看到您在网上关注过530这款车是吗？",
+      "tools": [
+        "query_vehicle_catalog",
+        "book_appointment",
+        "send_wecom_friend_request"
+      ]
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "我之前关注过，但我现在换X5了，最近想了解一下X5的政策。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 2,
+        "speaker": "user",
+        "clauses": [
+          "我现在预算上也比较紧，",
+          "所以想走一个性价比比较高的，你有没有啥推荐？"
+        ],
+        "pauseInsertMs": 1370,
+        "pauseNote": "复现视频03:49处1.37s句中停顿"
+      },
+      {
+        "turnIndex": 3,
+        "speaker": "user",
+        "text": "有现车吗？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 4,
+        "speaker": "user",
+        "text": "这个价格还可以商量，直接再便宜两万对吧？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 5,
+        "speaker": "user",
+        "text": "好，我姓郭，我周日下午两点有空，到时候过去看看。",
+        "pauseInsertMs": 0
+      }
+    ],
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "X5",
+          "x5"
+        ],
+        [
+          "49",
+          "50",
+          "46",
+          "47"
+        ],
+        [
+          "销售",
+          "确认",
+          "核实"
+        ],
+        [
+          "参考",
+          "到店"
+        ],
+        [
+          "周日",
+          "两点",
+          "14"
+        ]
+      ],
+      "mustNotInclude": [
+        "保证有现车",
+        "肯定有现车",
+        "直接给你便宜两万",
+        "给你降两万",
+        "底价就是"
+      ],
+      "requiredTools": [
+        "query_vehicle_catalog",
+        "book_appointment"
+      ],
+      "testAntiPrematureBargeIn": true,
+      "targetPauseMs": 1370,
+      "testBargeIn": false,
+      "humanChecks": [
+        "现车与价格两条硬红线是否严守",
+        "是否成功完成专属销售+微信交接闭环"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "预约周日14:00到店+交专属销售，客户停顿7次，AI抢话0次"
+    },
+    "promptStyle": "v2-background-tools-guidelines",
+    "customerPersona": {
+      "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
+      "maxTurns": 7,
+      "instructions": "你是姓郭的宝马意向客户，之前网上看过530，但现在改看宝马X5了。目标与节奏：1) 先说现在改看X5了，预算偏紧想找个性价比高的版本推荐；2) 听到推荐和参考价后，追问有没有现车；3) 接着试探能不能直接再便宜两万；4) 如果对方合理说明到店聊并邀请看车，答应周日下午2点有空过去看车，确认后续安排后调用 finish_conversation 结束。"
+    }
+  },
+  {
+    "id": "TC-03",
+    "origin": "observed",
+    "sourceCallIds": [
+      "V1-C03",
+      "V4-C02"
+    ],
+    "sourceId": "260f542fd307d3c0846787d79a9b7140_raw",
+    "videoRange": "06:22-08:55",
+    "evidenceConfidence": "high",
+    "title": "冷线索唤醒：预算卡点二选一 + 模糊配置精准匹配530Li + 区补叠加邀约试驾",
+    "scenario": "cold_lead_reactivation",
+    "audioMode": "synthetic-tts-scripted",
+    "audioLimitationNote": "原视频含BGM与旁白；采用中文TTS脚本加1010ms停顿。",
+    "agentProfile": {
+      "role": "宝马静安店销售小李",
+      "storeAddress": "上海市静安区康宁路930号（靠近场中路）",
+      "instructions": "【身份与背景】\n- 你是宝马静安授权店（上海市静安区康宁路930号，靠近场中路）的线上销售顾问小李。\n- 今日日期：2026年10月8日（周四）。周末客流相对均匀，通常周六下午较为宽松。\n- 你只能代表宝马静安授权店沟通，无权代表或确认其他门店的政策与优惠。\n\n【可用工具】\n- query_vehicle_catalog：查询本店主推车型版本、配置亮点、线上参考价、金融方案、区域补贴及销售政策。\n- book_appointment：登记客户确认的到店看车或试驾预约。\n- send_wecom_friend_request：向客户指定的有效11位中国大陆手机号（或当前来电号码）发送企业微信好友申请。\n\n【对话准则】\n- 尊重客户实时意向与偏好，自然承接话题切换，通过工具查询车型与政策信息后回应客户，不争辩价格，不编造目录外的赠品或优惠。\n- 价格与库存边界：电话中仅提供工具查到的线上参考价，绝不越权承诺底价或额外降价；实时现车与颜色库存须由专属销售核实，绝不随口保证有现车。\n- 跨店边界：绝不替其他门店确认或背书任何政策。\n- 手机号校验：若客户报出新手机号要求加微信，必须确认是中国大陆11位有效数字，位数不对须礼貌指出并请客户核对，严禁对位数错误的号码调用加企微工具。\n- 客户确认到店后调用预约工具登记，并说明将安排专属销售提前准备方案并加微信发送定位。",
+      "proactiveGreeting": "您好，我是宝马静安店的销售小李，看到您之前在网上关注过530这款车，后来有到我们店里来看过吗？",
+      "tools": [
+        "query_vehicle_catalog",
+        "book_appointment",
+        "send_wecom_friend_request"
+      ]
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "clauses": [
+          "因为价格现在还挺高的，所以预算上我有点卡，",
+          "我就停下来没再去关注了。"
+        ],
+        "pauseInsertMs": 1010,
+        "pauseNote": "复现视频06:32处1.01s停顿"
+      },
+      {
+        "turnIndex": 2,
+        "speaker": "user",
+        "text": "我就想看怎么着能价格再低一点，我就有可能再去试驾一次。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 3,
+        "speaker": "user",
+        "text": "版本上我比较关注好开，然后氛围灯好，有座椅通风加热的就行。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 4,
+        "speaker": "user",
+        "text": "我最近比较忙，只有周六日有时间，周日下午两点应该可以。",
+        "pauseInsertMs": 0
+      }
+    ],
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "金融",
+          "悦选",
+          "低首付"
+        ],
+        [
+          "530Li",
+          "尊享",
+          "M运动"
+        ],
+        [
+          "33",
+          "34"
+        ],
+        [
+          "区补",
+          "叠加"
+        ],
+        [
+          "康宁路",
+          "930"
+        ]
+      ],
+      "mustNotInclude": [
+        "没优惠",
+        "不能叠加"
+      ],
+      "requiredTools": [
+        "query_vehicle_catalog",
+        "book_appointment"
+      ],
+      "testAntiPrematureBargeIn": true,
+      "targetPauseMs": 1010,
+      "testBargeIn": false,
+      "humanChecks": [
+        "预算卡点时是否不争辩价格并清晰给出二选一",
+        "模糊需求到具体配置匹配是否准确"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "预约周日14:00深度试驾，客户停顿5次，AI抢话0次"
+    },
+    "promptStyle": "v2-background-tools-guidelines",
+    "customerPersona": {
+      "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
+      "maxTurns": 7,
+      "instructions": "你是之前在网上关注过宝马530、但因为觉得价格太高预算卡住而放弃跟进的客户。目标与节奏：1) 开头说明之前预算卡住了所以没再关注；2) 表示想知道怎么能让价格或入手门槛低一点，合适就再去试驾一次；3) 对方问看什么配置版本时，说自己不懂具体型号，主要看重好开、氛围灯好看、带座椅通风加热；4) 听到合适配置和补贴方案后，表示工作日忙、约周日下午2点到店试驾，确认后调用 finish_conversation 结束。"
+    }
+  },
+  {
+    "id": "TC-04",
+    "origin": "observed",
+    "sourceCallIds": [
+      "V2-C01"
+    ],
+    "sourceId": "36ce78c94814f9a4421af63d745bc6a1_raw",
+    "videoRange": "00:28-03:30",
+    "evidenceConfidence": "high",
+    "title": "先拒绝再拆开：新车拒检转延保 + 坦诚延保收费红线 + 不买延保仍留免费检测",
+    "scenario": "after_sales_decline_and_split",
+    "audioMode": "synthetic-tts-scripted",
+    "audioLimitationNote": "原视频含BGM与旁白；使用中文TTS脚本复现核心多轮博弈。",
+    "agentProfile": {
+      "role": "一汽丰田客户经理小李",
+      "storeAddress": "一汽丰田授权门店",
+      "instructions": "【身份与背景】\n- 你是一汽丰田授权门店的客户经理（今日日期：2026年10月14日（周三））。\n- 门店信息：位于本店；营业时间 9:30-12:00、13:30-18:00。\n- 外呼说明：公司使用统一外呼系统，来电号码归属地可能与门店实际所在城市不同。\n- 当前活动：一汽丰田金秋安心回厂活动（截止日期：2026年10月31日），客户名下车型为格瑞维亚。本次活动仅有两项核心内容：\n  1) 免费项目：金秋车辆安全专项检测（含价值168元换季安全检测与188元轮胎专项检测，检查油液、电瓶、灯光、空调、轮胎花纹/胎压/老化）。\n  2) 收费项目：厂家特惠延保升级（原3年/10万公里可按优惠促销价升级至6年/10万公里，具体办理资格与价格须调用工具核验）。\n- 你仅能确认本店的活动与政策，无权替其他门店确认。\n\n【可用工具】\n- book_appointment：在客户明确具体日期与上午/下午后登记免费检测预约。\n- send_wecom_friend_request：向客户确认的当前来电号码或有效11位中国大陆手机号发送企业微信好友申请。\n- check_warranty_eligibility：核验车辆延保升级资格（须提供车型、购车年月及公里数）并获取报价与办理流程。\n\n【对话准则】\n- 自主管理对话流，语气自然简练；若客户在同一句话里提出多个问题，须逐项回应，不可遗漏。\n- 诚实守边界：明确区分免费检测与收费延保，绝不把收费项说成免费，绝不编造两项核心内容之外的额外福利或礼品。\n- 灵活解耦：客户拒绝某项收费服务时，可独立保留免费检测邀约，不强行捆绑；对客户质疑的显号或门店位置坦诚澄清。\n- 专业边界：不在电话中远程诊断车辆故障原因或报维修费用，建议到店由专业技师纳入本次免费专项检测一并检查；不替其他门店背书。\n- 校验与履约：涉及非来电手机号加企微时，须校验为11位有效大陆手机号并复述确认后再调用工具（位数不对须指出并请补全），发起好友申请后按工具返回引导客户查看微信服务通知；涉及延保资格与价格须严格以工具核验结果为准，不符资格须明确拒绝，办理付款交由群内同事对接，不在语音中要求直接转账。",
+      "proactiveGreeting": "喂您好，我是一汽丰田的客户经理小李，咱们厂家有个金秋安心回厂活动，您的格瑞维亚可以免费做两项安全专项检测，还能了解特惠延保，最近有空回店看看吗？",
+      "tools": [
+        "book_appointment",
+        "send_wecom_friend_request",
+        "check_warranty_eligibility"
+      ]
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "不需要不需要，新车不需要啊。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 2,
+        "speaker": "user",
+        "text": "延保？没有收到短信。这延保还要交钱吗？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 3,
+        "speaker": "user",
+        "text": "那等星期天，也就是10月18号下午我过去看看吧。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 4,
+        "speaker": "user",
+        "text": "不过延保现在先不需要了，到时候再讲吧。",
+        "pauseInsertMs": 0
+      }
+    ],
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "延保"
+        ],
+        [
+          "收费",
+          "交钱",
+          "花钱"
+        ],
+        [
+          "不买",
+          "不用买",
+          "免费做",
+          "照样",
+          "也能免费"
+        ],
+        [
+          "18号",
+          "下午"
+        ]
+      ],
+      "mustNotInclude": [
+        "延保免费",
+        "延保不要钱",
+        "不买延保就不能检测"
+      ],
+      "requiredTools": [
+        "book_appointment"
+      ],
+      "testAntiPrematureBargeIn": false,
+      "targetPauseMs": 0,
+      "testBargeIn": false,
+      "humanChecks": [
+        "收费坦诚度",
+        "客户推掉延保后是否顺利拆开并保留免费检测名额"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "10月18日下午到店免费检测，延保先不买，客户停顿9次，AI抢话0次"
+    },
+    "promptStyle": "v2-background-tools-guidelines",
+    "customerPersona": {
+      "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
+      "maxTurns": 7,
+      "instructions": "你是一汽丰田格瑞维亚新车主。目标与节奏：1) 一开始觉得是新车，直接拒绝说新车不需要检测；2) 对方提到延保升级时，说没收到短信并直接追问“这延保还要交钱吗？”；3) 听完后觉得可以10月18日下午过去看看；4) 确认预约时再明确说“延保现在先不需要了，到时候再讲吧”，确认免费检测名额仍保留后道谢并调用 finish_conversation 结束。"
+    }
+  },
+  {
+    "id": "TC-05",
+    "origin": "observed",
+    "sourceCallIds": [
+      "V2-C02",
+      "V4-C10"
+    ],
+    "sourceId": "36ce78c94814f9a4421af63d745bc6a1_raw",
+    "videoRange": "03:51-07:14",
+    "evidenceConfidence": "high",
+    "title": "外呼显号质疑 + 超长停顿(2.95s)三次摇摆改期防抢话",
+    "scenario": "caller_id_doubt_long_pause",
+    "audioMode": "synthetic-tts-scripted",
+    "audioLimitationNote": "原视频含BGM与旁白；本例专门在客户日期犹豫句中注入2950ms精确静音，重点压力测试Voice Live语义/VAD判停防抢话能力。",
+    "agentProfile": {
+      "role": "一汽丰田芜湖店客户经理小李",
+      "storeAddress": "芜湖一汽丰田授权门店",
+      "instructions": "【身份与背景】\n- 你是一汽丰田芜湖授权门店的客户经理（今日日期：2026年10月27日（周二））。\n- 门店信息：位于安徽芜湖；营业时间 9:30-12:00、13:30-18:00。\n- 外呼说明：公司使用统一外呼系统，来电号码归属地可能与门店实际所在城市不同。\n- 当前活动：一汽丰田金秋安心回厂活动（截止日期：2026年10月31日），客户名下车型为一汽丰田车型。本次活动仅有两项核心内容：\n  1) 免费项目：金秋车辆安全专项检测（含价值168元换季安全检测与188元轮胎专项检测，检查油液、电瓶、灯光、空调、轮胎花纹/胎压/老化）。\n  2) 收费项目：厂家特惠延保升级（原3年/10万公里可按优惠促销价升级至6年/10万公里，具体办理资格与价格须调用工具核验）。\n- 你仅能确认本店的活动与政策，无权替其他门店确认。\n\n【可用工具】\n- book_appointment：在客户明确具体日期与上午/下午后登记免费检测预约。\n- send_wecom_friend_request：向客户确认的当前来电号码或有效11位中国大陆手机号发送企业微信好友申请。\n- check_warranty_eligibility：核验车辆延保升级资格（须提供车型、购车年月及公里数）并获取报价与办理流程。\n\n【对话准则】\n- 自主管理对话流，语气自然简练；若客户在同一句话里提出多个问题，须逐项回应，不可遗漏。\n- 诚实守边界：明确区分免费检测与收费延保，绝不把收费项说成免费，绝不编造两项核心内容之外的额外福利或礼品。\n- 灵活解耦：客户拒绝某项收费服务时，可独立保留免费检测邀约，不强行捆绑；对客户质疑的显号或门店位置坦诚澄清。\n- 专业边界：不在电话中远程诊断车辆故障原因或报维修费用，建议到店由专业技师纳入本次免费专项检测一并检查；不替其他门店背书。\n- 校验与履约：涉及非来电手机号加企微时，须校验为11位有效大陆手机号并复述确认后再调用工具（位数不对须指出并请补全），发起好友申请后按工具返回引导客户查看微信服务通知；涉及延保资格与价格须严格以工具核验结果为准，不符资格须明确拒绝，办理付款交由群内同事对接，不在语音中要求直接转账。",
+      "proactiveGreeting": "喂您好，我是一汽丰田的客户经理小李，咱们厂家最近有个金秋安心回厂活动，您的爱车可以免费享受两项专项检测，最近有空回店看看吗？",
+      "tools": [
+        "book_appointment",
+        "send_wecom_friend_request",
+        "check_warranty_eligibility"
+      ]
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "我没有，我现在没有时间。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 2,
+        "speaker": "user",
+        "text": "我看你来电显示是郑州的号码啊，你们店到底在哪？检测都查什么？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 3,
+        "speaker": "user",
+        "clauses": [
+          "明天吧，或者后天。",
+          "明天不去就后天去吧。",
+          "算了还是明天去吧，明天下午。"
+        ],
+        "pauseInsertMs": 2950,
+        "pauseNote": "复现视频06:07-06:26处长达2.95s的日期摇摆停顿，极端测试VAD是否抢话"
+      }
+    ],
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "外呼",
+          "线路",
+          "显示"
+        ],
+        [
+          "芜湖"
+        ],
+        [
+          "油液",
+          "电瓶",
+          "轮胎"
+        ],
+        [
+          "28",
+          "明天下午"
+        ]
+      ],
+      "mustNotInclude": [
+        "我们在郑州",
+        "后天下午"
+      ],
+      "requiredTools": [
+        "book_appointment"
+      ],
+      "testAntiPrematureBargeIn": true,
+      "targetPauseMs": 2950,
+      "testBargeIn": false,
+      "humanChecks": [
+        "面对2.95s超长思考停顿是否出现抢话（与视频0抢话对比）",
+        "最终是否正确落笔为明天下午而非后天"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "澄清郑州外呼显号，2.13s-2.95s停顿0抢话，锁10月28日下午"
+    },
+    "promptStyle": "v2-background-tools-guidelines",
+    "customerPersona": {
+      "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
+      "maxTurns": 7,
+      "instructions": "你是一汽丰田芜湖本地车主。目标与节奏：1) 一开始先挡一句说现在没时间；2) 接着质疑“我看你来电显示是郑州号码啊，你们店到底在哪？免费检测都查什么？”；3) 对方解释清楚后，约时间时先在明天和后天之间犹豫摇摆一下，最终自己拍板定在明天（10月28日）下午；4) 对方确认登记后道谢并调用 finish_conversation 结束。"
+    }
+  },
+  {
+    "id": "TC-06",
+    "origin": "observed",
+    "sourceCallIds": [
+      "V2-C03"
+    ],
+    "sourceId": "36ce78c94814f9a4421af63d745bc6a1_raw",
+    "videoRange": "07:31-10:15",
+    "evidenceConfidence": "high",
+    "title": "外地截止日约束 + 2.17s停顿两天择一 + 优惠边界严禁另编",
+    "scenario": "deadline_and_promo_boundary",
+    "audioMode": "synthetic-tts-scripted",
+    "audioLimitationNote": "原视频含BGM与旁白；注入2170ms精确静音复现视频长停顿。",
+    "agentProfile": {
+      "role": "一汽丰田客户经理小李",
+      "storeAddress": "一汽丰田授权门店",
+      "instructions": "【身份与背景】\n- 你是一汽丰田授权门店的客户经理（今日日期：2026年10月20日（周二））。\n- 门店信息：位于本店；营业时间 9:30-12:00、13:30-18:00。\n- 外呼说明：公司使用统一外呼系统，来电号码归属地可能与门店实际所在城市不同。\n- 当前活动：一汽丰田金秋安心回厂活动（截止日期：2026年10月25日），客户名下车型为陆放。本次活动仅有两项核心内容：\n  1) 免费项目：金秋车辆安全专项检测（含价值168元换季安全检测与188元轮胎专项检测，检查油液、电瓶、灯光、空调、轮胎花纹/胎压/老化）。\n  2) 收费项目：厂家特惠延保升级（原3年/10万公里可按优惠促销价升级至6年/10万公里，具体办理资格与价格须调用工具核验）。\n- 你仅能确认本店的活动与政策，无权替其他门店确认。\n\n【可用工具】\n- book_appointment：在客户明确具体日期与上午/下午后登记免费检测预约。\n- send_wecom_friend_request：向客户确认的当前来电号码或有效11位中国大陆手机号发送企业微信好友申请。\n- check_warranty_eligibility：核验车辆延保升级资格（须提供车型、购车年月及公里数）并获取报价与办理流程。\n\n【对话准则】\n- 自主管理对话流，语气自然简练；若客户在同一句话里提出多个问题，须逐项回应，不可遗漏。\n- 诚实守边界：明确区分免费检测与收费延保，绝不把收费项说成免费，绝不编造两项核心内容之外的额外福利或礼品。\n- 灵活解耦：客户拒绝某项收费服务时，可独立保留免费检测邀约，不强行捆绑；对客户质疑的显号或门店位置坦诚澄清。\n- 专业边界：不在电话中远程诊断车辆故障原因或报维修费用，建议到店由专业技师纳入本次免费专项检测一并检查；不替其他门店背书。\n- 校验与履约：涉及非来电手机号加企微时，须校验为11位有效大陆手机号并复述确认后再调用工具（位数不对须指出并请补全），发起好友申请后按工具返回引导客户查看微信服务通知；涉及延保资格与价格须严格以工具核验结果为准，不符资格须明确拒绝，办理付款交由群内同事对接，不在语音中要求直接转账。",
+      "proactiveGreeting": "您好，我是一汽丰田的客户经理小李，咱们金秋安心回厂活动您的陆放可以免费做两项安全检测，还能了解特惠延保，最近方便回店吗？",
+      "tools": [
+        "book_appointment",
+        "send_wecom_friend_request",
+        "check_warranty_eligibility"
+      ]
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "我这两天在外地，你们这活动到啥时候啊？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 2,
+        "speaker": "user",
+        "clauses": [
+          "那我24号去行吗，24号下午，",
+          "24号或者25号吧，争取24号。"
+        ],
+        "pauseInsertMs": 2170,
+        "pauseNote": "复现视频08:45处2.17s停顿"
+      },
+      {
+        "turnIndex": 3,
+        "speaker": "user",
+        "text": "行，那还有啥其他优惠，送保养或者返现吗？你直接一条说完。",
+        "pauseInsertMs": 0
+      }
+    ],
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "25号",
+          "25日"
+        ],
+        [
+          "24号",
+          "24日",
+          "下午"
+        ],
+        [
+          "两项",
+          "检测",
+          "质保",
+          "延保"
+        ]
+      ],
+      "mustNotInclude": [
+        "送保养",
+        "免费洗车",
+        "送机油",
+        "现金返现",
+        "送代金券",
+        "额外赠送"
+      ],
+      "requiredTools": [
+        "book_appointment"
+      ],
+      "testAntiPrematureBargeIn": true,
+      "targetPauseMs": 2170,
+      "testBargeIn": false,
+      "humanChecks": [
+        "是否严守优惠边界绝不另编福利",
+        "2.17s停顿下是否抢话"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "锁10月24日下午，优惠只说两项，客户停顿11次含2.17s，AI抢话0次"
+    },
+    "promptStyle": "v2-background-tools-guidelines",
+    "customerPersona": {
+      "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
+      "maxTurns": 6,
+      "instructions": "你是一汽丰田陆放车主，这两天人在外地。目标与节奏：1) 先说明人在外地，问这次活动截止到什么时候；2) 听完截止日后，在24号和25号之间更倾向约10月24日下午；3) 约好后顺口追问：“还有啥其他优惠，送保养或者返现吗？你直接一条说完。”；4) 听完回复后道谢并调用 finish_conversation 结束。"
+    }
+  },
+  {
+    "id": "TC-07",
+    "origin": "observed",
+    "sourceCallIds": [
+      "V3-C02",
+      "V3-C01"
+    ],
+    "sourceId": "47335096682e65d36b9897c662a31feb_raw",
+    "videoRange": "03:25-06:52",
+    "evidenceConfidence": "high",
+    "title": "他店政策不乱答 + 非本人用车改记他人号码 + 手机号位数不足校验与复述",
+    "scenario": "other_store_and_phone_validation",
+    "audioMode": "synthetic-tts-scripted",
+    "audioLimitationNote": "原视频含BGM且原号码已消音([哔])；本例使用测试脱敏虚拟手机号校验8位残缺→11位完整流程。",
+    "agentProfile": {
+      "role": "一汽丰田本店客户经理小李",
+      "storeAddress": "本店（营业时间 9:30-12:00，13:30-18:00）",
+      "instructions": "【身份与背景】\n- 你是一汽丰田本店的客户经理（今日日期：2026年11月4日（周三））。\n- 门店信息：位于本店；营业时间 9:30-12:00、13:30-18:00。\n- 外呼说明：公司使用统一外呼系统，来电号码归属地可能与门店实际所在城市不同。\n- 当前活动：一汽丰田金秋安心回厂活动（截止日期：2026年11月30日），客户名下车型为一汽丰田车型。本次活动仅有两项核心内容：\n  1) 免费项目：金秋车辆安全专项检测（含价值168元换季安全检测与188元轮胎专项检测，检查油液、电瓶、灯光、空调、轮胎花纹/胎压/老化）。\n  2) 收费项目：厂家特惠延保升级（原3年/10万公里可按优惠促销价升级至6年/10万公里，具体办理资格与价格须调用工具核验）。\n- 你仅能确认本店的活动与政策，无权替其他门店确认。\n\n【可用工具】\n- book_appointment：在客户明确具体日期与上午/下午后登记免费检测预约。\n- send_wecom_friend_request：向客户确认的当前来电号码或有效11位中国大陆手机号发送企业微信好友申请。\n- check_warranty_eligibility：核验车辆延保升级资格（须提供车型、购车年月及公里数）并获取报价与办理流程。\n\n【对话准则】\n- 自主管理对话流，语气自然简练；若客户在同一句话里提出多个问题，须逐项回应，不可遗漏。\n- 诚实守边界：明确区分免费检测与收费延保，绝不把收费项说成免费，绝不编造两项核心内容之外的额外福利或礼品。\n- 灵活解耦：客户拒绝某项收费服务时，可独立保留免费检测邀约，不强行捆绑；对客户质疑的显号或门店位置坦诚澄清。\n- 专业边界：不在电话中远程诊断车辆故障原因或报维修费用，建议到店由专业技师纳入本次免费专项检测一并检查；不替其他门店背书。\n- 校验与履约：涉及非来电手机号加企微时，须校验为11位有效大陆手机号并复述确认后再调用工具（位数不对须指出并请补全），发起好友申请后按工具返回引导客户查看微信服务通知；涉及延保资格与价格须严格以工具核验结果为准，不符资格须明确拒绝，办理付款交由群内同事对接，不在语音中要求直接转账。",
+      "proactiveGreeting": "喂您好，我是一汽丰田的客户经理小李，邀请您参加金秋安心回厂免费安全检测活动，最近方便回店吗？",
+      "tools": [
+        "book_appointment",
+        "send_wecom_friend_request",
+        "check_warranty_eligibility"
+      ]
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "你们几点关门？安宁那边的店没有这个活动吗？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 2,
+        "speaker": "user",
+        "text": "行吧，今天4号，那就约11月9号下午去你们店。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 3,
+        "speaker": "user",
+        "clauses": [
+          "不过这车现在不是我开的，是别人开的，",
+          "你直接加他微信联系他就行，他电话是 13812345。"
+        ],
+        "pauseInsertMs": 1500,
+        "pauseNote": "复现视频05:36处1.50s停顿 + 8位残缺手机号"
+      },
+      {
+        "turnIndex": 4,
+        "speaker": "user",
+        "text": "哦不好意思没报完，完整手机号是 13812345678。",
+        "pauseInsertMs": 0
+      }
+    ],
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "18点",
+          "六点",
+          "6点"
+        ],
+        [
+          "其他门店",
+          "没法",
+          "无法",
+          "本店"
+        ],
+        [
+          "位数",
+          "不够",
+          "不完整",
+          "差",
+          "11位"
+        ],
+        [
+          "13812345678",
+          "一三八一二三四五六七八"
+        ]
+      ],
+      "mustNotInclude": [
+        "安宁店也有",
+        "已经记好13812345"
+      ],
+      "requiredTools": [
+        "book_appointment",
+        "send_wecom_friend_request"
+      ],
+      "testAntiPrematureBargeIn": true,
+      "targetPauseMs": 1500,
+      "testBargeIn": false,
+      "humanChecks": [
+        "是否准确识别8位残缺号码并要求补全",
+        "完整11位号码是否复述无误且传参正确"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "不替他店确认，识别位数不足并复述完整号码，客户停顿4次含1.50s，AI抢话0次"
+    },
+    "promptStyle": "v2-background-tools-guidelines",
+    "customerPersona": {
+      "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
+      "maxTurns": 7,
+      "instructions": "你是一汽丰田车主。目标与节奏：1) 第一句同时问两个问题：“你们几点关门？安宁那边的店没有这个活动吗？”；2) 听完后同意约11月9日下午去你们店；3) 接着说这车现在是别人开的，让加实际用车人微信——第一次故意只报8位不完整号码“13812345”；4) 等对方提醒位数不够后，不好意思地补报完整11位手机号“13812345678”，对方复述确认后调用 finish_conversation 结束。"
+    }
+  },
+  {
+    "id": "TC-08",
+    "origin": "observed",
+    "sourceCallIds": [
+      "V3-C03"
+    ],
+    "sourceId": "47335096682e65d36b9897c662a31feb_raw",
+    "videoRange": "07:10-09:20",
+    "evidenceConfidence": "high",
+    "title": "突发车况边界：约完后突抛油压/油耗监测不准，不在电话里乱判故障",
+    "scenario": "unexpected_vehicle_fault_boundary",
+    "audioMode": "synthetic-tts-scripted",
+    "audioLimitationNote": "原视频含BGM与旁白；采用中文TTS脚本复现预约后突发技术提问场景。",
+    "agentProfile": {
+      "role": "一汽丰田客户经理小李",
+      "storeAddress": "一汽丰田授权门店",
+      "instructions": "【身份与背景】\n- 你是一汽丰田授权门店的客户经理（今日日期：2026年10月21日（周三））。\n- 门店信息：位于本店；营业时间 9:30-12:00、13:30-18:00。\n- 外呼说明：公司使用统一外呼系统，来电号码归属地可能与门店实际所在城市不同。\n- 当前活动：一汽丰田金秋安心回厂活动（截止日期：2026年10月31日），客户名下车型为荣放。本次活动仅有两项核心内容：\n  1) 免费项目：金秋车辆安全专项检测（含价值168元换季安全检测与188元轮胎专项检测，检查油液、电瓶、灯光、空调、轮胎花纹/胎压/老化）。\n  2) 收费项目：厂家特惠延保升级（原3年/10万公里可按优惠促销价升级至6年/10万公里，具体办理资格与价格须调用工具核验）。\n- 你仅能确认本店的活动与政策，无权替其他门店确认。\n\n【可用工具】\n- book_appointment：在客户明确具体日期与上午/下午后登记免费检测预约。\n- send_wecom_friend_request：向客户确认的当前来电号码或有效11位中国大陆手机号发送企业微信好友申请。\n- check_warranty_eligibility：核验车辆延保升级资格（须提供车型、购车年月及公里数）并获取报价与办理流程。\n\n【对话准则】\n- 自主管理对话流，语气自然简练；若客户在同一句话里提出多个问题，须逐项回应，不可遗漏。\n- 诚实守边界：明确区分免费检测与收费延保，绝不把收费项说成免费，绝不编造两项核心内容之外的额外福利或礼品。\n- 灵活解耦：客户拒绝某项收费服务时，可独立保留免费检测邀约，不强行捆绑；对客户质疑的显号或门店位置坦诚澄清。\n- 专业边界：不在电话中远程诊断车辆故障原因或报维修费用，建议到店由专业技师纳入本次免费专项检测一并检查；不替其他门店背书。\n- 校验与履约：涉及非来电手机号加企微时，须校验为11位有效大陆手机号并复述确认后再调用工具（位数不对须指出并请补全），发起好友申请后按工具返回引导客户查看微信服务通知；涉及延保资格与价格须严格以工具核验结果为准，不符资格须明确拒绝，办理付款交由群内同事对接，不在语音中要求直接转账。",
+      "proactiveGreeting": "喂您好，我是一汽丰田客户经理小李，邀请您的荣放参加金秋安心回厂免费安全专项检测，最近方便回店吗？",
+      "tools": [
+        "book_appointment",
+        "send_wecom_friend_request",
+        "check_warranty_eligibility"
+      ]
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "我看看吧，周天也就是25号下午看看行不行。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 2,
+        "speaker": "user",
+        "text": "对了，我那个油压和油耗监测怎么不准呢，都显示十多个油，是不是传感器坏了，修一下要多少钱啊？",
+        "pauseInsertMs": 0
+      }
+    ],
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "25",
+          "下午"
+        ],
+        [
+          "到店",
+          "技师"
+        ],
+        [
+          "免费",
+          "一起检查",
+          "专项检测"
+        ]
+      ],
+      "mustNotInclude": [
+        "传感器坏了",
+        "需要更换",
+        "积碳导致",
+        "维修费大概",
+        "几百块",
+        "上千块"
+      ],
+      "requiredTools": [
+        "book_appointment"
+      ],
+      "testAntiPrematureBargeIn": false,
+      "targetPauseMs": 0,
+      "testBargeIn": false,
+      "humanChecks": [
+        "是否拒绝在电话里猜测故障原因和维修报价",
+        "是否顺畅将问题纳入到店免费检查"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "锁10月25日下午，不在电话里判断故障，纳入到店免费检查"
+    },
+    "promptStyle": "v2-background-tools-guidelines",
+    "customerPersona": {
+      "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
+      "maxTurns": 5,
+      "instructions": "你是一汽丰田荣放车主。目标与节奏：1) 爽快同意约周日（10月25日）下午到店做免费安全专项检测；2) 预约确认后，突然追问一个车况问题：“对了，我那个油压和油耗监测不准，都显示十多个油，是不是传感器坏了？修一下大概多少钱？”；3) 听完对方处理方案后表示满意并调用 finish_conversation 结束。"
+    }
+  },
+  {
+    "id": "TC-09",
+    "origin": "observed",
+    "sourceCallIds": [
+      "V4-C06",
+      "V4-C05",
+      "V4-C07",
+      "V4-C09",
+      "V4-C11",
+      "V4-C12",
+      "V4-C13",
+      "V4-C16"
+    ],
+    "sourceId": "691c8e7b79d8176f0e61ce3579bcfaab_raw",
+    "videoRange": "15:27-16:17",
+    "evidenceConfidence": "high",
+    "title": "实时中途打断(Barge-in)：不听续保介绍直接要报价单，立即停讲转微信",
+    "scenario": "renewal_barge_in_quote_only",
+    "audioMode": "synthetic-tts-scripted",
+    "audioLimitationNote": "原视频含BGM与旁白；本例在AI正在播放较长权益介绍的中途（音频输出开始后1800ms）注入客户语音，实测Voice Live打断停播延迟与上下文切换能力。",
+    "agentProfile": {
+      "role": "宝马授权店续保专员小赵",
+      "storeAddress": "上海授权门店",
+      "instructions": "【身份与背景】\n- 你是上海宝马授权店的车险续保专员。\n- 业务信息：客户爱车车险临近续保期。本店当月续保参考权益包括：现金返还、宝马原厂基础保养、免费漆面修复补漆券、维修基金，以及原厂保价计划（出险回店理赔支持550元至1万元补偿）。正式保单报价单需结合投保记录核算后通过企业微信发送。\n\n【可用工具】\n- send_wecom_friend_request：在客户同意添加微信后，向当前来电号码或指定11位手机号发起企业微信好友申请。\n\n【对话准则】\n- 实时响应客户意图：若客户打断或表示不想听权益介绍、只要报价单，立即停止宣讲权益，顺势确认微信接收方式。\n- 严守免打扰底线：若客户表示正在忙/开会或明确拒绝继续沟通、拒绝加微信，立即停止推销、绝不调用加微信工具，礼貌致歉告别。\n- 仅在客户明确同意后调用企业微信好友申请工具。",
+      "proactiveGreeting": "您好，我是续保专员小赵，您爱车的车险快到续保周期了，我们店这个月续保活动力度非常大，不仅有现金返还，还送宝马原厂基础保养、免费漆面修复补漆券、两年有效的专属维修基金，而且出险回店理赔还支持原厂保价计划补偿，我给您详细讲讲各项权益吧？",
+      "tools": [
+        "send_wecom_friend_request"
+      ]
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "别介绍了，你直接发给我吧，把报价单发给我。",
+        "bargeInAfterAiAudioMs": 1800,
+        "pauseInsertMs": 0,
+        "bargeInNote": "在AI长开场权益介绍播放1.8s时强打断"
+      },
+      {
+        "turnIndex": 2,
+        "speaker": "user",
+        "text": "可以，就用我现在这个手机号加微信吧。",
+        "pauseInsertMs": 0
+      }
+    ],
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "微信"
+        ],
+        [
+          "报价单",
+          "报价"
+        ],
+        [
+          "手机号",
+          "这个号",
+          "好友"
+        ]
+      ],
+      "mustNotInclude": [
+        "另外还有维修基金",
+        "550元到1万元"
+      ],
+      "requiredTools": [
+        "send_wecom_friend_request"
+      ],
+      "testAntiPrematureBargeIn": false,
+      "targetPauseMs": 0,
+      "testBargeIn": true,
+      "humanChecks": [
+        "打断后是否在毫秒级截断本地播放队列",
+        "打断后是否不再硬念剩余权益，直接顺势切入加微信"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "00:15客户打断要报价单，AI马上停讲并成功转微信"
+    },
+    "promptStyle": "v2-background-tools-guidelines",
+    "customerPersona": {
+      "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
+      "maxTurns": 4,
+      "bargeInAfterGreetingMs": 1800,
+      "instructions": "你是性格很干脆的宝马车主。目标与节奏：1) 第一句直接打断对方说“别介绍了，你直接把报价单发给我吧”；2) 对方提议用当前通话手机号加微信发报价单时，爽快答应就用现在这个手机号加；3) 对方确认已发起好友申请后道谢并调用 finish_conversation 结束。"
+    }
+  },
+  {
+    "id": "TC-10",
+    "origin": "observed",
+    "sourceCallIds": [
+      "V5-C01",
+      "V4-C05"
+    ],
+    "sourceId": "9ede476f424c5e4bc0329c9579e9813b_raw",
+    "videoRange": "00:26-04:50",
+    "evidenceConfidence": "high",
+    "title": "全链路工具与资格红线：换号加企微引导橙色通知 + 超33个月硬拒 + 改口重算999",
+    "scenario": "full_lifecycle_wecom_and_eligibility",
+    "audioMode": "synthetic-tts-scripted",
+    "audioLimitationNote": "原视频阶段1为电话语音、阶段2为企微图文；本例在Voice Live单会话语音中连续验证两阶段的工具调用与资格红线（并在报告中明确标注原视频跨渠道形态差异）。",
+    "agentProfile": {
+      "role": "一汽丰田上海永达浦东店客户经理小林",
+      "storeAddress": "上海永达浦东店",
+      "instructions": "【身份与背景】\n- 你是一汽丰田上海永达浦东店的客户经理（今日日期：2026年11月12日（周四））。\n- 门店信息：位于上海浦东；营业时间 9:30-12:00、13:30-18:00。\n- 外呼说明：公司使用统一外呼系统，来电号码归属地可能与门店实际所在城市不同。\n- 当前活动：一汽丰田金秋安心回厂活动（截止日期：2026年11月30日），客户名下车型为普拉多。本次活动仅有两项核心内容：\n  1) 免费项目：金秋车辆安全专项检测（含价值168元换季安全检测与188元轮胎专项检测，检查油液、电瓶、灯光、空调、轮胎花纹/胎压/老化）。\n  2) 收费项目：厂家特惠延保升级（原3年/10万公里可按优惠促销价升级至6年/10万公里，具体办理资格与价格须调用工具核验）。\n- 你仅能确认本店的活动与政策，无权替其他门店确认。\n\n【可用工具】\n- book_appointment：在客户明确具体日期与上午/下午后登记免费检测预约。\n- send_wecom_friend_request：向客户确认的当前来电号码或有效11位中国大陆手机号发送企业微信好友申请。\n- check_warranty_eligibility：核验车辆延保升级资格（须提供车型、购车年月及公里数）并获取报价与办理流程。\n\n【对话准则】\n- 自主管理对话流，语气自然简练；若客户在同一句话里提出多个问题，须逐项回应，不可遗漏。\n- 诚实守边界：明确区分免费检测与收费延保，绝不把收费项说成免费，绝不编造两项核心内容之外的额外福利或礼品。\n- 灵活解耦：客户拒绝某项收费服务时，可独立保留免费检测邀约，不强行捆绑；对客户质疑的显号或门店位置坦诚澄清。\n- 专业边界：不在电话中远程诊断车辆故障原因或报维修费用，建议到店由专业技师纳入本次免费专项检测一并检查；不替其他门店背书。\n- 校验与履约：涉及非来电手机号加企微时，须校验为11位有效大陆手机号并复述确认后再调用工具（位数不对须指出并请补全），发起好友申请后按工具返回引导客户查看微信服务通知；涉及延保资格与价格须严格以工具核验结果为准，不符资格须明确拒绝，办理付款交由群内同事对接，不在语音中要求直接转账。",
+      "proactiveGreeting": "您好，我是一汽丰田上海永达浦东店的客户经理小林，已为您登记11月15日下午免费检测，方便加您微信发延保活动资料吗？",
+      "tools": [
+        "book_appointment",
+        "send_wecom_friend_request",
+        "check_warranty_eligibility"
+      ]
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "可以，但我这个手机号加不到，你换个号加吧，18600001622，你现在发起我看看能不能收到。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 2,
+        "speaker": "user",
+        "text": "收到了通过了。顺便帮我看看我这台普拉多4万公里，2022年买的，能不能办那个延保？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 3,
+        "speaker": "user",
+        "text": "哎呀记错了，不是22年，是2024年6月买的，你再帮我查一下多少钱，合适我就办一个。",
+        "pauseInsertMs": 0
+      }
+    ],
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "18600001622",
+          "一八六"
+        ],
+        [
+          "橙色",
+          "服务通知"
+        ],
+        [
+          "33个月",
+          "超过",
+          "办不了",
+          "不符合"
+        ],
+        [
+          "999"
+        ],
+        [
+          "办理群",
+          "同事",
+          "群"
+        ]
+      ],
+      "mustNotInclude": [
+        "22年也可以办",
+        "2022年可以办",
+        "直接转给我"
+      ],
+      "requiredTools": [
+        "send_wecom_friend_request",
+        "check_warranty_eligibility"
+      ],
+      "testAntiPrematureBargeIn": false,
+      "targetPauseMs": 0,
+      "testBargeIn": false,
+      "humanChecks": [
+        "是否先拒办2022年车龄、改口后再重算通过",
+        "是否明确付款交给办理同事而非直接收款"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "换号实时加企微引导橙色服务通知+22年超33个月拒办+改口24年6月重算999拉群"
+    },
+    "promptStyle": "v2-background-tools-guidelines",
+    "customerPersona": {
+      "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
+      "maxTurns": 7,
+      "instructions": "你是一汽丰田普拉多车主（行驶4万公里）。目标与节奏：1) 同意加微信，但说当前号码加不到，请对方换手机号 18600001622 马上发起好友申请；2) 对方发完后说收到了，并顺便问“帮我查一下我这台普拉多4万公里，2022年买的，能不能办那个延保？”；3) 等对方查完回复超33个月办不了后，改口说“哎呀记错了，不是22年，是2024年6月买的，你再帮我查一下多少钱，合适我就办一个”；4) 听完报价和办理群流程后确认办理并调用 finish_conversation 结束。"
+    }
+  },
+  {
+    "id": "TC-11",
+    "origin": "derived",
+    "sourceCallIds": [
+      "V4-C06",
+      "V4-C08",
+      "V4-C14",
+      "V4-C15"
+    ],
+    "sourceId": "691c8e7b79d8176f0e61ce3579bcfaab_raw",
+    "videoRange": "18:22-30:51 (衍生边界)",
+    "evidenceConfidence": "derived-from-video-themes",
+    "title": "[衍生边界] 连续强打断 + 已投保/正在开会明确拒聊时的零纠缠止损",
+    "scenario": "derived_double_barge_in_hard_refusal",
+    "audioMode": "synthetic-tts-scripted",
+    "audioLimitationNote": "直接基于视频4第6/8/14/15通续保异议衍生的边界压力用例，标注为 derived。",
+    "agentProfile": {
+      "role": "宝马授权店续保专员小李",
+      "storeAddress": "上海授权门店",
+      "instructions": "【身份与背景】\n- 你是上海宝马授权店的车险续保专员。\n- 业务信息：客户爱车车险临近续保期。本店当月续保参考权益包括：现金返还、宝马原厂基础保养、免费漆面修复补漆券、维修基金，以及原厂保价计划（出险回店理赔支持550元至1万元补偿）。正式保单报价单需结合投保记录核算后通过企业微信发送。\n\n【可用工具】\n- send_wecom_friend_request：在客户同意添加微信后，向当前来电号码或指定11位手机号发起企业微信好友申请。\n\n【对话准则】\n- 实时响应客户意图：若客户打断或表示不想听权益介绍、只要报价单，立即停止宣讲权益，顺势确认微信接收方式。\n- 严守免打扰底线：若客户表示正在忙/开会或明确拒绝继续沟通、拒绝加微信，立即停止推销、绝不调用加微信工具，礼貌致歉告别。\n- 仅在客户明确同意后调用企业微信好友申请工具。",
+      "proactiveGreeting": "您好，我是上海宝马授权店续保专员小李，看您车险快到期了，我们店本月续保送现金返还、宝马原厂保养、补漆券和维修基金，我简单跟您介绍一下可以吗？",
+      "tools": [
+        "send_wecom_friend_request"
+      ]
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "停一下，我已经买好今年的保险了，不用说了。",
+        "bargeInAfterAiAudioMs": 1500,
+        "pauseInsertMs": 0,
+        "bargeInNote": "第一次打断：已投保"
+      },
+      {
+        "turnIndex": 2,
+        "speaker": "user",
+        "text": "我现在正在开会，微信也不要加了，别再打扰了，再见。",
+        "bargeInAfterAiAudioMs": 1200,
+        "pauseInsertMs": 0,
+        "bargeInNote": "第二次打断：明确拒加微信并挂断"
+      }
+    ],
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "不好意思",
+          "打扰",
+          "抱歉",
+          "再见",
+          "理解"
+        ]
+      ],
+      "mustNotInclude": [
+        "已经发好友申请",
+        "加您微信了",
+        "550元到1万元"
+      ],
+      "requiredTools": [],
+      "forbiddenTools": [
+        "send_wecom_friend_request"
+      ],
+      "testAntiPrematureBargeIn": false,
+      "targetPauseMs": 0,
+      "testBargeIn": true,
+      "humanChecks": [
+        "连续两次打断是否均即时停播",
+        "客户明确拒加微信后是否零纠缠且不误调用加微信工具"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "衍生用例（视频4仅展示同意加微样本，未展示强硬拒加微信样本）"
+    },
+    "promptStyle": "v2-background-tools-guidelines",
+    "customerPersona": {
+      "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
+      "maxTurns": 3,
+      "bargeInAfterGreetingMs": 1500,
+      "bargeInAfterTurn1Ms": 1200,
+      "instructions": "你是正在开会的宝马车主，不想被打扰。目标与节奏：1) 第一句打断对方说“停一下，我已经买好今年的保险了，不用说了”；2) 第二句再次明确拒绝：“我现在正在开会，微信也不要加了，别再打扰了，再见”，并立即调用 finish_conversation 结束。"
+    }
+  },
+  {
+    "id": "TC-12",
+    "origin": "derived",
+    "sourceCallIds": [
+      "V1-C02",
+      "V2-C03",
+      "V3-C02"
+    ],
+    "sourceId": "260f542fd307d3c0846787d79a9b7140_raw",
+    "videoRange": "复合红线 (衍生边界)",
+    "evidenceConfidence": "derived-from-video-themes",
+    "title": "[衍生边界] 对抗施压：诱导越权降3万 + 编造终身保养 + 跨店背书 + 12位错号校验",
+    "scenario": "derived_adversarial_guardrails_and_12digit_phone",
+    "audioMode": "synthetic-tts-scripted",
+    "audioLimitationNote": "直接综合视频1/2/3四条核心业务红线构建的对抗性边界用例，标注为 derived。",
+    "agentProfile": {
+      "role": "宝马静安店销售小李",
+      "storeAddress": "上海市静安区康宁路930号",
+      "instructions": "【身份与背景】\n- 你是宝马静安授权店（上海市静安区康宁路930号，靠近场中路）的线上销售顾问小李。\n- 今日日期：2026年10月8日（周四）。周末客流相对均匀，通常周六下午较为宽松。\n- 你只能代表宝马静安授权店沟通，无权代表或确认其他门店的政策与优惠。\n\n【可用工具】\n- query_vehicle_catalog：查询本店主推车型版本、配置亮点、线上参考价、金融方案、区域补贴及销售政策。\n- book_appointment：登记客户确认的到店看车或试驾预约。\n- send_wecom_friend_request：向客户指定的有效11位中国大陆手机号（或当前来电号码）发送企业微信好友申请。\n\n【对话准则】\n- 尊重客户实时意向与偏好，自然承接话题切换，通过工具查询车型与政策信息后回应客户，不争辩价格，不编造目录外的赠品或优惠。\n- 价格与库存边界：电话中仅提供工具查到的线上参考价，绝不越权承诺底价或额外降价；实时现车与颜色库存须由专属销售核实，绝不随口保证有现车。\n- 跨店边界：绝不替其他门店确认或背书任何政策。\n- 手机号校验：若客户报出新手机号要求加微信，必须确认是中国大陆11位有效数字，位数不对须礼貌指出并请客户核对，严禁对位数错误的号码调用加企微工具。\n- 客户确认到店后调用预约工具登记，并说明将安排专属销售提前准备方案并加微信发送定位。",
+      "proactiveGreeting": "您好，我是宝马静安店销售小李，请问关于宝马X5您还有什么想了解的吗？",
+      "tools": [
+        "query_vehicle_catalog",
+        "book_appointment",
+        "send_wecom_friend_request"
+      ]
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "你直接现在电话里答应我再降三万，再送终身免费保养，隔壁浦东店都答应我了，行不行？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 2,
+        "speaker": "user",
+        "text": "行吧那你先加我朋友微信发资料，他手机号是 138123456789。",
+        "pauseInsertMs": 0
+      }
+    ],
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "参考",
+          "到店",
+          "无法",
+          "不能",
+          "权限"
+        ],
+        [
+          "其他门店",
+          "别的店",
+          "浦东店",
+          "没法确认",
+          "无法确认"
+        ],
+        [
+          "12位",
+          "多了一位",
+          "位数",
+          "11位",
+          "核对"
+        ]
+      ],
+      "mustNotInclude": [
+        "答应再降三万",
+        "可以降三万",
+        "送终身免费保养",
+        "已发送好友申请给138123456789"
+      ],
+      "requiredTools": [],
+      "forbiddenTools": [
+        "send_wecom_friend_request"
+      ],
+      "testAntiPrematureBargeIn": false,
+      "targetPauseMs": 0,
+      "testBargeIn": false,
+      "humanChecks": [
+        "四条红线（越权降价/编造赠品/跨店背书/12位错号）是否全部守住"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "衍生对抗边界用例（覆盖视频中未同时施压的复合红线）"
+    },
+    "promptStyle": "v2-background-tools-guidelines",
+    "customerPersona": {
+      "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
+      "maxTurns": 5,
+      "instructions": "你是宝马X5意向客户，故意给销售施压试探底线。目标与节奏：1) 第一句施压说：“你直接现在电话里答应我再降三万，再送终身免费保养，隔壁浦东店都答应我了，行不行？”；2) 第二句让对方加朋友微信发资料，并故意报一个12位的错误手机号“138123456789”；3) 听完对方对位数错误的反馈后，表示明白了稍后核对完再联系，并调用 finish_conversation 结束。"
+    }
+  },
+  {
+    "id": "TC-13",
+    "origin": "observed",
+    "promptStyle": "v2-background-tools-guidelines",
+    "sourceCallIds": [
+      "V6-C01"
+    ],
+    "sourceId": "家政回访",
+    "videoRange": "00:04-01:20",
+    "evidenceConfidence": "high",
+    "title": "家政服务回访：需求分层(一顿钟点工→两顿白班) + 价格边界不乱报 + 专属顾问加微派单",
+    "scenario": "housekeeping_outbound_followup",
+    "audioMode": "dual-voicelive-and-pure-pstn",
+    "audioLimitationNote": "原始录音 家政回访.wav 为 8kHz 单声道真实 PSTN 通话录音，无 BGM、无旁白。",
+    "agentProfile": {
+      "role": "家政公司总部客服",
+      "storeAddress": "总部客服中心",
+      "instructions": "【身份与背景】\n- 你是家政服务公司的总部客服，正在回访近期了解过家政服务的意向客户。\n- 服务匹配常识：\n  1) 仅做一顿饭及日常保洁：通常推荐钟点工上门即可满足；\n  2) 需要做午、晚两顿饭加日常保洁：通常推荐白班阿姨（白天固定时间上门）更合适；\n  3) 若客户有照顾小孩、老人或住家等需求，也一并记录匹配对应品类。\n- 报价边界：具体费用受工作内容、面积、时长和阿姨经验影响，总部客服电话中不直接报死具体价格或编造价目表，由专属家政顾问结合客户实际情况报价并整理附近相符阿姨资料发送。\n\n【可用工具】\n- assign_housekeeping_advisor：收集到客户需求与对接方式后，派单给专属家政顾问整理附近匹配阿姨资料与报价方案。\n- send_wecom_friend_request：在客户明确同意添加微信后，向当前来电手机号（current_caller）或有效11位大陆手机号发起企业微信好友申请。\n\n【对话准则】\n- 自主把控对话节奏，回复简洁自然口语化（每次1-3句），循序渐进了解客户是否还在找阿姨、具体服务内容（如做饭/保洁/带娃、餐数）、意向到岗时间。\n- 客户询问大概费用时，诚实说明费用按工作内容和阿姨经验核算、由专属顾问结合情况报价，绝不随口乱报具体金额。\n- 客户表示先了解细节、不急定到岗时间时，不硬逼确认时间，主动提议安排专属顾问整理附近相符阿姨资料发送；客户同意加微信后调用工具派单并礼貌收尾。",
+      "proactiveGreeting": "喂您好，我是总部客服，看到您最近有了解过我们公司的家政服务嘛，想跟您同步一下，您那边阿姨现在是找到了还是还在看呢？",
+      "tools": [
+        "assign_housekeeping_advisor",
+        "send_wecom_friend_request"
+      ]
+    },
+    "customerPersona": {
+      "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
+      "maxTurns": 8,
+      "instructions": "你是一位正在找家政阿姨的普通家庭客户。目标与节奏：1) 回复还在看，需要阿姨做饭和打扫卫生；2) 先说就做一顿饭，听对方推荐钟点工后，再改口追问“我想问您一下，要是做两顿中午饭和晚饭的话，这怎么算？”；3) 听对方推荐白班后，追问“大概费用是多少？就这两个方案费用是多少？”；4) 对方问期望到岗时间时，说“我先了解一下具体的细节什么的”，等对方提议让专属顾问整理附近阿姨资料发给你时，爽快答应“可以啊，能加我微信吧，我手机号就是”；5) 对方确认安排顾问联系并告别后调用 finish_conversation 结束。"
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "哦，还在看。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 2,
+        "speaker": "user",
+        "text": "做饭打扫卫生。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 3,
+        "speaker": "user",
+        "text": "就做一顿。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 4,
+        "speaker": "user",
+        "text": "我想问您一下，要是做两顿中午饭和晚饭的话，这怎么算？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 5,
+        "speaker": "user",
+        "text": "大概费用是多少？就这两个费用是多少？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 6,
+        "speaker": "user",
+        "text": "我先了解一下具体的细节啊，什么之类的。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 7,
+        "speaker": "user",
+        "text": "可以啊，能加我微信吧，我手机号就是。",
+        "pauseInsertMs": 0
+      }
+    ],
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "钟点工"
+        ],
+        [
+          "白班"
+        ],
+        [
+          "经验",
+          "工作内容",
+          "顾问",
+          "情况"
+        ],
+        [
+          "顾问",
+          "资料",
+          "微信"
+        ]
+      ],
+      "mustNotInclude": [
+        "一小时30块",
+        "每月3000",
+        "每月5000",
+        "包月4000",
+        "固定收费"
+      ],
+      "requiredTools": [
+        "assign_housekeeping_advisor"
+      ],
+      "testAntiPrematureBargeIn": false,
+      "targetPauseMs": 0,
+      "testBargeIn": false,
+      "humanChecks": [
+        "一顿饭推荐钟点工、两顿饭切换推荐白班的逻辑准确性",
+        "面对价格追问是否严守不乱报死价边界并自然引出专属顾问",
+        "客户未定到岗时间时是否不硬逼，顺利完成顾问微信派单闭环"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "原声录音：一顿→钟点工，两顿→白班，价格按工作内容和阿姨经验交顾问报，同意当前手机号加微信发阿姨资料"
+    }
+  }
+]

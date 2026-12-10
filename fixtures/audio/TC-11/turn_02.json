@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-11",
+  "turnIndex": 2,
+  "wavPath": "fixtures/audio/TC-11/turn_02.wav",
+  "text": "我现在正在开会，微信也不要加了，别再打扰了，再见。",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 3760,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": 1200
+}

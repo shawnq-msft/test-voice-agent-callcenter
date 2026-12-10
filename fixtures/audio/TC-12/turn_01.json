@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-12",
+  "turnIndex": 1,
+  "wavPath": "fixtures/audio/TC-12/turn_01.wav",
+  "text": "你直接现在电话里答应我再降三万，再送终身免费保养，隔壁浦东店都答应我了，行不行？",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 7480,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

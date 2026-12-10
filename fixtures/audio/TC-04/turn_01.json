@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-04",
+  "turnIndex": 1,
+  "wavPath": "fixtures/audio/TC-04/turn_01.wav",
+  "text": "不需要不需要，新车不需要啊。",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 2190,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

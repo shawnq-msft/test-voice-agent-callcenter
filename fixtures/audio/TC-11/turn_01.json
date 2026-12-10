@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-11",
+  "turnIndex": 1,
+  "wavPath": "fixtures/audio/TC-11/turn_01.wav",
+  "text": "停一下，我已经买好今年的保险了，不用说了。",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 3110,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": 1500
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-02",
+  "turnIndex": 1,
+  "wavPath": "fixtures/audio/TC-02/turn_01.wav",
+  "text": "我之前关注过，但我现在换X5了，最近想了解一下X5的政策。",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 5000,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-05",
+  "turnIndex": 2,
+  "wavPath": "fixtures/audio/TC-05/turn_02.wav",
+  "text": "我看你来电显示是郑州的号码啊，你们店到底在哪？检测都查什么？",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 4930,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

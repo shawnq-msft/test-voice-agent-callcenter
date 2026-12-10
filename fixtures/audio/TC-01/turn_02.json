@@ -1,0 +1,19 @@
+{
+  "caseId": "TC-01",
+  "turnIndex": 2,
+  "wavPath": "fixtures/audio/TC-01/turn_02.wav",
+  "text": "做的话可以，但是我周内好像没时间，必须得周六日。你查一下周六日哪天能去啊，我时间比较紧。",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 8310,
+  "pauseWindows": [
+    {
+      "startMs": 3800,
+      "endMs": 5220,
+      "durationMs": 1420,
+      "beforeClause": "做的话可以，但是我周内好像没时间，必须得周六日。",
+      "afterClause": "你查一下周六日哪天能去啊，我时间比较紧。"
+    }
+  ],
+  "bargeInAfterAiAudioMs": null
+}

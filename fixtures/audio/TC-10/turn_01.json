@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-10",
+  "turnIndex": 1,
+  "wavPath": "fixtures/audio/TC-10/turn_01.wav",
+  "text": "可以，但我这个手机号加不到，你换个号加吧，18600001622，你现在发起我看看能不能收到。",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 9480,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

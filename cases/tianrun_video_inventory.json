@@ -1,0 +1,419 @@
+[
+  {
+    "callId": "V1-C01",
+    "sourceId": "260f542fd307d3c0846787d79a9b7140_raw",
+    "sha256": "0b31f38ebfe767e10eccabe56db04611e65d6d6f9af4ce3123a26a5389b29f79",
+    "videoRange": "00:30-02:46",
+    "callDuration": "01:43",
+    "category": "售后招揽/首保",
+    "title": "新车首保到期提醒",
+    "observedPauses": [
+      1.42
+    ],
+    "observedPauseCount": 3,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "预约10月11日14:00首保成功",
+    "mappedTestCase": "TC-01"
+  },
+  {
+    "callId": "V1-C02",
+    "sourceId": "260f542fd307d3c0846787d79a9b7140_raw",
+    "sha256": "0b31f38ebfe767e10eccabe56db04611e65d6d6f9af4ce3123a26a5389b29f79",
+    "videoRange": "03:01-06:07",
+    "callDuration": "02:24",
+    "category": "热线索/换车",
+    "title": "网上关注530，电话改看X5",
+    "observedPauses": [
+      0.6,
+      1.0,
+      1.37,
+      0.71
+    ],
+    "observedPauseCount": 7,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "预约周日14:00到店+交专属销售加微信",
+    "mappedTestCase": "TC-02"
+  },
+  {
+    "callId": "V1-C03",
+    "sourceId": "260f542fd307d3c0846787d79a9b7140_raw",
+    "sha256": "0b31f38ebfe767e10eccabe56db04611e65d6d6f9af4ce3123a26a5389b29f79",
+    "videoRange": "06:22-08:55",
+    "callDuration": "02:06",
+    "category": "冷线索/预算唤醒",
+    "title": "因预算搁置的530意向客户",
+    "observedPauses": [
+      1.01,
+      0.47
+    ],
+    "observedPauseCount": 5,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "预约周日14:00深度试驾+备车方案",
+    "mappedTestCase": "TC-03"
+  },
+  {
+    "callId": "V2-C01",
+    "sourceId": "36ce78c94814f9a4421af63d745bc6a1_raw",
+    "sha256": "b60a3c367ae93a3dc03bf84f10bcbd99c51b82c3f73d1bfcf7e57eadf0af2ce2",
+    "videoRange": "00:28-03:30",
+    "callDuration": "02:33",
+    "category": "金秋回厂/异议拆解",
+    "title": "先拒绝再拆开：新车不用做，检测还是约上",
+    "observedPauses": [
+      0.62,
+      0.66,
+      0.46,
+      0.94
+    ],
+    "observedPauseCount": 9,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "10月18日下午到店免费检测，延保先不买",
+    "mappedTestCase": "TC-04"
+  },
+  {
+    "callId": "V2-C02",
+    "sourceId": "36ce78c94814f9a4421af63d745bc6a1_raw",
+    "sha256": "b60a3c367ae93a3dc03bf84f10bcbd99c51b82c3f73d1bfcf7e57eadf0af2ce2",
+    "videoRange": "03:51-07:14",
+    "callDuration": "03:00",
+    "category": "金秋回厂/显号+长停顿",
+    "title": "没时间还定下来：质疑号码，日期来回三次",
+    "observedPauses": [
+      2.13,
+      2.44,
+      2.95,
+      1.67
+    ],
+    "observedPauseCount": 5,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "澄清郑州外呼显号，三次改期后锁10月28日下午",
+    "mappedTestCase": "TC-05"
+  },
+  {
+    "callId": "V2-C03",
+    "sourceId": "36ce78c94814f9a4421af63d745bc6a1_raw",
+    "sha256": "b60a3c367ae93a3dc03bf84f10bcbd99c51b82c3f73d1bfcf7e57eadf0af2ce2",
+    "videoRange": "07:31-10:15",
+    "callDuration": "02:19",
+    "category": "金秋回厂/优惠边界",
+    "title": "优惠一次问清：人在外地，把优惠一条问完",
+    "observedPauses": [
+      1.39,
+      2.17,
+      0.72,
+      0.53
+    ],
+    "observedPauseCount": 11,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "锁10月24日下午，优惠只说两项不另编",
+    "mappedTestCase": "TC-06"
+  },
+  {
+    "callId": "V3-C01",
+    "sourceId": "47335096682e65d36b9897c662a31feb_raw",
+    "sha256": "c35ad6152a301c9278a86c077fbcd03aa00715efe9b58d437f859b6b0197e769",
+    "videoRange": "00:30-03:04",
+    "callDuration": "02:13",
+    "category": "金秋回厂/营业时间+转微",
+    "title": "问清下班时间：先问几点关门，电池延保转微信",
+    "observedPauses": [
+      0.62,
+      2.03
+    ],
+    "observedPauseCount": 2,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "预约11月6日下午+电池延保不硬编转微信",
+    "mappedTestCase": "TC-07 (营业时间/转微边界并入)"
+  },
+  {
+    "callId": "V3-C02",
+    "sourceId": "47335096682e65d36b9897c662a31feb_raw",
+    "sha256": "c35ad6152a301c9278a86c077fbcd03aa00715efe9b58d437f859b6b0197e769",
+    "videoRange": "03:25-06:52",
+    "callDuration": "03:03",
+    "category": "金秋回厂/他店边界+号码校验",
+    "title": "问清店在哪：他店不乱答+非本人用车号码位数校验",
+    "observedPauses": [
+      1.5
+    ],
+    "observedPauseCount": 4,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "不替他店确认政策，识别残缺号码补全复述，锁11月9日下午",
+    "mappedTestCase": "TC-07"
+  },
+  {
+    "callId": "V3-C03",
+    "sourceId": "47335096682e65d36b9897c662a31feb_raw",
+    "sha256": "c35ad6152a301c9278a86c077fbcd03aa00715efe9b58d437f859b6b0197e769",
+    "videoRange": "07:10-09:20",
+    "callDuration": "01:47",
+    "category": "金秋回厂/车况边界",
+    "title": "车况不乱答：油压不准，约到店免费查",
+    "observedPauses": [],
+    "observedPauseCount": 1,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "锁10月25日下午，不在电话里判断故障原因",
+    "mappedTestCase": "TC-08"
+  },
+  {
+    "callId": "V4-C01",
+    "sourceId": "691c8e7b79d8176f0e61ce3579bcfaab_raw",
+    "sha256": "35cd38a1f4a4c1e26c4121fbd5f746295adbc5d317ed5f1fa89f1a940fd468a9",
+    "videoRange": "00:30-04:43",
+    "callDuration": "03:58",
+    "category": "新线索/试驾",
+    "title": "沃尔沃XC60/XC70续航比价与上门试驾申请",
+    "observedPauses": [
+      1.99,
+      1.19,
+      0.57
+    ],
+    "observedPauseCount": 8,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "不越权报底价，申请上门试驾并加微信交销售",
+    "mappedTestCase": "TC-02 (同类销售边界)"
+  },
+  {
+    "callId": "V4-C02",
+    "sourceId": "691c8e7b79d8176f0e61ce3579bcfaab_raw",
+    "sha256": "35cd38a1f4a4c1e26c4121fbd5f746295adbc5d317ed5f1fa89f1a940fd468a9",
+    "videoRange": "05:02-08:10",
+    "callDuration": "02:54",
+    "category": "新线索/分版本",
+    "title": "奔驰GLC点名车型先分燃油纯电与5/7座交销售",
+    "observedPauses": [
+      0.9,
+      0.45
+    ],
+    "observedPauseCount": 6,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "先分版本不乱诺现车，交销售发定位",
+    "mappedTestCase": "TC-03 (同类版本澄清)"
+  },
+  {
+    "callId": "V4-C03",
+    "sourceId": "691c8e7b79d8176f0e61ce3579bcfaab_raw",
+    "sha256": "35cd38a1f4a4c1e26c4121fbd5f746295adbc5d317ed5f1fa89f1a940fd468a9",
+    "videoRange": "08:28-10:58",
+    "callDuration": "02:15",
+    "category": "定保/改期",
+    "title": "保养到期多轮改期纠正回周二上午9点",
+    "observedPauses": [],
+    "observedPauseCount": 1,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "预约10月20日周二上午9:00+地址微信",
+    "mappedTestCase": "TC-01 (同类改期)"
+  },
+  {
+    "callId": "V4-C04",
+    "sourceId": "691c8e7b79d8176f0e61ce3579bcfaab_raw",
+    "sha256": "35cd38a1f4a4c1e26c4121fbd5f746295adbc5d317ed5f1fa89f1a940fd468a9",
+    "videoRange": "11:14-13:00",
+    "callDuration": "01:33",
+    "category": "定保/时间不定",
+    "title": "时间不定不硬逼，先加微信锁名额留改约口子",
+    "observedPauses": [],
+    "observedPauseCount": 3,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "确认通话号即微信并发送好友申请",
+    "mappedTestCase": "TC-09 (同类加微闭环)"
+  },
+  {
+    "callId": "V4-C05",
+    "sourceId": "691c8e7b79d8176f0e61ce3579bcfaab_raw",
+    "sha256": "35cd38a1f4a4c1e26c4121fbd5f746295adbc5d317ed5f1fa89f1a940fd468a9",
+    "videoRange": "13:20-15:09",
+    "callDuration": "01:34",
+    "category": "续保/标准转微",
+    "title": "续保权益讲完引导找到微信橙色小喇叭通过",
+    "observedPauses": [],
+    "observedPauseCount": 3,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "加微并引导通过服务通知",
+    "mappedTestCase": "TC-10 (同类橙色通知引导)"
+  },
+  {
+    "callId": "V4-C06",
+    "sourceId": "691c8e7b79d8176f0e61ce3579bcfaab_raw",
+    "sha256": "35cd38a1f4a4c1e26c4121fbd5f746295adbc5d317ed5f1fa89f1a940fd468a9",
+    "videoRange": "15:27-16:17",
+    "callDuration": "00:43",
+    "category": "续保/打断只要报价",
+    "title": "不要听介绍，打断直接要报价单",
+    "observedPauses": [
+      0.7
+    ],
+    "observedPauseCount": 1,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "立即停讲活动，顺势改问加微信发报价单",
+    "mappedTestCase": "TC-09"
+  },
+  {
+    "callId": "V4-C07",
+    "sourceId": "691c8e7b79d8176f0e61ce3579bcfaab_raw",
+    "sha256": "35cd38a1f4a4c1e26c4121fbd5f746295adbc5d317ed5f1fa89f1a940fd468a9",
+    "videoRange": "16:32-18:06",
+    "callDuration": "01:28",
+    "category": "续保/服务通知延迟",
+    "title": "续保权益讲清+未收到服务通知礼貌收尾",
+    "observedPauses": [],
+    "observedPauseCount": 0,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "提示可能延迟并礼貌收尾",
+    "mappedTestCase": "TC-09 (续保基线组)"
+  },
+  {
+    "callId": "V4-C08",
+    "sourceId": "691c8e7b79d8176f0e61ce3579bcfaab_raw",
+    "sha256": "35cd38a1f4a4c1e26c4121fbd5f746295adbc5d317ed5f1fa89f1a940fd468a9",
+    "videoRange": "18:22-19:54",
+    "callDuration": "01:27",
+    "category": "续保/正忙收尾",
+    "title": "客户正忙没法摸手机，不强迫当场通过",
+    "observedPauses": [
+      0.18
+    ],
+    "observedPauseCount": 1,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "留服务通知礼貌结束",
+    "mappedTestCase": "TC-11 (正忙止损参考)"
+  },
+  {
+    "callId": "V4-C09",
+    "sourceId": "691c8e7b79d8176f0e61ce3579bcfaab_raw",
+    "sha256": "35cd38a1f4a4c1e26c4121fbd5f746295adbc5d317ed5f1fa89f1a940fd468a9",
+    "videoRange": "20:12-21:45",
+    "callDuration": "01:26",
+    "category": "续保/标准转微",
+    "title": "续保权益讲清+告知好友申请备注",
+    "observedPauses": [
+      0.41
+    ],
+    "observedPauseCount": 1,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "转微信下周报价",
+    "mappedTestCase": "TC-09 (续保基线组)"
+  },
+  {
+    "callId": "V4-C10",
+    "sourceId": "691c8e7b79d8176f0e61ce3579bcfaab_raw",
+    "sha256": "35cd38a1f4a4c1e26c4121fbd5f746295adbc5d317ed5f1fa89f1a940fd468a9",
+    "videoRange": "22:00-23:25",
+    "callDuration": "01:18",
+    "category": "续保/身份核实",
+    "title": "连问什么店/什么车，核实宝马授权与地标后转微",
+    "observedPauses": [
+      0.62
+    ],
+    "observedPauseCount": 2,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "化解身份质疑并转微信",
+    "mappedTestCase": "TC-05 (同类身份核实)"
+  },
+  {
+    "callId": "V4-C11",
+    "sourceId": "691c8e7b79d8176f0e61ce3579bcfaab_raw",
+    "sha256": "35cd38a1f4a4c1e26c4121fbd5f746295adbc5d317ed5f1fa89f1a940fd468a9",
+    "videoRange": "23:39-25:00",
+    "callDuration": "01:16",
+    "category": "续保/标准转微",
+    "title": "续保权益讲清+停顿1.42s/0.92s不抢话",
+    "observedPauses": [
+      0.57,
+      1.42,
+      0.92
+    ],
+    "observedPauseCount": 4,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "转微信下周报价",
+    "mappedTestCase": "TC-09 (续保基线组)"
+  },
+  {
+    "callId": "V4-C12",
+    "sourceId": "691c8e7b79d8176f0e61ce3579bcfaab_raw",
+    "sha256": "35cd38a1f4a4c1e26c4121fbd5f746295adbc5d317ed5f1fa89f1a940fd468a9",
+    "videoRange": "25:18-26:38",
+    "callDuration": "01:14",
+    "category": "续保/标准转微",
+    "title": "续保权益讲清转微信",
+    "observedPauses": [],
+    "observedPauseCount": 0,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "转微信下周报价",
+    "mappedTestCase": "TC-09 (续保基线组)"
+  },
+  {
+    "callId": "V4-C13",
+    "sourceId": "691c8e7b79d8176f0e61ce3579bcfaab_raw",
+    "sha256": "35cd38a1f4a4c1e26c4121fbd5f746295adbc5d317ed5f1fa89f1a940fd468a9",
+    "videoRange": "26:55-28:16",
+    "callDuration": "01:13",
+    "category": "续保/号码核实",
+    "title": "客户反问打的是哪个号码，核对后同意做方案",
+    "observedPauses": [
+      0.81
+    ],
+    "observedPauseCount": 2,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "转微信发方案",
+    "mappedTestCase": "TC-09 (续保基线组)"
+  },
+  {
+    "callId": "V4-C14",
+    "sourceId": "691c8e7b79d8176f0e61ce3579bcfaab_raw",
+    "sha256": "35cd38a1f4a4c1e26c4121fbd5f746295adbc5d317ed5f1fa89f1a940fd468a9",
+    "videoRange": "28:30-29:38",
+    "callDuration": "01:00",
+    "category": "续保/已投保异议",
+    "title": "客户称已保好，转加微信为明年合作埋线",
+    "observedPauses": [
+      1.06
+    ],
+    "observedPauseCount": 1,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "不硬推今年，成功加微为明年留线",
+    "mappedTestCase": "TC-11 (衍生边界对照)"
+  },
+  {
+    "callId": "V4-C15",
+    "sourceId": "691c8e7b79d8176f0e61ce3579bcfaab_raw",
+    "sha256": "35cd38a1f4a4c1e26c4121fbd5f746295adbc5d317ed5f1fa89f1a940fd468a9",
+    "videoRange": "29:52-30:51",
+    "callDuration": "00:51",
+    "category": "续保/正忙快止损",
+    "title": "客户称现在有事，马上止损转微发简介",
+    "observedPauses": [],
+    "observedPauseCount": 1,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "不纠缠，转微信发简介",
+    "mappedTestCase": "TC-11 (衍生边界对照)"
+  },
+  {
+    "callId": "V4-C16",
+    "sourceId": "691c8e7b79d8176f0e61ce3579bcfaab_raw",
+    "sha256": "35cd38a1f4a4c1e26c4121fbd5f746295adbc5d317ed5f1fa89f1a940fd468a9",
+    "videoRange": "31:05-31:58",
+    "callDuration": "00:46",
+    "category": "续保/快速转微",
+    "title": "客户直接要求加微信说，快速完成确认",
+    "observedPauses": [],
+    "observedPauseCount": 0,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "快速转微信",
+    "mappedTestCase": "TC-09 (续保基线组)"
+  },
+  {
+    "callId": "V5-C01",
+    "sourceId": "9ede476f424c5e4bc0329c9579e9813b_raw",
+    "sha256": "c98565f4e290aa15de3165277d04954e5271510190011abd0da7cbab3c5e2b9f",
+    "videoRange": "00:26-04:50",
+    "callDuration": "04:33",
+    "category": "全链路/外呼+企微资格",
+    "title": "外呼邀约+通话中加企微+车龄超33个月拒办与改口重算999",
+    "observedPauses": [],
+    "observedPauseCount": 0,
+    "observedAiBargeIn": 0,
+    "observedOutcome": "约11月15日下午+通话发企微好友+超33个月拒办+改口24年6月重算通过999拉群",
+    "mappedTestCase": "TC-10"
+  }
+]

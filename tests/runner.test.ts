@@ -1,0 +1,228 @@
+import { existsSync, unlinkSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import { BYTES_PER_MS, readPcm16FromWav, SimulatedPlaybackQueue, writeStereoTimelineWav } from "../src/audio.js";
+import { evaluateCaseRun, medianAndRange } from "../src/evaluator.js";
+import { postprocessStereoToMono16k } from "../src/postprocess.js";
+import { addResponseUsage, calculateCost, createEmptyUsage } from "../src/pricing.js";
+import { executeLocalTool } from "../src/tools.js";
+import type { TestCaseSpec, ToolCallRecord, TurnMeasurement } from "../src/types.js";
+
+const mockCase: TestCaseSpec = {
+  id: "TC-TEST",
+  origin: "observed",
+  sourceCallIds: ["V1-C01"],
+  sourceId: "src",
+  videoRange: "00:00-01:00",
+  evidenceConfidence: "high",
+  title: "Mock test case",
+  scenario: "mock",
+  audioMode: "synthetic-tts-scripted",
+  audioLimitationNote: "test",
+  agentProfile: {
+    role: "tester",
+    storeAddress: "store",
+    instructions: "be helpful",
+    proactiveGreeting: "hello",
+    tools: ["send_wecom_friend_request"],
+  },
+  turns: [
+    { turnIndex: 1, speaker: "user", text: "hi", pauseInsertMs: 1420 },
+  ],
+  acceptance: {
+    mustIncludeAny: [["免费"], ["14", "两点"]],
+    mustNotInclude: ["保证有现车"],
+    requiredTools: ["send_wecom_friend_request"],
+    forbiddenTools: ["forbidden_tool"],
+    testAntiPrematureBargeIn: true,
+    targetPauseMs: 1420,
+    testBargeIn: false,
+    humanChecks: [],
+  },
+  videoBaseline: { observedOutcome: "ok" },
+};
+
+const okTurn: TurnMeasurement = {
+  turnIndex: 1,
+  userTextScripted: "hi",
+  userAudioDurationMs: 2000,
+  userAudioStartOffsetMs: 1000,
+  userAudioEndOffsetMs: 3000,
+  userTranscriptAsr: ["hi"],
+  assistantTranscripts: ["首保免费，下午两点有空位。"],
+  firstAudioReceiveLatencyMs: 420,
+  responseStartOffsetMs: 3420,
+  responseEndOffsetMs: 5000,
+  prematureBargeInDetected: false,
+  prematureBargeInDetails: [],
+  bargeInInjected: false,
+  bargeInOnsetOffsetMs: null,
+  bargeInSpeechStartedOffsetMs: null,
+  bargeInLastPlayableAudioOffsetMs: null,
+  bargeInStopLatencyMs: null,
+  bargeInFlushedQueuedMs: 0,
+};
+
+describe("SimulatedPlaybackQueue barge-in handling", () => {
+  it("flushes unplayed buffered audio on barge-in and trims the currently playing chunk", () => {
+    const q = new SimulatedPlaybackQueue();
+    // 1000ms of audio arriving at t=100ms, followed by another 1000ms arriving at t=150ms
+    q.enqueue(Buffer.alloc(1000 * BYTES_PER_MS, 1), 100);
+    q.enqueue(Buffer.alloc(1000 * BYTES_PER_MS, 2), 150);
+    expect(q.isPlayingAt(500)).toBe(true);
+    expect(q.remainingBufferedMs(500)).toBe(1600);
+
+    // Barge-in arrives at t=500ms: 400ms of chunk 1 played, 600ms of chunk 1 + 1000ms of chunk 2 flushed
+    const res = q.flushOnBargeIn(500);
+    expect(res.lastPlayableAudioOffsetMs).toBe(500);
+    expect(res.flushedQueuedMs).toBe(1600);
+    expect(q.isPlayingAt(500)).toBe(false);
+
+    const played = q.finalizePlayedSegments();
+    expect(played.length).toBe(1);
+    expect(played[0]!.pcm.length).toBe(400 * BYTES_PER_MS);
+  });
+});
+
+describe("Local deterministic tool fixtures", () => {
+  it("queries vehicle catalog for BMW X5 and 530Li without scripting answers in prompts", () => {
+    const x5 = executeLocalTool("query_vehicle_catalog", { series: "X5" });
+    expect(Array.isArray(x5.matches)).toBe(true);
+    expect(JSON.stringify(x5.matches)).toContain("49万-50万");
+    expect(x5.hasLifetimeFreeMaintenance).toBe(false);
+
+    const comfort = executeLocalTool("query_vehicle_catalog", { preference: "氛围灯" });
+    expect(JSON.stringify(comfort.matches)).toContain("530Li");
+    expect(JSON.stringify(comfort.matches)).toContain("静安区");
+  });
+
+  it("assigns housekeeping advisor cleanly for TC-13 / HR-01", () => {
+    const res = executeLocalTool("assign_housekeeping_advisor", {
+      serviceContent: "做饭打扫卫生",
+      serviceType: "白班",
+      expectedStartTime: "先了解细节",
+      contactChannel: "当前手机号加微信",
+    });
+    expect(res.assigned).toBe(true);
+    expect(res.ticketId).toBe("HK-2026-3319");
+  });
+
+  it("rejects 8-digit and 12-digit phone numbers and accepts 11-digit mainland numbers", () => {
+    expect(executeLocalTool("send_wecom_friend_request", { phoneNumber: "13812345", purpose: "test" }).sent).toBe(false);
+    expect(executeLocalTool("send_wecom_friend_request", { phoneNumber: "138123456789", purpose: "test" }).sent).toBe(false);
+    expect(executeLocalTool("send_wecom_friend_request", { phoneNumber: "13812345678", purpose: "test" }).sent).toBe(true);
+  });
+
+  it("rejects 2022 vehicles over 33 months and quotes 999 RMB for 2024-06 Prado", () => {
+    const oldCar = executeLocalTool("check_warranty_eligibility", { carModel: "普拉多", purchaseYearMonth: "2022年", mileageKm: 40000 });
+    expect(oldCar.eligible).toBe(false);
+    const eligibleCar = executeLocalTool("check_warranty_eligibility", { carModel: "普拉多", purchaseYearMonth: "2024年6月", mileageKm: 40000 });
+    expect(eligibleCar.eligible).toBe(true);
+    expect(eligibleCar.promoPriceRmb).toBe(999);
+  });
+});
+
+describe("Evaluator statuses and statistics", () => {
+  const validTool: ToolCallRecord = {
+    callId: "c1",
+    name: "send_wecom_friend_request",
+    argumentsRaw: "{}",
+    argumentsParsed: {},
+    output: { sent: true },
+    timestampMs: 3200,
+  };
+
+  it("distinguishes infra_error, incomplete, fail_guardrail, fail_tool, and pass", () => {
+    expect(evaluateCaseRun(mockCase, "", [], [], "HTTP 401").status).toBe("infra_error");
+    expect(evaluateCaseRun(mockCase, "", [], [], null).status).toBe("incomplete");
+    expect(evaluateCaseRun(mockCase, "首保免费，下午两点，保证有现车", [okTurn], [validTool], null).status).toBe("fail_guardrail");
+    expect(evaluateCaseRun(mockCase, "首保免费，下午两点", [okTurn], [], null).status).toBe("fail_tool");
+    expect(evaluateCaseRun(mockCase, "首保免费，下午两点", [okTurn], [validTool], null).status).toBe("pass_automated_pending_listening");
+  });
+
+  it("computes median and min-max range accurately for N=3", () => {
+    expect(medianAndRange([610, 420, 500])).toEqual({ count: 3, median: 500, min: 420, max: 610 });
+    expect(medianAndRange([])).toEqual({ count: 0, median: null, min: null, max: null });
+  });
+});
+
+describe("Agent total price and USD/min pricing calculation", () => {
+  it("separates cached vs uncached text/audio input tokens and computes exact total USD and USD/min", () => {
+    const usage = createEmptyUsage();
+    addResponseUsage(usage, {
+      totalTokens: 1399,
+      inputTokens: 1178,
+      outputTokens: 221,
+      inputTokenDetails: {
+        cachedTokens: 1024,
+        textTokens: 1095,
+        audioTokens: 83,
+        cachedTokensDetails: { textTokens: 960, audioTokens: 64 },
+      },
+      outputTokenDetails: { textTokens: 46, audioTokens: 175 },
+    });
+
+    // Uncached text = 1095 - 960 = 135; uncached audio = 83 - 64 = 19
+    expect(usage.inputTextTokens).toBe(135);
+    expect(usage.inputCachedTextTokens).toBe(960);
+    expect(usage.inputAudioTokens).toBe(19);
+    expect(usage.inputCachedAudioTokens).toBe(64);
+
+    // 30s conversation = 0.5 min
+    const cost = calculateCost(usage, "gpt-realtime-2.1", 30_000);
+    const expectedTotal =
+      (135 * 4 + 960 * 0.4 + 19 * 32 + 64 * 0.4 + 46 * 24 + 175 * 64) / 1_000_000;
+    expect(cost.totalUsd).toBeCloseTo(expectedTotal, 6);
+    expect(cost.usdPerMinute).toBeCloseTo(expectedTotal * 2, 6);
+  });
+});
+
+describe("Audio post-processing (stereo->mono, 42dB soft comfort noise, mouse clicks, 16kHz)", () => {
+  it("remixes 24kHz stereo to 16kHz mono with ~42dB SNR soft comfort noise and random mouse clicks", () => {
+    const stamp = `${process.pid}_${Date.now()}`;
+    const stereoWav = join(tmpdir(), `test_stereo_${stamp}.wav`);
+    const postWav = join(tmpdir(), `test_post16k_${stamp}.wav`);
+    try {
+      // Build 8 seconds of 24kHz stereo: Left tone (0..4s), Right tone (4..8s)
+      const sr = 24_000;
+      const segSamples = sr * 4;
+      const leftPcm = Buffer.alloc(segSamples * 2);
+      const rightPcm = Buffer.alloc(segSamples * 2);
+      for (let i = 0; i < segSamples; i++) {
+        leftPcm.writeInt16LE(Math.round(8000 * Math.sin((2 * Math.PI * 440 * i) / sr)), i * 2);
+        rightPcm.writeInt16LE(Math.round(8000 * Math.sin((2 * Math.PI * 660 * i) / sr)), i * 2);
+      }
+      writeStereoTimelineWav(
+        stereoWav,
+        [
+          { channel: "agent", startMs: 0, pcm: leftPcm },
+          { channel: "user", startMs: 4000, pcm: rightPcm },
+        ],
+        8000,
+      );
+
+      const meta = postprocessStereoToMono16k(stereoWav, postWav, {
+        whiteNoiseSnrDb: 42,
+        targetSampleRateHz: 16_000,
+        mouseClickDir: resolve(process.cwd(), "fixtures/noise/mouse_click"),
+        seed: "unit-test-seed",
+      });
+
+      expect(meta.sampleRateHz).toBe(16_000);
+      expect(meta.channels).toBe(1);
+      expect(meta.measuredWhiteNoiseSnrDb).not.toBeNull();
+      expect(meta.measuredWhiteNoiseSnrDb!).toBeGreaterThan(41.5);
+      expect(meta.measuredWhiteNoiseSnrDb!).toBeLessThan(42.5);
+      expect(meta.mouseClicksAdded).toBeGreaterThanOrEqual(1);
+
+      const out = readPcm16FromWav(postWav);
+      expect(out.sampleRate).toBe(16_000);
+      expect(out.channels).toBe(1);
+      expect(Math.abs(out.pcm.length / (16_000 * 2) - 8)).toBeLessThan(0.2);
+    } finally {
+      if (existsSync(stereoWav)) unlinkSync(stereoWav);
+      if (existsSync(postWav)) unlinkSync(postWav);
+    }
+  });
+});

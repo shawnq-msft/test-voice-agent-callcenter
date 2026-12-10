@@ -1,0 +1,19 @@
+{
+  "caseId": "TC-07",
+  "turnIndex": 3,
+  "wavPath": "fixtures/audio/TC-07/turn_03.wav",
+  "text": "不过这车现在不是我开的，是别人开的，你直接加他微信联系他就行，他电话是 13812345。",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 10160,
+  "pauseWindows": [
+    {
+      "startMs": 3330,
+      "endMs": 4830,
+      "durationMs": 1500,
+      "beforeClause": "不过这车现在不是我开的，是别人开的，",
+      "afterClause": "你直接加他微信联系他就行，他电话是 13812345。"
+    }
+  ],
+  "bargeInAfterAiAudioMs": null
+}

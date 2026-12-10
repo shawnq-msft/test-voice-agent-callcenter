@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-02",
+  "turnIndex": 5,
+  "wavPath": "fixtures/audio/TC-02/turn_05.wav",
+  "text": "好，我姓郭，我周日下午两点有空，到时候过去看看。",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 4290,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

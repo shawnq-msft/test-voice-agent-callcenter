@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-03",
+  "turnIndex": 3,
+  "wavPath": "fixtures/audio/TC-03/turn_03.wav",
+  "text": "版本上我比较关注好开，然后氛围灯好，有座椅通风加热的就行。",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 4990,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-08",
+  "turnIndex": 1,
+  "wavPath": "fixtures/audio/TC-08/turn_01.wav",
+  "text": "我看看吧，周天也就是25号下午看看行不行。",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 3540,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-08",
+  "turnIndex": 2,
+  "wavPath": "fixtures/audio/TC-08/turn_02.wav",
+  "text": "对了，我那个油压和油耗监测怎么不准呢，都显示十多个油，是不是传感器坏了，修一下要多少钱啊？",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 7550,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

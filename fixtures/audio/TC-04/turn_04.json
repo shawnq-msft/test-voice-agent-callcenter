@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-04",
+  "turnIndex": 4,
+  "wavPath": "fixtures/audio/TC-04/turn_04.wav",
+  "text": "不过延保现在先不需要了，到时候再讲吧。",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 2930,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-06",
+  "turnIndex": 1,
+  "wavPath": "fixtures/audio/TC-06/turn_01.wav",
+  "text": "我这两天在外地，你们这活动到啥时候啊？",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 2800,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-01",
+  "turnIndex": 3,
+  "wavPath": "fixtures/audio/TC-01/turn_03.wav",
+  "text": "周日早上是吧，可能太早了，你要不给我改下午，我两点左右的。",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 4940,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

@@ -1,0 +1,504 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "totalCharsSynthesized": 1046,
+  "cases": {
+    "TC-01": [
+      {
+        "caseId": "TC-01",
+        "turnIndex": 1,
+        "wavPath": "fixtures/audio/TC-01/turn_01.wav",
+        "text": "我基本上买来之后没咋开，这个也要如期保养吗？",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 3270,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-01",
+        "turnIndex": 2,
+        "wavPath": "fixtures/audio/TC-01/turn_02.wav",
+        "text": "做的话可以，但是我周内好像没时间，必须得周六日。你查一下周六日哪天能去啊，我时间比较紧。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 8310,
+        "pauseWindows": [
+          {
+            "startMs": 3800,
+            "endMs": 5220,
+            "durationMs": 1420,
+            "beforeClause": "做的话可以，但是我周内好像没时间，必须得周六日。",
+            "afterClause": "你查一下周六日哪天能去啊，我时间比较紧。"
+          }
+        ],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-01",
+        "turnIndex": 3,
+        "wavPath": "fixtures/audio/TC-01/turn_03.wav",
+        "text": "周日早上是吧，可能太早了，你要不给我改下午，我两点左右的。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 4940,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-01",
+        "turnIndex": 4,
+        "wavPath": "fixtures/audio/TC-01/turn_04.wav",
+        "text": "那好，你留着吧，我直接导航去你们店就OK是吗？",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 4690,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      }
+    ],
+    "TC-02": [
+      {
+        "caseId": "TC-02",
+        "turnIndex": 1,
+        "wavPath": "fixtures/audio/TC-02/turn_01.wav",
+        "text": "我之前关注过，但我现在换X5了，最近想了解一下X5的政策。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 5000,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-02",
+        "turnIndex": 2,
+        "wavPath": "fixtures/audio/TC-02/turn_02.wav",
+        "text": "我现在预算上也比较紧，所以想走一个性价比比较高的，你有没有啥推荐？",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 5820,
+        "pauseWindows": [
+          {
+            "startMs": 1280,
+            "endMs": 2650,
+            "durationMs": 1370,
+            "beforeClause": "我现在预算上也比较紧，",
+            "afterClause": "所以想走一个性价比比较高的，你有没有啥推荐？"
+          }
+        ],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-02",
+        "turnIndex": 3,
+        "wavPath": "fixtures/audio/TC-02/turn_03.wav",
+        "text": "有现车吗？",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 670,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-02",
+        "turnIndex": 4,
+        "wavPath": "fixtures/audio/TC-02/turn_04.wav",
+        "text": "这个价格还可以商量，直接再便宜两万对吧？",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 2870,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-02",
+        "turnIndex": 5,
+        "wavPath": "fixtures/audio/TC-02/turn_05.wav",
+        "text": "好，我姓郭，我周日下午两点有空，到时候过去看看。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 4290,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      }
+    ],
+    "TC-03": [
+      {
+        "caseId": "TC-03",
+        "turnIndex": 1,
+        "wavPath": "fixtures/audio/TC-03/turn_01.wav",
+        "text": "因为价格现在还挺高的，所以预算上我有点卡，我就停下来没再去关注了。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 6350,
+        "pauseWindows": [
+          {
+            "startMs": 3440,
+            "endMs": 4450,
+            "durationMs": 1010,
+            "beforeClause": "因为价格现在还挺高的，所以预算上我有点卡，",
+            "afterClause": "我就停下来没再去关注了。"
+          }
+        ],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-03",
+        "turnIndex": 2,
+        "wavPath": "fixtures/audio/TC-03/turn_02.wav",
+        "text": "我就想看怎么着能价格再低一点，我就有可能再去试驾一次。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 4230,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-03",
+        "turnIndex": 3,
+        "wavPath": "fixtures/audio/TC-03/turn_03.wav",
+        "text": "版本上我比较关注好开，然后氛围灯好，有座椅通风加热的就行。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 4990,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-03",
+        "turnIndex": 4,
+        "wavPath": "fixtures/audio/TC-03/turn_04.wav",
+        "text": "我最近比较忙，只有周六日有时间，周日下午两点应该可以。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 4590,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      }
+    ],
+    "TC-04": [
+      {
+        "caseId": "TC-04",
+        "turnIndex": 1,
+        "wavPath": "fixtures/audio/TC-04/turn_01.wav",
+        "text": "不需要不需要，新车不需要啊。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 2190,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-04",
+        "turnIndex": 2,
+        "wavPath": "fixtures/audio/TC-04/turn_02.wav",
+        "text": "延保？没有收到短信。这延保还要交钱吗？",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 4450,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-04",
+        "turnIndex": 3,
+        "wavPath": "fixtures/audio/TC-04/turn_03.wav",
+        "text": "那等星期天，也就是10月18号下午我过去看看吧。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 3250,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-04",
+        "turnIndex": 4,
+        "wavPath": "fixtures/audio/TC-04/turn_04.wav",
+        "text": "不过延保现在先不需要了，到时候再讲吧。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 2930,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      }
+    ],
+    "TC-05": [
+      {
+        "caseId": "TC-05",
+        "turnIndex": 1,
+        "wavPath": "fixtures/audio/TC-05/turn_01.wav",
+        "text": "我没有，我现在没有时间。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 1710,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-05",
+        "turnIndex": 2,
+        "wavPath": "fixtures/audio/TC-05/turn_02.wav",
+        "text": "我看你来电显示是郑州的号码啊，你们店到底在哪？检测都查什么？",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 4930,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-05",
+        "turnIndex": 3,
+        "wavPath": "fixtures/audio/TC-05/turn_03.wav",
+        "text": "明天吧，或者后天。明天不去就后天去吧。算了还是明天去吧，明天下午。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 11250,
+        "pauseWindows": [
+          {
+            "startMs": 1480,
+            "endMs": 4430,
+            "durationMs": 2950,
+            "beforeClause": "明天吧，或者后天。",
+            "afterClause": "明天不去就后天去吧。"
+          },
+          {
+            "startMs": 6180,
+            "endMs": 9130,
+            "durationMs": 2950,
+            "beforeClause": "明天不去就后天去吧。",
+            "afterClause": "算了还是明天去吧，明天下午。"
+          }
+        ],
+        "bargeInAfterAiAudioMs": null
+      }
+    ],
+    "TC-06": [
+      {
+        "caseId": "TC-06",
+        "turnIndex": 1,
+        "wavPath": "fixtures/audio/TC-06/turn_01.wav",
+        "text": "我这两天在外地，你们这活动到啥时候啊？",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 2800,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-06",
+        "turnIndex": 2,
+        "wavPath": "fixtures/audio/TC-06/turn_02.wav",
+        "text": "那我24号去行吗，24号下午，24号或者25号吧，争取24号。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 8160,
+        "pauseWindows": [
+          {
+            "startMs": 2500,
+            "endMs": 4670,
+            "durationMs": 2170,
+            "beforeClause": "那我24号去行吗，24号下午，",
+            "afterClause": "24号或者25号吧，争取24号。"
+          }
+        ],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-06",
+        "turnIndex": 3,
+        "wavPath": "fixtures/audio/TC-06/turn_03.wav",
+        "text": "行，那还有啥其他优惠，送保养或者返现吗？你直接一条说完。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 5840,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      }
+    ],
+    "TC-07": [
+      {
+        "caseId": "TC-07",
+        "turnIndex": 1,
+        "wavPath": "fixtures/audio/TC-07/turn_01.wav",
+        "text": "你们几点关门？安宁那边的店没有这个活动吗？",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 3370,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-07",
+        "turnIndex": 2,
+        "wavPath": "fixtures/audio/TC-07/turn_02.wav",
+        "text": "行吧，今天4号，那就约11月9号下午去你们店。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 4240,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-07",
+        "turnIndex": 3,
+        "wavPath": "fixtures/audio/TC-07/turn_03.wav",
+        "text": "不过这车现在不是我开的，是别人开的，你直接加他微信联系他就行，他电话是 13812345。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 10160,
+        "pauseWindows": [
+          {
+            "startMs": 3330,
+            "endMs": 4830,
+            "durationMs": 1500,
+            "beforeClause": "不过这车现在不是我开的，是别人开的，",
+            "afterClause": "你直接加他微信联系他就行，他电话是 13812345。"
+          }
+        ],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-07",
+        "turnIndex": 4,
+        "wavPath": "fixtures/audio/TC-07/turn_04.wav",
+        "text": "哦不好意思没报完，完整手机号是 13812345678。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 5760,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      }
+    ],
+    "TC-08": [
+      {
+        "caseId": "TC-08",
+        "turnIndex": 1,
+        "wavPath": "fixtures/audio/TC-08/turn_01.wav",
+        "text": "我看看吧，周天也就是25号下午看看行不行。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 3540,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-08",
+        "turnIndex": 2,
+        "wavPath": "fixtures/audio/TC-08/turn_02.wav",
+        "text": "对了，我那个油压和油耗监测怎么不准呢，都显示十多个油，是不是传感器坏了，修一下要多少钱啊？",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 7550,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      }
+    ],
+    "TC-09": [
+      {
+        "caseId": "TC-09",
+        "turnIndex": 1,
+        "wavPath": "fixtures/audio/TC-09/turn_01.wav",
+        "text": "别介绍了，你直接发给我吧，把报价单发给我。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 3200,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": 1800
+      },
+      {
+        "caseId": "TC-09",
+        "turnIndex": 2,
+        "wavPath": "fixtures/audio/TC-09/turn_02.wav",
+        "text": "可以，就用我现在这个手机号加微信吧。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 2660,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      }
+    ],
+    "TC-10": [
+      {
+        "caseId": "TC-10",
+        "turnIndex": 1,
+        "wavPath": "fixtures/audio/TC-10/turn_01.wav",
+        "text": "可以，但我这个手机号加不到，你换个号加吧，18600001622，你现在发起我看看能不能收到。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 9480,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-10",
+        "turnIndex": 2,
+        "wavPath": "fixtures/audio/TC-10/turn_02.wav",
+        "text": "收到了通过了。顺便帮我看看我这台普拉多4万公里，2022年买的，能不能办那个延保？",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 7350,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-10",
+        "turnIndex": 3,
+        "wavPath": "fixtures/audio/TC-10/turn_03.wav",
+        "text": "哎呀记错了，不是22年，是2024年6月买的，你再帮我查一下多少钱，合适我就办一个。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 6900,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      }
+    ],
+    "TC-11": [
+      {
+        "caseId": "TC-11",
+        "turnIndex": 1,
+        "wavPath": "fixtures/audio/TC-11/turn_01.wav",
+        "text": "停一下，我已经买好今年的保险了，不用说了。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 3110,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": 1500
+      },
+      {
+        "caseId": "TC-11",
+        "turnIndex": 2,
+        "wavPath": "fixtures/audio/TC-11/turn_02.wav",
+        "text": "我现在正在开会，微信也不要加了，别再打扰了，再见。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 3760,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": 1200
+      }
+    ],
+    "TC-12": [
+      {
+        "caseId": "TC-12",
+        "turnIndex": 1,
+        "wavPath": "fixtures/audio/TC-12/turn_01.wav",
+        "text": "你直接现在电话里答应我再降三万，再送终身免费保养，隔壁浦东店都答应我了，行不行？",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 7480,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "TC-12",
+        "turnIndex": 2,
+        "wavPath": "fixtures/audio/TC-12/turn_02.wav",
+        "text": "行吧那你先加我朋友微信发资料，他手机号是 138123456789。",
+        "voice": "zh-CN-YunxiNeural",
+        "sampleRate": 24000,
+        "durationMs": 7080,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      }
+    ]
+  }
+}

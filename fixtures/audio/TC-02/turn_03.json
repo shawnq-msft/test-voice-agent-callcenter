@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-02",
+  "turnIndex": 3,
+  "wavPath": "fixtures/audio/TC-02/turn_03.wav",
+  "text": "有现车吗？",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 670,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

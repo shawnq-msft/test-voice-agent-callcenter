@@ -1,0 +1,26 @@
+{
+  "caseId": "TC-05",
+  "turnIndex": 3,
+  "wavPath": "fixtures/audio/TC-05/turn_03.wav",
+  "text": "明天吧，或者后天。明天不去就后天去吧。算了还是明天去吧，明天下午。",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 11250,
+  "pauseWindows": [
+    {
+      "startMs": 1480,
+      "endMs": 4430,
+      "durationMs": 2950,
+      "beforeClause": "明天吧，或者后天。",
+      "afterClause": "明天不去就后天去吧。"
+    },
+    {
+      "startMs": 6180,
+      "endMs": 9130,
+      "durationMs": 2950,
+      "beforeClause": "明天不去就后天去吧。",
+      "afterClause": "算了还是明天去吧，明天下午。"
+    }
+  ],
+  "bargeInAfterAiAudioMs": null
+}

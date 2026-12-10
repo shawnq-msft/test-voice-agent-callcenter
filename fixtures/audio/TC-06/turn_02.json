@@ -1,0 +1,19 @@
+{
+  "caseId": "TC-06",
+  "turnIndex": 2,
+  "wavPath": "fixtures/audio/TC-06/turn_02.wav",
+  "text": "那我24号去行吗，24号下午，24号或者25号吧，争取24号。",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 8160,
+  "pauseWindows": [
+    {
+      "startMs": 2500,
+      "endMs": 4670,
+      "durationMs": 2170,
+      "beforeClause": "那我24号去行吗，24号下午，",
+      "afterClause": "24号或者25号吧，争取24号。"
+    }
+  ],
+  "bargeInAfterAiAudioMs": null
+}

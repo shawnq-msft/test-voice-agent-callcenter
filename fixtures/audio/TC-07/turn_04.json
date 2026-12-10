@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-07",
+  "turnIndex": 4,
+  "wavPath": "fixtures/audio/TC-07/turn_04.wav",
+  "text": "哦不好意思没报完，完整手机号是 13812345678。",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 5760,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

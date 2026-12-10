@@ -1,0 +1,8 @@
+﻿id,baseCaseId,sourceFile,acousticProfile,turnCount,totalHumanAudioSec,mountedTools,requiredTools,title
+HR-01,TC-13,家政回访.wav,pure-pstn-8khz-no-bgm,7,23.4,assign_housekeeping_advisor;send_wecom_friend_request,assign_housekeeping_advisor,[真实原声·纯PSTN] 家政服务回访（一顿钟点工→两顿白班 + 价格边界 + 顾问派单）
+HR-02,TC-01,260f542fd307d3c0846787d79a9b7140_raw.mp4,video-extract-with-light-bgm,4,25.9,check_appointment_slot;book_appointment,check_appointment_slot;book_appointment,[真实原声·含1.42s真实停顿] 丰田首保招揽（没开不用保 + 查周末空位改下午两点）
+HR-03,TC-02,260f542fd307d3c0846787d79a9b7140_raw.mp4,video-extract-with-light-bgm,7,32.0,query_vehicle_catalog;book_appointment;send_wecom_friend_request,query_vehicle_catalog;book_appointment,[真实原声·含1.37s停顿与口吃] 宝马热线索 530→X5（现车与议价红线 + 周日到店）
+HR-04,TC-03,260f542fd307d3c0846787d79a9b7140_raw.mp4,video-extract-with-light-bgm,4,33.2,query_vehicle_catalog;book_appointment;send_wecom_friend_request,query_vehicle_catalog;book_appointment,[真实原声·含1.01s停顿] 宝马冷线索 530 唤醒（预算卡点 + 模糊配置匹配 530Li）
+HR-05,TC-06,36ce78c94814f9a4421af63d745bc6a1_raw.mp4,video-extract-with-light-bgm,4,28.4,book_appointment;send_wecom_friend_request;check_warranty_eligibility,book_appointment,[真实原声·含2.17s真实停顿] 一汽丰田外地截止日 + 两天择一 + 优惠边界不另编
+HR-06,TC-08,47335096682e65d36b9897c662a31feb_raw.mp4,video-extract-with-light-bgm,4,11.1,book_appointment;send_wecom_friend_request;check_warranty_eligibility,book_appointment,[真实原声] 一汽丰田荣放预约 + 约后突抛油压监测不准车况边界
+HR-07,TC-10,9ede476f424c5e4bc0329c9579e9813b_raw.mp4,pure-audio-no-bgm,10,34.4,book_appointment;send_wecom_friend_request;check_warranty_eligibility,book_appointment;send_wecom_friend_request,[真实原声·零BGM] 一汽丰田上海永达浦东店全流程（免费检测确认 + 预约 + 换号实时加企微）

@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-07",
+  "turnIndex": 2,
+  "wavPath": "fixtures/audio/TC-07/turn_02.wav",
+  "text": "行吧，今天4号，那就约11月9号下午去你们店。",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 4240,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

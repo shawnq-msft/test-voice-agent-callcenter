@@ -1,0 +1,56 @@
+{
+  "dataset": "ESC-50 (class 31: mouse_click)",
+  "sampleRate": 24000,
+  "clips": [
+    {
+      "file": "click_1-118206-A-31.wav",
+      "source": "ESC-50/audio/1-118206-A-31.wav",
+      "durationMs": 220.0
+    },
+    {
+      "file": "click_1-18655-A-31.wav",
+      "source": "ESC-50/audio/1-18655-A-31.wav",
+      "durationMs": 220.0
+    },
+    {
+      "file": "click_1-45645-A-31.wav",
+      "source": "ESC-50/audio/1-45645-A-31.wav",
+      "durationMs": 220.0
+    },
+    {
+      "file": "click_1-81851-A-31.wav",
+      "source": "ESC-50/audio/1-81851-A-31.wav",
+      "durationMs": 220.0
+    },
+    {
+      "file": "click_1-85123-A-31.wav",
+      "source": "ESC-50/audio/1-85123-A-31.wav",
+      "durationMs": 220.0
+    },
+    {
+      "file": "click_1-95563-A-31.wav",
+      "source": "ESC-50/audio/1-95563-A-31.wav",
+      "durationMs": 220.0
+    },
+    {
+      "file": "click_1-97793-A-31.wav",
+      "source": "ESC-50/audio/1-97793-A-31.wav",
+      "durationMs": 220.0
+    },
+    {
+      "file": "click_1-99958-A-31.wav",
+      "source": "ESC-50/audio/1-99958-A-31.wav",
+      "durationMs": 220.0
+    },
+    {
+      "file": "click_2-119139-A-31.wav",
+      "source": "ESC-50/audio/2-119139-A-31.wav",
+      "durationMs": 220.0
+    },
+    {
+      "file": "click_2-138257-A-31.wav",
+      "source": "ESC-50/audio/2-138257-A-31.wav",
+      "durationMs": 220.0
+    }
+  ]
+}

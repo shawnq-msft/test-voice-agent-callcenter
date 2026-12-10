@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-06",
+  "turnIndex": 3,
+  "wavPath": "fixtures/audio/TC-06/turn_03.wav",
+  "text": "行，那还有啥其他优惠，送保养或者返现吗？你直接一条说完。",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 5840,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}

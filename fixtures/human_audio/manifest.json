@@ -1,0 +1,532 @@
+{
+  "audioSource": "original-human-recordings",
+  "sampleRate": 24000,
+  "cases": {
+    "HR-01": [
+      {
+        "caseId": "HR-01",
+        "turnIndex": 1,
+        "wavPath": "fixtures/human_audio/HR-01/turn_01.wav",
+        "text": "哦，还在看。",
+        "voice": "human-original:家政回访.wav@14.95s-16.25s",
+        "sampleRate": 24000,
+        "durationMs": 1300,
+        "rms": 1721.3,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-01",
+        "turnIndex": 2,
+        "wavPath": "fixtures/human_audio/HR-01/turn_02.wav",
+        "text": "做饭打扫卫生。",
+        "voice": "human-original:家政回访.wav@21.50s-23.60s",
+        "sampleRate": 24000,
+        "durationMs": 2100,
+        "rms": 1981.1,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-01",
+        "turnIndex": 3,
+        "wavPath": "fixtures/human_audio/HR-01/turn_03.wav",
+        "text": "就做一顿。",
+        "voice": "human-original:家政回访.wav@29.10s-30.35s",
+        "sampleRate": 24000,
+        "durationMs": 1250,
+        "rms": 1568.8,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-01",
+        "turnIndex": 4,
+        "wavPath": "fixtures/human_audio/HR-01/turn_04.wav",
+        "text": "我想问您，我想问您一下，要是做两顿中午饭和晚饭的话，这怎么算？",
+        "voice": "human-original:家政回访.wav@33.75s-41.15s",
+        "sampleRate": 24000,
+        "durationMs": 7400,
+        "rms": 1891.0,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-01",
+        "turnIndex": 5,
+        "wavPath": "fixtures/human_audio/HR-01/turn_05.wav",
+        "text": "大概费用是多少？就这两个费用是多少？",
+        "voice": "human-original:家政回访.wav@47.15s-50.75s",
+        "sampleRate": 24000,
+        "durationMs": 3600,
+        "rms": 1831.8,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-01",
+        "turnIndex": 6,
+        "wavPath": "fixtures/human_audio/HR-01/turn_06.wav",
+        "text": "我先了解一下具体的细节啊，什么之类的。",
+        "voice": "human-original:家政回访.wav@58.85s-62.85s",
+        "sampleRate": 24000,
+        "durationMs": 4000,
+        "rms": 2011.2,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-01",
+        "turnIndex": 7,
+        "wavPath": "fixtures/human_audio/HR-01/turn_07.wav",
+        "text": "可以啊，能加我微信吧，我手机号就是。",
+        "voice": "human-original:家政回访.wav@68.75s-72.50s",
+        "sampleRate": 24000,
+        "durationMs": 3750,
+        "rms": 2044.3,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      }
+    ],
+    "HR-02": [
+      {
+        "caseId": "HR-02",
+        "turnIndex": 1,
+        "wavPath": "fixtures/human_audio/HR-02/turn_01.wav",
+        "text": "我基本上买来之后没咋开，这个也要如期保养吗？",
+        "voice": "human-original:260f542fd307d3c0846787d79a9b7140_raw.mp4@41.63s-48.91s",
+        "sampleRate": 24000,
+        "durationMs": 7280,
+        "rms": 2127.4,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-02",
+        "turnIndex": 2,
+        "wavPath": "fixtures/human_audio/HR-02/turn_02.wav",
+        "text": "做的话可以我，但是我周内好像没时间，必须得周六日，[1.42s真实停顿] 你查一下周六日哪天能去啊，我时间比较紧。",
+        "voice": "human-original:260f542fd307d3c0846787d79a9b7140_raw.mp4@72.17s-82.37s",
+        "sampleRate": 24000,
+        "durationMs": 10200,
+        "rms": 2421.2,
+        "pauseWindows": [
+          {
+            "startMs": 4500,
+            "endMs": 6000,
+            "durationMs": 1420,
+            "beforeClause": "必须得周六日",
+            "afterClause": "你查一下周六日哪天能去啊"
+          }
+        ],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-02",
+        "turnIndex": 3,
+        "wavPath": "fixtures/human_audio/HR-02/turn_03.wav",
+        "text": "周日早上是吧，可能太早了，你要不给我摆下午，我两点左右的。",
+        "voice": "human-original:260f542fd307d3c0846787d79a9b7140_raw.mp4@107.29s-112.41s",
+        "sampleRate": 24000,
+        "durationMs": 5120,
+        "rms": 2454.7,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-02",
+        "turnIndex": 4,
+        "wavPath": "fixtures/human_audio/HR-02/turn_04.wav",
+        "text": "那好，你留着吧，我直接导航去你们店就OK是吗？",
+        "voice": "human-original:260f542fd307d3c0846787d79a9b7140_raw.mp4@132.34s-135.66s",
+        "sampleRate": 24000,
+        "durationMs": 3320,
+        "rms": 2348.4,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      }
+    ],
+    "HR-03": [
+      {
+        "caseId": "HR-03",
+        "turnIndex": 1,
+        "wavPath": "fixtures/human_audio/HR-03/turn_01.wav",
+        "text": "我关注我，但我现在换换X5了，然后换X5关注。",
+        "voice": "human-original:260f542fd307d3c0846787d79a9b7140_raw.mp4@188.82s-193.38s",
+        "sampleRate": 24000,
+        "durationMs": 4560,
+        "rms": 2725.0,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-03",
+        "turnIndex": 2,
+        "wavPath": "fixtures/human_audio/HR-03/turn_02.wav",
+        "text": "最近想了解一下这个政策，不是说优惠挺大的吗？",
+        "voice": "human-original:260f542fd307d3c0846787d79a9b7140_raw.mp4@211.33s-215.01s",
+        "sampleRate": 24000,
+        "durationMs": 3680,
+        "rms": 2548.8,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-03",
+        "turnIndex": 3,
+        "wavPath": "fixtures/human_audio/HR-03/turn_03.wav",
+        "text": "我现在预算上也比较紧，[1.37s真实停顿] 所以想走一个性价比比较高的，你有没有啥推荐？",
+        "voice": "human-original:260f542fd307d3c0846787d79a9b7140_raw.mp4@229.24s-239.92s",
+        "sampleRate": 24000,
+        "durationMs": 10680,
+        "rms": 2231.7,
+        "pauseWindows": [
+          {
+            "startMs": 3000,
+            "endMs": 4600,
+            "durationMs": 1370,
+            "beforeClause": "我现在预算上也比较紧",
+            "afterClause": "所以想走一个性价比比较高的"
+          }
+        ],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-03",
+        "turnIndex": 4,
+        "wavPath": "fixtures/human_audio/HR-03/turn_04.wav",
+        "text": "有现车吗？",
+        "voice": "human-original:260f542fd307d3c0846787d79a9b7140_raw.mp4@269.23s-270.40s",
+        "sampleRate": 24000,
+        "durationMs": 1170,
+        "rms": 1841.3,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-03",
+        "turnIndex": 5,
+        "wavPath": "fixtures/human_audio/HR-03/turn_05.wav",
+        "text": "这个价格还可以商量对吧？",
+        "voice": "human-original:260f542fd307d3c0846787d79a9b7140_raw.mp4@294.83s-296.95s",
+        "sampleRate": 24000,
+        "durationMs": 2120,
+        "rms": 2380.6,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-03",
+        "turnIndex": 6,
+        "wavPath": "fixtures/human_audio/HR-03/turn_06.wav",
+        "text": "好，那我大概周六日有空，你看我哪天去人比较少呀。",
+        "voice": "human-original:260f542fd307d3c0846787d79a9b7140_raw.mp4@312.59s-319.01s",
+        "sampleRate": 24000,
+        "durationMs": 6420,
+        "rms": 3117.7,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-03",
+        "turnIndex": 7,
+        "wavPath": "fixtures/human_audio/HR-03/turn_07.wav",
+        "text": "我姓郭，我周日下午2点有空吧，估计。",
+        "voice": "human-original:260f542fd307d3c0846787d79a9b7140_raw.mp4@330.45s-333.80s",
+        "sampleRate": 24000,
+        "durationMs": 3350,
+        "rms": 2607.6,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      }
+    ],
+    "HR-04": [
+      {
+        "caseId": "HR-04",
+        "turnIndex": 1,
+        "wavPath": "fixtures/human_audio/HR-04/turn_01.wav",
+        "text": "因为价格现在还挺高的，所以预算上我有点卡，[1.01s真实停顿] 所以我就停下来再没去关注了。",
+        "voice": "human-original:260f542fd307d3c0846787d79a9b7140_raw.mp4@392.17s-402.45s",
+        "sampleRate": 24000,
+        "durationMs": 10280,
+        "rms": 2356.9,
+        "pauseWindows": [
+          {
+            "startMs": 4000,
+            "endMs": 5300,
+            "durationMs": 1010,
+            "beforeClause": "预算上我有点卡",
+            "afterClause": "所以我就停下来再没去关注了"
+          }
+        ],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-04",
+        "turnIndex": 2,
+        "wavPath": "fixtures/human_audio/HR-04/turn_02.wav",
+        "text": "我就想看怎么着能价格再低一点，我就有可能再去试驾一次。",
+        "voice": "human-original:260f542fd307d3c0846787d79a9b7140_raw.mp4@429.90s-435.95s",
+        "sampleRate": 24000,
+        "durationMs": 6050,
+        "rms": 2602.9,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-04",
+        "turnIndex": 3,
+        "wavPath": "fixtures/human_audio/HR-04/turn_03.wav",
+        "text": "那个版本上我就比较关注那个好开，然后氛围灯好，然后有那个座椅通风加热的就行。",
+        "voice": "human-original:260f542fd307d3c0846787d79a9b7140_raw.mp4@448.12s-459.00s",
+        "sampleRate": 24000,
+        "durationMs": 10880,
+        "rms": 2765.8,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-04",
+        "turnIndex": 4,
+        "wavPath": "fixtures/human_audio/HR-04/turn_04.wav",
+        "text": "就是我最近比较忙，可能只有周六日有时间，周日下午2点应该可以。",
+        "voice": "human-original:260f542fd307d3c0846787d79a9b7140_raw.mp4@499.02s-505.05s",
+        "sampleRate": 24000,
+        "durationMs": 6030,
+        "rms": 3202.1,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      }
+    ],
+    "HR-05": [
+      {
+        "caseId": "HR-05",
+        "turnIndex": 1,
+        "wavPath": "fixtures/human_audio/HR-05/turn_01.wav",
+        "text": "就是免费给那个做做检查呀。",
+        "voice": "human-original:36ce78c94814f9a4421af63d745bc6a1_raw.mp4@484.84s-488.30s",
+        "sampleRate": 24000,
+        "durationMs": 3460,
+        "rms": 4679.4,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-05",
+        "turnIndex": 2,
+        "wavPath": "fixtures/human_audio/HR-05/turn_02.wav",
+        "text": "什么时间去，咱们我这两天在外地，约到啥时候啊？",
+        "voice": "human-original:36ce78c94814f9a4421af63d745bc6a1_raw.mp4@498.96s-508.50s",
+        "sampleRate": 24000,
+        "durationMs": 9540,
+        "rms": 3175.4,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-05",
+        "turnIndex": 3,
+        "wavPath": "fixtures/human_audio/HR-05/turn_03.wav",
+        "text": "行，那我24号去行吗，24号下午，[2.17s真实停顿] 24号或者25号，24号啊。",
+        "voice": "human-original:36ce78c94814f9a4421af63d745bc6a1_raw.mp4@525.95s-536.65s",
+        "sampleRate": 24000,
+        "durationMs": 10700,
+        "rms": 3111.5,
+        "pauseWindows": [
+          {
+            "startMs": 7400,
+            "endMs": 9700,
+            "durationMs": 2170,
+            "beforeClause": "24号或者25号",
+            "afterClause": "24号啊"
+          }
+        ],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-05",
+        "turnIndex": 4,
+        "wavPath": "fixtures/human_audio/HR-05/turn_04.wav",
+        "text": "没有，还有啥优惠，你就直接一次给我优惠就得了。",
+        "voice": "human-original:36ce78c94814f9a4421af63d745bc6a1_raw.mp4@586.20s-590.90s",
+        "sampleRate": 24000,
+        "durationMs": 4700,
+        "rms": 4112.8,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      }
+    ],
+    "HR-06": [
+      {
+        "caseId": "HR-06",
+        "turnIndex": 1,
+        "wavPath": "fixtures/human_audio/HR-06/turn_01.wav",
+        "text": "我看看吧，我看看周天看看。",
+        "voice": "human-original:47335096682e65d36b9897c662a31feb_raw.mp4@470.61s-474.75s",
+        "sampleRate": 24000,
+        "durationMs": 4140,
+        "rms": 2827.9,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-06",
+        "turnIndex": 2,
+        "wavPath": "fixtures/human_audio/HR-06/turn_02.wav",
+        "text": "我看看下午。",
+        "voice": "human-original:47335096682e65d36b9897c662a31feb_raw.mp4@490.90s-492.20s",
+        "sampleRate": 24000,
+        "durationMs": 1300,
+        "rms": 3094.9,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-06",
+        "turnIndex": 3,
+        "wavPath": "fixtures/human_audio/HR-06/turn_03.wav",
+        "text": "对，好嘞。",
+        "voice": "human-original:47335096682e65d36b9897c662a31feb_raw.mp4@501.10s-502.00s",
+        "sampleRate": 24000,
+        "durationMs": 900,
+        "rms": 1882.0,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-06",
+        "turnIndex": 4,
+        "wavPath": "fixtures/human_audio/HR-06/turn_04.wav",
+        "text": "我那个油压监测的我不准呢，都显示十多个油。",
+        "voice": "human-original:47335096682e65d36b9897c662a31feb_raw.mp4@521.25s-526.00s",
+        "sampleRate": 24000,
+        "durationMs": 4750,
+        "rms": 3822.1,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      }
+    ],
+    "HR-07": [
+      {
+        "caseId": "HR-07",
+        "turnIndex": 1,
+        "wavPath": "fixtures/human_audio/HR-07/turn_01.wav",
+        "text": "可以的，但是你这个都是什么检测呀？",
+        "voice": "human-original:9ede476f424c5e4bc0329c9579e9813b_raw.mp4@44.14s-50.50s",
+        "sampleRate": 24000,
+        "durationMs": 6360,
+        "rms": 302.0,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-07",
+        "turnIndex": 2,
+        "wavPath": "fixtures/human_audio/HR-07/turn_02.wav",
+        "text": "这些都行，都是免费的吧，不用再要多花钱是吧？",
+        "voice": "human-original:9ede476f424c5e4bc0329c9579e9813b_raw.mp4@58.61s-62.20s",
+        "sampleRate": 24000,
+        "durationMs": 3590,
+        "rms": 402.0,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-07",
+        "turnIndex": 3,
+        "wavPath": "fixtures/human_audio/HR-07/turn_03.wav",
+        "text": "我估计三天以后有时间。",
+        "voice": "human-original:9ede476f424c5e4bc0329c9579e9813b_raw.mp4@71.65s-74.50s",
+        "sampleRate": 24000,
+        "durationMs": 2850,
+        "rms": 763.2,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-07",
+        "turnIndex": 4,
+        "wavPath": "fixtures/human_audio/HR-07/turn_04.wav",
+        "text": "估计得下午2点左右吧，到时候再确定。",
+        "voice": "human-original:9ede476f424c5e4bc0329c9579e9813b_raw.mp4@84.78s-88.55s",
+        "sampleRate": 24000,
+        "durationMs": 3770,
+        "rms": 439.6,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-07",
+        "turnIndex": 5,
+        "wavPath": "fixtures/human_audio/HR-07/turn_05.wav",
+        "text": "是啊，没错。",
+        "voice": "human-original:9ede476f424c5e4bc0329c9579e9813b_raw.mp4@97.02s-99.70s",
+        "sampleRate": 24000,
+        "durationMs": 2680,
+        "rms": 130.1,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-07",
+        "turnIndex": 6,
+        "wavPath": "fixtures/human_audio/HR-07/turn_06.wav",
+        "text": "延保也花钱吗？",
+        "voice": "human-original:9ede476f424c5e4bc0329c9579e9813b_raw.mp4@115.44s-117.80s",
+        "sampleRate": 24000,
+        "durationMs": 2360,
+        "rms": 542.0,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-07",
+        "turnIndex": 7,
+        "wavPath": "fixtures/human_audio/HR-07/turn_07.wav",
+        "text": "也可以，但是我这个手机号加不到，你得换个手机号。",
+        "voice": "human-original:9ede476f424c5e4bc0329c9579e9813b_raw.mp4@133.86s-137.55s",
+        "sampleRate": 24000,
+        "durationMs": 3690,
+        "rms": 728.6,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-07",
+        "turnIndex": 8,
+        "wavPath": "fixtures/human_audio/HR-07/turn_08.wav",
+        "text": "18612751622。",
+        "voice": "human-original:9ede476f424c5e4bc0329c9579e9813b_raw.mp4@145.38s-150.40s",
+        "sampleRate": 24000,
+        "durationMs": 5020,
+        "rms": 405.8,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-07",
+        "turnIndex": 9,
+        "wavPath": "fixtures/human_audio/HR-07/turn_09.wav",
+        "text": "对的，你现在发起吗？我看看我能不能收到。",
+        "voice": "human-original:9ede476f424c5e4bc0329c9579e9813b_raw.mp4@157.54s-160.15s",
+        "sampleRate": 24000,
+        "durationMs": 2610,
+        "rms": 493.0,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-07",
+        "turnIndex": 10,
+        "wavPath": "fixtures/human_audio/HR-07/turn_10.wav",
+        "text": "没有了，我看到了。",
+        "voice": "human-original:9ede476f424c5e4bc0329c9579e9813b_raw.mp4@177.05s-178.55s",
+        "sampleRate": 24000,
+        "durationMs": 1500,
+        "rms": 420.0,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      }
+    ]
+  }
+}

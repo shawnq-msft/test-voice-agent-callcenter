@@ -1,0 +1,11 @@
+{
+  "caseId": "TC-04",
+  "turnIndex": 2,
+  "wavPath": "fixtures/audio/TC-04/turn_02.wav",
+  "text": "延保？没有收到短信。这延保还要交钱吗？",
+  "voice": "zh-CN-YunxiNeural",
+  "sampleRate": 24000,
+  "durationMs": 4450,
+  "pauseWindows": [],
+  "bargeInAfterAiAudioMs": null
+}
