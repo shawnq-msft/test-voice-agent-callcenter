@@ -4,6 +4,7 @@ import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { BYTES_PER_MS, readPcm16FromWav, SimulatedPlaybackQueue, writeStereoTimelineWav } from "../src/audio.js";
 import { evaluateCaseRun, medianAndRange } from "../src/evaluator.js";
+import { buildAllowedOrigins, isAllowedOrigin, loadAllCasesMap, resolveSafeStaticPath } from "../src/live-server.js";
 import { postprocessStereoToMono16k } from "../src/postprocess.js";
 import { addResponseUsage, calculateCost, createEmptyUsage } from "../src/pricing.js";
 import { executeLocalTool } from "../src/tools.js";
@@ -224,5 +225,35 @@ describe("Audio post-processing (stereo->mono, 42dB soft comfort noise, mouse cl
       if (existsSync(stereoWav)) unlinkSync(stereoWav);
       if (existsSync(postWav)) unlinkSync(postWav);
     }
+  });
+});
+
+describe("Live browser proxy security invariants (zero browser keys)", () => {
+  it("enforces strict origin allowlist and blocks untrusted websites", () => {
+    const allowed = buildAllowedOrigins(4175);
+    expect(isAllowedOrigin("http://127.0.0.1:4175", allowed)).toBe(true);
+    expect(isAllowedOrigin("http://localhost:4175", allowed)).toBe(true);
+    expect(isAllowedOrigin("https://shawnq-msft.github.io", allowed)).toBe(true);
+    expect(isAllowedOrigin("https://evil.example.com", allowed)).toBe(false);
+    expect(isAllowedOrigin(undefined, allowed)).toBe(false);
+  });
+
+  it("blocks path traversal and non-allowlisted files on static server", () => {
+    const root = process.cwd();
+    expect(resolveSafeStaticPath(root, "/")).toBe(resolve(root, "index.html"));
+    expect(resolveSafeStaticPath(root, "/audio/human-recording/HR-01_r1.wav")).toBe(
+      resolve(root, "audio/human-recording/HR-01_r1.wav"),
+    );
+    expect(resolveSafeStaticPath(root, "/.env")).toBeNull();
+    expect(resolveSafeStaticPath(root, "/src/live-server.ts")).toBeNull();
+    expect(resolveSafeStaticPath(root, "/audio/../../package.json")).toBeNull();
+  });
+
+  it("loads all 20 benchmark cases (7 HR + 13 TC) for server-side caseId validation", () => {
+    const map = loadAllCasesMap(process.cwd());
+    expect(map.size).toBe(20);
+    expect(map.has("HR-01")).toBe(true);
+    expect(map.has("TC-13")).toBe(true);
+    expect(map.has("UNKNOWN-99")).toBe(false);
   });
 });

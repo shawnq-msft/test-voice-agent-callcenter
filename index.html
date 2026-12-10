@@ -216,6 +216,41 @@
       border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
     }
     .modal-head h2 { margin: 0; font-size: 17px; }
+
+    /* Live "Let me test" button & call modal */
+    .btn.live-cta {
+      background: linear-gradient(135deg, rgba(61, 220, 151, 0.22), rgba(78, 161, 255, 0.2));
+      border-color: var(--green); color: #fff; font-weight: 700; padding: 6px 14px;
+    }
+    .btn.live-cta:hover { background: linear-gradient(135deg, rgba(61, 220, 151, 0.34), rgba(78, 161, 255, 0.32)); }
+    .btn.danger { background: rgba(244, 88, 102, 0.18); border-color: #f45866; color: #ff8e99; font-weight: 600; }
+    .btn.danger:hover { background: rgba(244, 88, 102, 0.3); }
+    .live-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      padding: 12px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: var(--muted); }
+    .dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .dot.warn { background: var(--amber); }
+    .dot.live { background: #f45866; box-shadow: 0 0 8px #f45866; }
+    .meter-wrap {
+      flex: 1; min-width: 110px; height: 8px; border-radius: 999px;
+      background: var(--bg); border: 1px solid var(--border); overflow: hidden;
+    }
+    .meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--green), var(--accent)); transition: width 60ms linear; }
+    .live-feed {
+      min-height: 210px; max-height: 360px; overflow-y: auto;
+      padding: 12px; border-radius: 9px; background: #0a0f1d; border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .live-sys { font-size: 12px; color: var(--muted); text-align: center; padding: 3px 0; }
+    .proxy-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; font-size: 12.5px; }
+    .proxy-input {
+      flex: 1; min-width: 240px; padding: 6px 10px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-family: Consolas, monospace; font-size: 12px;
+    }
   </style>
 </head>
 <body>
@@ -398,7 +433,10 @@
               (bargeMed ? '<span class="pill green">强打断 ' + esc(bargeMed) + '</span>' : '') +
             '</div>' +
           '</div>' +
-          '<div>' + tc.mountedTools.map((t) => '<button class="tool-chip" data-tool="' + esc(t) + '" title="点击查看工具定义">🔧 ' + esc(t) + '</button>').join("") + '</div>' +
+          '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">' +
+            '<button class="btn live-cta" id="btnLetMeTest">🎙 Let me test</button>' +
+            '<div>' + tc.mountedTools.map((t) => '<button class="tool-chip" data-tool="' + esc(t) + '" title="点击查看工具定义">🔧 ' + esc(t) + '</button>').join("") + '</div>' +
+          '</div>' +
         '</div>';
 
       // Focused Single Audio Player Card with r1/r2/r3 selector
@@ -535,7 +573,409 @@
       document.querySelectorAll(".tool-chip[data-tool]").forEach((btn) => {
         btn.addEventListener("click", () => openToolsModal(btn.getAttribute("data-tool")));
       });
+      const testBtn = document.getElementById("btnLetMeTest");
+      if (testBtn) {
+        testBtn.addEventListener("click", () => openLiveTestModal(tc));
+      }
       wireExclusiveAudio();
+    }
+
+    /* ============== Live Browser "Let me test" Engine (Zero Browser Keys) ============== */
+    const LIVE = {
+      ws: null,
+      micStream: null,
+      micCtx: null,
+      micNode: null,
+      playCtx: null,
+      nextPlayTime: 0,
+      scheduledSources: [],
+      muted: false,
+      activeCaseId: null,
+    };
+
+    function getDefaultProxyBase() {
+      const saved = sessionStorage.getItem("vl_proxy_url");
+      if (saved) return saved;
+      if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {
+        return (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/api/voicelive";
+      }
+      return "ws://127.0.0.1:4175/api/voicelive";
+    }
+
+    function proxyWsToHealthHttp(wsUrl) {
+      try {
+        const u = new URL(wsUrl);
+        u.protocol = u.protocol === "wss:" ? "https:" : "http:";
+        u.pathname = "/api/health";
+        u.search = "";
+        return u.toString();
+      } catch {
+        return null;
+      }
+    }
+
+    function flushLivePlayback() {
+      for (const src of LIVE.scheduledSources) {
+        try { src.stop(); } catch { /* ignore */ }
+      }
+      LIVE.scheduledSources = [];
+      if (LIVE.playCtx) {
+        LIVE.nextPlayTime = LIVE.playCtx.currentTime;
+      }
+    }
+
+    function scheduleAgentPcm16(arrayBuffer) {
+      if (!LIVE.playCtx) return;
+      const int16 = new Int16Array(arrayBuffer);
+      if (int16.length === 0) return;
+      const float32 = new Float32Array(int16.length);
+      for (let i = 0; i < int16.length; i++) float32[i] = int16[i] / 32768;
+
+      const audioBuf = LIVE.playCtx.createBuffer(1, float32.length, 24000);
+      audioBuf.copyToChannel(float32, 0);
+      const src = LIVE.playCtx.createBufferSource();
+      src.buffer = audioBuf;
+      src.connect(LIVE.playCtx.destination);
+      const startAt = Math.max(LIVE.playCtx.currentTime + 0.02, LIVE.nextPlayTime);
+      src.start(startAt);
+      LIVE.nextPlayTime = startAt + audioBuf.duration;
+      LIVE.scheduledSources.push(src);
+      src.onended = () => {
+        const idx = LIVE.scheduledSources.indexOf(src);
+        if (idx >= 0) LIVE.scheduledSources.splice(idx, 1);
+      };
+    }
+
+    function downsampleToPcm16_24k(float32, srcRate) {
+      const dstRate = 24000;
+      if (srcRate === dstRate) {
+        const out = new Int16Array(float32.length);
+        for (let i = 0; i < float32.length; i++) {
+          const s = Math.max(-1, Math.min(1, float32[i]));
+          out[i] = s < 0 ? s * 32768 : s * 32767;
+        }
+        return out;
+      }
+      const ratio = srcRate / dstRate;
+      const outLen = Math.max(1, Math.floor(float32.length / ratio));
+      const out = new Int16Array(outLen);
+      for (let i = 0; i < outLen; i++) {
+        const pos = i * ratio;
+        const idx = Math.floor(pos);
+        const frac = pos - idx;
+        const a = float32[idx] || 0;
+        const b = float32[Math.min(float32.length - 1, idx + 1)] || a;
+        const s = Math.max(-1, Math.min(1, a + (b - a) * frac));
+        out[i] = s < 0 ? s * 32768 : s * 32767;
+      }
+      return out;
+    }
+
+    function appendLiveFeed(html) {
+      const feed = document.getElementById("liveFeed");
+      if (!feed) return;
+      const div = document.createElement("div");
+      div.innerHTML = html;
+      while (div.firstChild) feed.appendChild(div.firstChild);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function setLiveUiState(state, detailText) {
+      const dot = document.getElementById("liveDot");
+      const status = document.getElementById("liveStatusText");
+      const startBtn = document.getElementById("btnLiveStart");
+      const stopBtn = document.getElementById("btnLiveStop");
+      const muteBtn = document.getElementById("btnLiveMute");
+      if (dot) dot.className = "dot " + (state === "live" ? "live" : state === "ready" ? "ok" : "warn");
+      if (status) status.textContent = detailText;
+      const running = state === "live" || state === "connecting";
+      if (startBtn) startBtn.disabled = running;
+      if (stopBtn) stopBtn.disabled = !running;
+      if (muteBtn) muteBtn.disabled = !running;
+    }
+
+    function stopLiveCall(notifyServer = true) {
+      flushLivePlayback();
+      if (LIVE.ws) {
+        try {
+          if (notifyServer && LIVE.ws.readyState === WebSocket.OPEN) {
+            LIVE.ws.send(JSON.stringify({ type: "stop" }));
+          }
+          LIVE.ws.close();
+        } catch { /* ignore */ }
+        LIVE.ws = null;
+      }
+      if (LIVE.micNode) {
+        try { LIVE.micNode.disconnect(); } catch { /* ignore */ }
+        LIVE.micNode = null;
+      }
+      if (LIVE.micStream) {
+        for (const t of LIVE.micStream.getTracks()) t.stop();
+        LIVE.micStream = null;
+      }
+      if (LIVE.micCtx) {
+        try { LIVE.micCtx.close(); } catch { /* ignore */ }
+        LIVE.micCtx = null;
+      }
+      if (LIVE.playCtx) {
+        try { LIVE.playCtx.close(); } catch { /* ignore */ }
+        LIVE.playCtx = null;
+      }
+      LIVE.muted = false;
+      const fill = document.getElementById("liveMeterFill");
+      if (fill) fill.style.width = "0%";
+      const muteBtn = document.getElementById("btnLiveMute");
+      if (muteBtn) muteBtn.textContent = "🔇 静音";
+    }
+
+    async function probeProxyHealth(wsBaseUrl) {
+      const healthEl = document.getElementById("liveProxyHealth");
+      const healthUrl = proxyWsToHealthHttp(wsBaseUrl);
+      if (!healthEl || !healthUrl) return;
+      healthEl.innerHTML = '<span class="muted">正在检测本地代理状态...</span>';
+      try {
+        const r = await fetch(healthUrl, { mode: "cors" });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const info = await r.json();
+        healthEl.innerHTML =
+          '<span class="pill green">✓ 代理已就绪</span> ' +
+          '<span class="muted">' + esc(info.authMode || "Server-side Entra ID") + ' · ' + esc(info.model) + '</span>';
+      } catch {
+        healthEl.innerHTML =
+          '<span class="pill amber">代理未启动</span> ' +
+          '<span class="muted">请在本机运行 <code>npm run live</code>（监听 127.0.0.1:4175，服务端 Entra ID 鉴权，浏览器零 Key）</span>';
+      }
+    }
+
+    async function startLiveCall(tc) {
+      // Pause any sample audio player on the main page
+      document.querySelectorAll("audio").forEach((a) => { if (!a.paused) a.pause(); });
+
+      const proxyInput = document.getElementById("liveProxyInput");
+      const proxyBase = (proxyInput ? proxyInput.value.trim() : "") || getDefaultProxyBase();
+      sessionStorage.setItem("vl_proxy_url", proxyBase);
+
+      let wsUrl;
+      try {
+        const u = new URL(proxyBase);
+        if (u.protocol !== "ws:" && u.protocol !== "wss:") {
+          throw new Error("代理地址必须以 ws:// 或 wss:// 开头");
+        }
+        u.searchParams.set("caseId", tc.id);
+        wsUrl = u.toString();
+      } catch (e) {
+        appendLiveFeed('<div class="live-sys" style="color:#ff8e99;">代理 URL 无效：' + esc(e.message) + '</div>');
+        return;
+      }
+
+      stopLiveCall(false);
+      LIVE.activeCaseId = tc.id;
+      setLiveUiState("connecting", "正在请求麦克风权限并连接代理...");
+
+      try {
+        LIVE.micStream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            channelCount: 1,
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true,
+          },
+        });
+      } catch (err) {
+        setLiveUiState("warn", "麦克风权限被拒绝或设备不可用");
+        appendLiveFeed('<div class="live-sys" style="color:#ff8e99;">无法获取麦克风：' + esc(err.message || err) + '</div>');
+        return;
+      }
+
+      try {
+        LIVE.playCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
+        await LIVE.playCtx.resume();
+        LIVE.nextPlayTime = LIVE.playCtx.currentTime;
+
+        LIVE.micCtx = new (window.AudioContext || window.webkitAudioContext)();
+        await LIVE.micCtx.resume();
+      } catch (err) {
+        stopLiveCall(false);
+        setLiveUiState("warn", "浏览器 AudioContext 初始化失败");
+        appendLiveFeed('<div class="live-sys" style="color:#ff8e99;">AudioContext 错误：' + esc(err.message || err) + '</div>');
+        return;
+      }
+
+      const ws = new WebSocket(wsUrl);
+      ws.binaryType = "arraybuffer";
+      LIVE.ws = ws;
+
+      let pcmQueue = [];
+      let queuedSamples = 0;
+
+      const handleMicFloat = (chunk) => {
+        if (!LIVE.ws || LIVE.ws.readyState !== WebSocket.OPEN) return;
+        let sumSq = 0;
+        for (let i = 0; i < chunk.length; i++) sumSq += chunk[i] * chunk[i];
+        const rms = Math.sqrt(sumSq / Math.max(1, chunk.length));
+        const pct = LIVE.muted ? 0 : Math.min(100, Math.round(rms * 420));
+        const fill = document.getElementById("liveMeterFill");
+        if (fill) fill.style.width = pct + "%";
+
+        const pcm24k = LIVE.muted
+          ? new Int16Array(Math.max(1, Math.floor((chunk.length * 24000) / LIVE.micCtx.sampleRate)))
+          : downsampleToPcm16_24k(chunk, LIVE.micCtx.sampleRate);
+        pcmQueue.push(pcm24k);
+        queuedSamples += pcm24k.length;
+        // Stream ~100ms (2400 samples) chunks
+        if (queuedSamples >= 2400) {
+          const merged = new Int16Array(queuedSamples);
+          let off = 0;
+          for (const part of pcmQueue) {
+            merged.set(part, off);
+            off += part.length;
+          }
+          pcmQueue = [];
+          queuedSamples = 0;
+          LIVE.ws.send(merged.buffer);
+        }
+      };
+
+      ws.onopen = async () => {
+        setLiveUiState("connecting", "已连上本地代理，正在初始化 Azure Voice Live...");
+        appendLiveFeed('<div class="live-sys">已连接到代理，等待 Azure Voice Live 会话就绪...</div>');
+        try {
+          const source = LIVE.micCtx.createMediaStreamSource(LIVE.micStream);
+          if (LIVE.micCtx.audioWorklet) {
+            const workletCode =
+              "class MicProc extends AudioWorkletProcessor {" +
+              "  process(inputs) {" +
+              "    const ch = inputs[0] && inputs[0][0];" +
+              "    if (ch) this.port.postMessage(new Float32Array(ch));" +
+              "    return true;" +
+              "  }" +
+              "}" +
+              "registerProcessor('vl-mic-proc', MicProc);";
+            const blobUrl = URL.createObjectURL(new Blob([workletCode], { type: "application/javascript" }));
+            await LIVE.micCtx.audioWorklet.addModule(blobUrl);
+            URL.revokeObjectURL(blobUrl);
+            const node = new AudioWorkletNode(LIVE.micCtx, "vl-mic-proc");
+            node.port.onmessage = (ev) => handleMicFloat(ev.data);
+            source.connect(node);
+            LIVE.micNode = node;
+          } else {
+            const proc = LIVE.micCtx.createScriptProcessor(4096, 1, 1);
+            proc.onaudioprocess = (ev) => handleMicFloat(ev.inputBuffer.getChannelData(0));
+            source.connect(proc);
+            proc.connect(LIVE.micCtx.destination);
+            LIVE.micNode = proc;
+          }
+        } catch (err) {
+          appendLiveFeed('<div class="live-sys" style="color:#ff8e99;">麦克风管线启动失败：' + esc(err.message || err) + '</div>');
+          stopLiveCall(true);
+          setLiveUiState("warn", "麦克风启动失败");
+        }
+      };
+
+      ws.onmessage = (ev) => {
+        if (ev.data instanceof ArrayBuffer) {
+          scheduleAgentPcm16(ev.data);
+          return;
+        }
+        try {
+          const msg = JSON.parse(ev.data);
+          if (msg.type === "ready") {
+            setLiveUiState("live", "通话中 · 随时开口可自然打断（Session " + (msg.sessionId || "").slice(0, 14) + "）");
+            appendLiveFeed('<div class="live-sys">Azure Voice Live 已就绪（' + esc(msg.model) + ' · ' + esc(msg.voiceName) + '），Agent 正在主动开场...</div>');
+          } else if (msg.type === "speech_started") {
+            flushLivePlayback();
+            setLiveUiState("live", "🎤 检测到您正在说话（已即时停播打断）...");
+          } else if (msg.type === "speech_stopped") {
+            setLiveUiState("live", "⏳ Agent 思考回复中...");
+          } else if (msg.type === "user_transcript") {
+            appendLiveFeed(
+              '<div class="msg user"><div class="msg-head"><span class="who-u">你 (Mic ASR)</span></div><div class="msg-body">' +
+              esc(msg.text) + '</div></div>'
+            );
+          } else if (msg.type === "assistant_transcript") {
+            setLiveUiState("live", "🔊 Agent 回复中（随时开口可打断）");
+            appendLiveFeed(
+              '<div class="msg agent"><div class="msg-head"><span class="who-a">Agent' +
+              (msg.isGreeting ? ' (开场白)' : '') + '</span></div><div class="msg-body">' +
+              esc(msg.text) + '</div></div>'
+            );
+          } else if (msg.type === "tool_call") {
+            appendLiveFeed(
+              '<div class="live-sys"><span class="tool-chip">🔧 ' + esc(msg.name) + '</span> ' +
+              '<code>' + esc(JSON.stringify(msg.args)) + '</code> → <code>' + esc(JSON.stringify(msg.output)) + '</code></div>'
+            );
+          } else if (msg.type === "usage") {
+            const costEl = document.getElementById("liveCostTicker");
+            if (costEl) {
+              costEl.innerHTML =
+                '实时 Agent 费用：<strong>' + fmtUsd(msg.totalUsd) + '</strong> (' +
+                fmtUsd(msg.usdPerMinute) + '/min · ' + msg.conversationSec + 's)';
+            }
+          } else if (msg.type === "error") {
+            appendLiveFeed('<div class="live-sys" style="color:#ff8e99;">服务端错误：' + esc(msg.message) + '</div>');
+          }
+        } catch {
+          // ignore non-json
+        }
+      };
+
+      ws.onerror = () => {
+        appendLiveFeed(
+          '<div class="live-sys" style="color:#ff8e99;">无法连接 WebSocket 代理。请确认已在本机运行 <code>npm run live</code>（127.0.0.1:4175）。</div>'
+        );
+      };
+
+      ws.onclose = () => {
+        stopLiveCall(false);
+        setLiveUiState("warn", "通话已结束");
+        appendLiveFeed('<div class="live-sys">通话已断开</div>');
+      };
+    }
+
+    function openLiveTestModal(tc) {
+      stopLiveCall(false);
+      const vl = tc.voiceLiveSettings || {};
+      const proxyDefault = getDefaultProxyBase();
+      const body =
+        '<div class="detail-sub" style="margin-top:0;margin-bottom:10px;">' +
+          '<span class="pill blue">' + esc(vl.model) + '</span>' +
+          '<span class="pill">' + esc(vl.voiceName) + '</span>' +
+          '<span class="pill">' + esc(vl.vadType) + ' (' + esc(vl.silenceDurationInMs) + 'ms)</span>' +
+          '<span class="pill green">🔒 服务端 Entra ID 鉴权 · 浏览器零 Key</span>' +
+        '</div>' +
+        '<div class="proxy-row">' +
+          '<span class="muted">代理地址：</span>' +
+          '<input id="liveProxyInput" class="proxy-input" type="text" value="' + esc(proxyDefault) + '" />' +
+          '<button class="btn" id="btnLiveProbe">检测代理</button>' +
+        '</div>' +
+        '<div id="liveProxyHealth" style="margin-bottom:10px;font-size:12.5px;"></div>' +
+        '<div class="live-bar">' +
+          '<button class="btn live-cta" id="btnLiveStart">📞 开始通话</button>' +
+          '<button class="btn" id="btnLiveMute" disabled>🔇 静音</button>' +
+          '<button class="btn danger" id="btnLiveStop" disabled>🔴 挂断</button>' +
+          '<span class="dot warn" id="liveDot"></span>' +
+          '<span id="liveStatusText" style="font-size:12.5px;">待连接</span>' +
+          '<div class="meter-wrap" title="麦克风音量"><div class="meter-fill" id="liveMeterFill"></div></div>' +
+        '</div>' +
+        '<div id="liveCostTicker" class="muted" style="font-size:12px;margin-bottom:8px;">实时 Agent 费用：待通话开始</div>' +
+        '<div class="live-feed" id="liveFeed">' +
+          '<div class="live-sys">点击「开始通话」后，Agent 将按本用例完全相同的 Prompt（' + esc(tc.promptLabel) + '）、音色和 ' + tc.mountedTools.length + ' 个 Mock Tools 主动致电开场，你可以直接语音对话或随时打断。</div>' +
+        '</div>';
+
+      openModal("🎙 Let me test · " + tc.id + " (" + shortTitle(tc.title) + ")", body);
+
+      document.getElementById("btnLiveStart").addEventListener("click", () => startLiveCall(tc));
+      document.getElementById("btnLiveStop").addEventListener("click", () => stopLiveCall(true));
+      document.getElementById("btnLiveMute").addEventListener("click", () => {
+        LIVE.muted = !LIVE.muted;
+        const b = document.getElementById("btnLiveMute");
+        if (b) b.textContent = LIVE.muted ? "🔊 取消静音" : "🔇 静音";
+      });
+      document.getElementById("btnLiveProbe").addEventListener("click", () => {
+        const inp = document.getElementById("liveProxyInput");
+        probeProxyHealth(inp ? inp.value.trim() : proxyDefault);
+      });
+      probeProxyHealth(proxyDefault);
     }
 
     function openModal(title, bodyHtml) {
@@ -615,11 +1055,16 @@
     document.getElementById("btnSettings").addEventListener("click", openSettingsModal);
     document.getElementById("btnTools").addEventListener("click", () => openToolsModal(null));
     document.getElementById("btnCloseModal").addEventListener("click", () => {
+      stopLiveCall(true);
       document.getElementById("modalBackdrop").classList.remove("open");
     });
     document.getElementById("modalBackdrop").addEventListener("click", (e) => {
-      if (e.target.id === "modalBackdrop") e.target.classList.remove("open");
+      if (e.target.id === "modalBackdrop") {
+        stopLiveCall(true);
+        document.getElementById("modalBackdrop").classList.remove("open");
+      }
     });
+    window.addEventListener("beforeunload", () => stopLiveCall(true));
     document.getElementById("searchInput").addEventListener("input", (e) => {
       searchQuery = e.target.value;
       renderSidebar();
