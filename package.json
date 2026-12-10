@@ -7,7 +7,8 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc",
     "test": "vitest run",
-    "cli": "tsx src/cli.ts"
+    "cli": "tsx src/cli.ts",
+    "build:player": "tsx src/build-player.ts"
   },
   "dependencies": {
     "@azure/ai-voicelive": "1.0.0-beta.4",
