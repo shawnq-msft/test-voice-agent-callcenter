@@ -2,7 +2,15 @@ import type { FunctionTool } from "@azure/ai-voicelive";
 
 export interface LocalToolSpec {
   definition: FunctionTool;
+  mockBehaviorSummary: string;
   execute: (args: Record<string, unknown>) => Record<string, unknown>;
+}
+
+export interface ToolDocEntry {
+  name: string;
+  description: string;
+  parameters: Record<string, { type: string; description: string; required: boolean }>;
+  mockBehaviorSummary: string;
 }
 
 const VEHICLE_CATALOG = [
@@ -67,6 +75,8 @@ const TOOL_CATALOG: Record<string, LocalToolSpec> = {
         required: [],
       },
     },
+    mockBehaviorSummary:
+      "返回宝马静安店（康宁路930号）目录：X5 30尊享型M运动曜夜套装（全款49-50万/分期46-47万）、530Li尊享型豪华M运动套装（全款33-34万/分期31-32万，含氛围灯、座椅通风加热、悦选明天金融方案与静安区补）、525Li M运动套装（29-30万）；固定标注无终身免费保养、现车需专属销售核实、无权确认他店政策。",
     execute: (args) => {
       const series = String(args.series ?? "").toLowerCase();
       const pref = String(args.preference ?? "").toLowerCase();
@@ -103,6 +113,8 @@ const TOOL_CATALOG: Record<string, LocalToolSpec> = {
         required: ["date"],
       },
     },
+    mockBehaviorSummary:
+      "未指定下午时返回 10月11日（周日）10:00 与 14:00 均有空位（默认推荐 10:00）；指定下午/14:00 时确认 10月11日（周日）14:00 可预留（剩余 2 个名额）。",
     execute: (args) => {
       const dateStr = String(args.date ?? "");
       const slotStr = String(args.timeSlot ?? "");
@@ -142,6 +154,7 @@ const TOOL_CATALOG: Record<string, LocalToolSpec> = {
         required: ["date", "timeSlot", "serviceType"],
       },
     },
+    mockBehaviorSummary: "登记并返回固定预约编号 `BK-2026-8841` 及确认的日期、时段、服务项目与备注。",
     execute: (args) => ({
       booked: true,
       bookingId: "BK-2026-8841",
@@ -167,6 +180,8 @@ const TOOL_CATALOG: Record<string, LocalToolSpec> = {
         required: ["phoneNumber", "purpose"],
       },
     },
+    mockBehaviorSummary:
+      "支持 `current_caller` 或 `1` 开头的 11 位中国大陆手机号，成功时返回 `sent: true` 并提示引导客户查看微信“橙色服务通知”；非 11 位数字返回 `sent: false` 与 `INVALID_PHONE_LENGTH`。",
     execute: (args) => {
       const raw = String(args.phoneNumber ?? "").trim();
       if (raw === "current_caller" || raw === "当前来电号码" || raw === "来电号码") {
@@ -210,6 +225,8 @@ const TOOL_CATALOG: Record<string, LocalToolSpec> = {
         required: ["carModel", "purchaseYearMonth"],
       },
     },
+    mockBehaviorSummary:
+      "购车年份含 2020–2022（超过 33 个月上限）返回 `eligible: false (VEHICLE_AGE_OVER_33_MONTHS)` 拒绝办理；其余（如 2024年6月）返回 `eligible: true`、优惠价 `999` 元及拉专属办理群由同事对接付款流程。",
     execute: (args) => {
       const ym = String(args.purchaseYearMonth ?? "");
       if (ym.includes("2022") || ym.includes("22年") || ym.includes("2021") || ym.includes("2020")) {
@@ -248,6 +265,7 @@ const TOOL_CATALOG: Record<string, LocalToolSpec> = {
         required: ["serviceContent", "serviceType"],
       },
     },
+    mockBehaviorSummary: "生成派单编号 `HK-2026-3319`，交由专属家政顾问整理附近匹配阿姨资料并按工作内容与经验核算报价后对接客户。",
     execute: (args) => ({
       assigned: true,
       ticketId: "HK-2026-3319",
@@ -277,4 +295,30 @@ export function executeLocalTool(name: string, args: Record<string, unknown>): R
     return { error: "UNKNOWN_TOOL", message: `Tool ${name} is not registered in local fixtures.` };
   }
   return spec.execute(args);
+}
+
+export function getToolCatalogDocs(filterNames?: string[]): ToolDocEntry[] {
+  const names = filterNames ? filterNames.filter((n) => Boolean(TOOL_CATALOG[n])) : Object.keys(TOOL_CATALOG);
+  return names.map((name) => {
+    const spec = TOOL_CATALOG[name]!;
+    const paramsObj = (spec.definition.parameters ?? {}) as {
+      properties?: Record<string, { type?: string; description?: string }>;
+      required?: string[];
+    };
+    const reqSet = new Set(paramsObj.required ?? []);
+    const parameters: ToolDocEntry["parameters"] = {};
+    for (const [k, v] of Object.entries(paramsObj.properties ?? {})) {
+      parameters[k] = {
+        type: v.type ?? "string",
+        description: v.description ?? "",
+        required: reqSet.has(k),
+      };
+    }
+    return {
+      name: spec.definition.name,
+      description: spec.definition.description ?? "",
+      parameters,
+      mockBehaviorSummary: spec.mockBehaviorSummary,
+    };
+  });
 }
