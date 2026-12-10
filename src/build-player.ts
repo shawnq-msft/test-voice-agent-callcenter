@@ -655,7 +655,7 @@ function buildHtml(): string {
       return String(title || "").replace(/^\[[^\]]+\]\s*/, "");
     }
 
-    function renderStarsHtml(stars, size, showNum) {
+    function renderStarsHtml(stars, size) {
       const s = Math.max(0, Math.min(3, Math.round(Number(stars || 0) * 2) / 2));
       const sz = size || 14;
       const fullPath = "M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.1l-5.84 3.06 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z";
@@ -670,8 +670,7 @@ function buildHtml(): string {
           svgs += '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + fullPath + '" fill="#334366"/></svg>';
         }
       }
-      return '<span class="star-wrap" aria-label="' + s.toFixed(1) + ' / 3 星"><span class="star-icons">' + svgs + '</span>' +
-        (showNum === false ? '' : '<span class="star-num">' + s.toFixed(1) + '</span>') + '</span>';
+      return '<span class="star-wrap" title="' + s.toFixed(1) + ' / 3 星" aria-label="' + s.toFixed(1) + ' / 3 星"><span class="star-icons">' + svgs + '</span></span>';
     }
 
     function getActiveSuiteAndCase() {
@@ -693,7 +692,7 @@ function buildHtml(): string {
         "https://github.com/shawnq-msft/test-voice-agent-callcenter/blob/main/" + suite.reportUrl;
 
       const chips = [
-        '<span class="kpi-chip" title="套件全部通话均分 ' + Number(ss.rawAverage || 0).toFixed(2) + '，四舍五入取整到 0.5">均星 ' + renderStarsHtml(ss.stars, 13, true) + '</span>',
+        '<span class="kpi-chip" title="套件全部通话均分 ' + Number(ss.rawAverage || 0).toFixed(2) + ' / 3，四舍五入取整到 0.5">' + renderStarsHtml(ss.stars, 14) + '</span>',
         '<span class="kpi-chip">时长 <strong>' + Number(suite.totalConversationMinutes).toFixed(1) + ' min</strong></span>',
         '<span class="kpi-chip hi">Agent 总价 <strong>' + fmtUsd(ap.totalUsd) + '</strong></span>',
         '<span class="kpi-chip hi">Agent 单价 <strong>' + fmtUsd(ap.weightedUsdPerMin) + '/min</strong></span>',
@@ -731,16 +730,12 @@ function buildHtml(): string {
         html += '<div class="group-label"><span>' + esc(g.label) + '</span><span>' + g.cases.length + '</span></div>';
         for (const c of g.cases) {
           const isActive = c.id === activeCaseId && g.suiteId === activeSuiteId;
-          const rate = c.summary && c.summary.agentWeightedUsdPerMin;
           const cs = c.summary && c.summary.starSummary;
           html +=
             '<button class="case-row ' + (isActive ? "active" : "") + '" data-suite="' + g.suiteId + '" data-case="' + esc(c.id) + '">' +
               '<div class="case-row-top">' +
                 '<span class="case-row-id">' + esc(c.id) + '</span>' +
-                '<span class="case-row-right">' +
-                  (cs ? renderStarsHtml(cs.stars, 12, true) : '') +
-                  '<span class="case-row-price">' + (rate ? fmtUsd(rate) + '/m' : '') + '</span>' +
-                '</span>' +
+                (cs ? renderStarsHtml(cs.stars, 13) : '') +
               '</div>' +
               '<div class="case-row-title" title="' + esc(c.title) + '">' + esc(shortTitle(c.title)) + '</div>' +
             '</button>';
@@ -773,8 +768,8 @@ function buildHtml(): string {
           '<div>' +
             '<h2 class="detail-title">' + esc(tc.id) + ' · ' + esc(shortTitle(tc.title)) + '</h2>' +
             '<div class="detail-sub">' +
-              '<span class="pill amber" title="多次实测平均星级 ' + Number(caseStar.rawAverage || 0).toFixed(2) + '（逐通：' + (caseStar.repeatStars || []).map((x) => Number(x).toFixed(1) + '★').join(' / ') + '），四舍五入取整到 0.5">' +
-                '总星级 ' + renderStarsHtml(caseStar.stars, 13, true) + ' <span class="muted">(均值 ' + Number(caseStar.rawAverage || 0).toFixed(2) + ')</span>' +
+              '<span class="pill amber" title="多次实测平均星级 ' + Number(caseStar.rawAverage || 0).toFixed(2) + ' / 3（逐通：' + (caseStar.repeatStars || []).map((x) => Number(x).toFixed(1) + '★').join(' / ') + '），四舍五入取整到 0.5">' +
+                renderStarsHtml(caseStar.stars, 14) +
               '</span>' +
               '<span class="pill ' + (tc.origin === "derived" ? "amber" : "blue") + '">' + esc(tc.origin) + '</span>' +
               '<span class="pill">' + esc(tc.promptLabel) + '</span>' +
@@ -812,7 +807,7 @@ function buildHtml(): string {
               tc.repeats.map((r) => {
                 const rs = r.starRating ? r.starRating.stars : 0;
                 return '<button class="rpill ' + (r.repeatIndex === rep.repeatIndex ? "active" : "") + '" data-rep="' + r.repeatIndex + '">' +
-                  'Repeat #' + r.repeatIndex + ' ' + renderStarsHtml(rs, 12, true) + ' <span class="muted">(' + r.durationSec + 's)</span>' +
+                  'Repeat #' + r.repeatIndex + ' ' + renderStarsHtml(rs, 13) + ' <span class="muted">(' + r.durationSec + 's)</span>' +
                 '</button>';
               }).join("") +
             '</div>' +
@@ -824,7 +819,7 @@ function buildHtml(): string {
           '</div>' +
           '<audio controls preload="none" src="' + esc(rep.audioUrl) + '"></audio>' +
           '<div class="cp-strip">' +
-            '<span class="cp-title">本通星级 ' + renderStarsHtml(repStar.stars, 13, true) + ' · 测试点完成 (' + repStar.passedCount + '/' + repStar.totalCount + ')：</span>' +
+            '<span class="cp-title">' + renderStarsHtml(repStar.stars, 14) + ' 测试点 (' + repStar.passedCount + '/' + repStar.totalCount + ')：</span>' +
             checkpointChips +
           '</div>' +
           '<div class="player-foot">' +
