@@ -74,9 +74,9 @@ npm run build
 # Rebuild static HTML5 audio player (index.html + player-data.json)
 npm run build:player
 
-# Start local Entra ID WebSocket proxy for browser "🎙 Let me test" (zero API keys in browser)
+# Note: "🎙 Let me test" works directly on GitHub Pages (BYOK: enter your own Azure Endpoint/Region + API Key in-browser; zero keys stored in repo).
+# Optional local Entra ID proxy (no API key needed locally):
 npm run live
-# Then open http://127.0.0.1:4175/ or click "🎙 Let me test" directly on GitHub Pages
 
 # Human Recording Suite (7 scenarios x 3 repeats)
 npm run cli -- run --mode human-recording --run my_human_run --repeats 3 --concurrency 3 --model gpt-realtime-2.1 --voice zh-CN-Xiaoke:DragonHDFlashLatestNeural
