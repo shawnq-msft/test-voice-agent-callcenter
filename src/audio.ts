@@ -156,3 +156,87 @@ export class SimulatedPlaybackQueue {
     return this.playedSegments;
   }
 }
+
+/**
+ * Inspects a recorded stereo PCM16 WAV (Left = Agent, Right = User) and returns the set of
+ * 1-based turnIndex values where the Agent genuinely emitted audible overlapping cut-in speech
+ * (>= 400ms of simultaneous L+R energy above -36 dBFS, excluding Agent starts that only began
+ * after >= 2.0s of full user silence).
+ */
+export function measureAudiblePrematureCutInByTurn(
+  stereoWavPath: string,
+  turns: Array<{ turnIndex: number; userAudioStartOffsetMs: number; userAudioEndOffsetMs: number }>,
+): Set<number> {
+  const cutInTurns = new Set<number>();
+  const wav = readPcm16FromWav(stereoWavPath);
+  if (wav.channels !== 2) return cutInTurns;
+
+  const sr = wav.sampleRate;
+  const totalFrames = Math.floor(wav.pcm.length / 4);
+  const winFrames = Math.max(1, Math.floor(sr * 0.1)); // 100ms window
+  const rmsThreshold = 0.015; // ~ -36 dBFS
+
+  for (const t of turns) {
+    const startFrame = Math.max(0, Math.floor((t.userAudioStartOffsetMs / 1000) * sr));
+    const endFrame = Math.min(totalFrames, Math.floor((t.userAudioEndOffsetMs / 1000) * sr));
+    if (endFrame <= startFrame + winFrames) continue;
+
+    // Build per-100ms activity arrays for this turn
+    const winCount = Math.floor((endFrame - startFrame) / winFrames);
+    const agentOn: boolean[] = new Array(winCount).fill(false);
+    const userOn: boolean[] = new Array(winCount).fill(false);
+    let lastUserWin = -1;
+
+    for (let w = 0; w < winCount; w++) {
+      const f0 = startFrame + w * winFrames;
+      let lSq = 0;
+      let rSq = 0;
+      for (let i = 0; i < winFrames; i++) {
+        const off = (f0 + i) * 4;
+        const l = wav.pcm.readInt16LE(off) / 32768;
+        const r = wav.pcm.readInt16LE(off + 2) / 32768;
+        lSq += l * l;
+        rSq += r * r;
+      }
+      agentOn[w] = Math.sqrt(lSq / winFrames) > rmsThreshold;
+      userOn[w] = Math.sqrt(rSq / winFrames) > rmsThreshold;
+      if (userOn[w]) lastUserWin = w;
+    }
+
+    if (lastUserWin < 3) continue;
+
+    // Ignore first 300ms (3 windows) for trailing tail of previous Agent turn
+    let overlapWins = 0;
+    let consecutiveUserSilence = 0;
+    let agentStartedAfterLongSilence = false;
+    let inAgentBurst = false;
+
+    for (let w = 3; w <= lastUserWin; w++) {
+      if (userOn[w]) {
+        consecutiveUserSilence = 0;
+      } else {
+        consecutiveUserSilence++;
+      }
+
+      if (agentOn[w] && !inAgentBurst) {
+        inAgentBurst = true;
+        // If user was completely silent for >= 2.0s (20 windows), Agent starting to answer is normal turn-taking
+        agentStartedAfterLongSilence = consecutiveUserSilence >= 20;
+      } else if (!agentOn[w]) {
+        inAgentBurst = false;
+        agentStartedAfterLongSilence = false;
+      }
+
+      if (agentOn[w] && userOn[w] && !agentStartedAfterLongSilence) {
+        overlapWins++;
+      }
+    }
+
+    // Require >= 400ms (4 x 100ms windows) of genuine simultaneous speech overlap
+    if (overlapWins >= 4) {
+      cutInTurns.add(t.turnIndex);
+    }
+  }
+
+  return cutInTurns;
+}

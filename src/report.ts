@@ -103,7 +103,7 @@ export function generateComparisonArtifacts(
   for (const r of results) {
     const tc = caseMap.get(r.caseId);
     if (tc) {
-      repeatStarMap.set(`${r.caseId}_r${r.repeatIndex}`, computeStarRatingForRepeat(tc, r));
+      repeatStarMap.set(`${r.caseId}_r${r.repeatIndex}`, computeStarRatingForRepeat(tc, r, workspaceRoot));
     }
   }
 

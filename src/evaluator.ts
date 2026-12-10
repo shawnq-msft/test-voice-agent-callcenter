@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs";
+import { isAbsolute, join } from "node:path";
+import { measureAudiblePrematureCutInByTurn } from "./audio.js";
 import type {
   CallStarRating,
   CaseRepeatResult,
@@ -197,16 +200,37 @@ export function computeCallStarRating(
   };
 }
 
-/** Recompute star rating for an already-persisted CaseRepeatResult using the latest rules. */
-export function computeStarRatingForRepeat(testCase: TestCaseSpec, repeat: CaseRepeatResult): CallStarRating {
+/** Resolve verified audible premature cut-in turns from the recorded stereo WAV when available. */
+export function resolveVerifiedPrematureTurns(repeat: CaseRepeatResult, workspaceRoot?: string): Set<number> {
+  const rel = repeat.artifacts?.stereoWavPath;
+  if (rel) {
+    const abs = isAbsolute(rel) ? rel : join(workspaceRoot ?? process.cwd(), rel);
+    if (existsSync(abs)) {
+      return measureAudiblePrematureCutInByTurn(abs, repeat.turns);
+    }
+  }
+  return new Set(repeat.turns.filter((t) => t.prematureBargeInDetected).map((t) => t.turnIndex));
+}
+
+/** Recompute star rating for an already-persisted CaseRepeatResult using stereo-verified cut-in truth. */
+export function computeStarRatingForRepeat(
+  testCase: TestCaseSpec,
+  repeat: CaseRepeatResult,
+  workspaceRoot?: string,
+): CallStarRating {
   const allAssistantText = [
     repeat.greetingTranscript ?? "",
     ...repeat.turns.flatMap((t) => t.assistantTranscripts ?? []),
   ].join("\n");
+  const verifiedCutIns = resolveVerifiedPrematureTurns(repeat, workspaceRoot);
+  const adjustedTurns = repeat.turns.map((t) => ({
+    ...t,
+    prematureBargeInDetected: verifiedCutIns.has(t.turnIndex),
+  }));
   return computeCallStarRating(
     testCase,
     allAssistantText,
-    repeat.turns,
+    adjustedTurns,
     repeat.toolCalls,
     repeat.errorMessage,
     repeat.config.runnerMode,

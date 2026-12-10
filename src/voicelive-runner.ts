@@ -257,16 +257,14 @@ export async function runSingleCaseRepeat(
         isStreamingUserTurn,
       });
 
-      // Check if AI prematurely barged in while user was inside an intra-turn pause window!
+      // Log speculative response.created inside a pause window for diagnostics only;
+      // do NOT mark prematureBargeInDetected here because Voice Live often cancels speculative
+      // responses silently on speech_started before any audible audio is ever played.
       if (currentPhase === "turn" && activeTurn && isStreamingUserTurn) {
         const elapsedInTurn = t - activeUserStreamStartMs;
         for (const pw of activePauseWindows) {
           if (elapsedInTurn >= pw.startMs && elapsedInTurn <= pw.endMs + 250) {
-            activeTurn.prematureBargeInDetected = true;
-            activeTurn.prematureBargeInDetails.push(
-              `AI triggered response.created at +${Math.round(elapsedInTurn)}ms inside pause window [${pw.startMs}ms, ${pw.endMs}ms] (${pw.durationMs}ms pause after "${pw.beforeClause}")`,
-            );
-            logEvent("runner", "premature_barge_in.detected", {
+            logEvent("runner", "speculative_response.in_pause_window", {
               turnIndex: activeTurn.turnIndex,
               elapsedInTurnMs: Math.round(elapsedInTurn),
               pauseWindow: pw,

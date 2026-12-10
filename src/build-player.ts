@@ -1,6 +1,11 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { computeCaseStarSummary, computeStarRatingForRepeat, roundToHalfStar } from "./evaluator.js";
+import {
+  computeCaseStarSummary,
+  computeStarRatingForRepeat,
+  resolveVerifiedPrematureTurns,
+  roundToHalfStar,
+} from "./evaluator.js";
 import { loadRunResults } from "./report.js";
 import { getToolCatalogDocs, getToolsForCase } from "./tools.js";
 import type { CaseRepeatResult, TestCaseSpec } from "./types.js";
@@ -92,7 +97,7 @@ function buildSuitePayload(root: string, suite: SuiteInput) {
     const sumRow = perCaseMap.get(c.id) ?? {};
     const sampleCfg = runs[0]?.config;
     const humanClips = humanManifest?.[c.id] ?? null;
-    const repeatStars = runs.map((r) => computeStarRatingForRepeat(c, r));
+    const repeatStars = runs.map((r) => computeStarRatingForRepeat(c, r, root));
     const caseStarSummary = computeCaseStarSummary(repeatStars);
 
     return {
@@ -167,6 +172,7 @@ function buildSuitePayload(root: string, suite: SuiteInput) {
         if (!existsSync(join(root, audioRel))) {
           throw new Error(`Missing checked-in merged audio: ${audioRel}`);
         }
+        const verifiedCutIns = resolveVerifiedPrematureTurns(r, root);
         return {
           id: `${r.caseId}_r${r.repeatIndex}`,
           repeatIndex: r.repeatIndex,
@@ -178,7 +184,7 @@ function buildSuitePayload(root: string, suite: SuiteInput) {
           agentTotalUsd: r.agentCost.totalUsd,
           agentUsdPerMin: r.agentCost.usdPerMinute,
           customerTotalUsd: r.customerCost?.totalUsd ?? null,
-          prematureBargeInCount: r.evaluation.prematureBargeInCount,
+          prematureBargeInCount: verifiedCutIns.size,
           postProcess: r.audioPostProcess
             ? {
                 sampleRateHz: r.audioPostProcess.sampleRateHz,
@@ -199,7 +205,7 @@ function buildSuitePayload(root: string, suite: SuiteInput) {
             assistantText: t.assistantTranscripts.join("\n"),
             firstAudioLatencyMs: t.firstAudioReceiveLatencyMs,
             bargeInStopLatencyMs: t.bargeInStopLatencyMs,
-            prematureBargeIn: t.prematureBargeInDetected,
+            prematureBargeIn: verifiedCutIns.has(t.turnIndex),
           })),
         };
       }),

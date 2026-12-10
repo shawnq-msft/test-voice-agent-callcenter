@@ -2,7 +2,13 @@ import { existsSync, unlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { BYTES_PER_MS, readPcm16FromWav, SimulatedPlaybackQueue, writeStereoTimelineWav } from "../src/audio.js";
+import {
+  BYTES_PER_MS,
+  measureAudiblePrematureCutInByTurn,
+  readPcm16FromWav,
+  SimulatedPlaybackQueue,
+  writeStereoTimelineWav,
+} from "../src/audio.js";
 import {
   computeCallStarRating,
   computeCaseStarSummary,
@@ -328,5 +334,40 @@ describe("0-3 star half-step checkpoint rating & negation-aware guardrails", () 
     expect(formatStarsMarkdown(2.5)).toBe("★★½ (2.5/3)");
     expect(formatStarsMarkdown(3.0)).toBe("★★★ (3.0/3)");
     expect(formatStarsMarkdown(2.0)).toBe("★★☆ (2.0/3)");
+  });
+
+  it("measures physical stereo overlap and ignores silent speculative responses", () => {
+    const wavPath = join(tmpdir(), `vl-cutin-test-${Date.now()}.wav`);
+    try {
+      const sr = 24_000;
+      const tone = (sec: number, freq: number) => {
+        const n = Math.floor(sr * sec);
+        const buf = Buffer.alloc(n * 2);
+        for (let i = 0; i < n; i++) {
+          buf.writeInt16LE(Math.round(Math.sin((2 * Math.PI * freq * i) / sr) * 9000), i * 2);
+        }
+        return buf;
+      };
+      // Turn 1 [0..3000ms]: User talks 0-1s, pauses 1-2s, talks 2-3s. Agent silent (0 overlap).
+      // Turn 2 [4000..7000ms]: User talks 4-7s, Agent cuts in loudly at 5-6s (1.0s overlap!).
+      writeStereoTimelineWav(
+        wavPath,
+        [
+          { channel: "user", startMs: 0, pcm: tone(1.0, 300) },
+          { channel: "user", startMs: 2000, pcm: tone(1.0, 300) },
+          { channel: "user", startMs: 4000, pcm: tone(3.0, 300) },
+          { channel: "agent", startMs: 5000, pcm: tone(1.0, 500) },
+        ],
+        8000,
+      );
+      const cutIns = measureAudiblePrematureCutInByTurn(wavPath, [
+        { turnIndex: 1, userAudioStartOffsetMs: 0, userAudioEndOffsetMs: 3000 },
+        { turnIndex: 2, userAudioStartOffsetMs: 4000, userAudioEndOffsetMs: 7000 },
+      ]);
+      expect(cutIns.has(1)).toBe(false);
+      expect(cutIns.has(2)).toBe(true);
+    } finally {
+      if (existsSync(wavPath)) unlinkSync(wavPath);
+    }
   });
 });

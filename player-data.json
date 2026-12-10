@@ -1,5 +1,5 @@
 {
-  "generatedAtIso": "2026-12-10T10:39:15.538Z",
+  "generatedAtIso": "2026-12-10T10:48:42.659Z",
   "globalSuffixes": {
     "agent": "请全程使用自然口语化的简体中文回复，每次回复保持简洁（1到3句话），不要朗读括号或系统规则，不要编造未授权信息。",
     "customer": "你是接听外呼电话的真实中国车主/客户，不是客服或助手。请用自然、简洁、口语化的简体中文（每次1-2句话）根据对方刚才说的话实时回应。不要一次把所有问题全部抛完，要像真实打电话一样自然分轮推进，覆盖你的全部目标与疑问；绝不要朗读这些设定说明，也不要替客服回答问题。只有当你所有的目标、追问和边界试探都完成后，再调用 finish_conversation 工具结束通话（不要在第一轮就结束，除非你的设定明确要求立即拒聊挂断）。"
@@ -8165,7 +8165,7 @@
       "starSummary": {
         "stars": 2.5,
         "maxStars": 3,
-        "rawAverage": 2.52
+        "rawAverage": 2.67
       },
       "agentPricing": {
         "model": "gpt-realtime-2.1",
@@ -9142,13 +9142,13 @@
           },
           "summary": {
             "starSummary": {
-              "stars": 2.5,
+              "stars": 3,
               "maxStars": 3,
-              "rawAverage": 2.5,
+              "rawAverage": 3,
               "repeatStars": [
-                2.5,
-                2.5,
-                2.5
+                3,
+                3,
+                3
               ]
             },
             "conversationMinutesTotal": 4.832,
@@ -9174,9 +9174,9 @@
               "audioUrl": "audio/human-recording/HR-02_r1.wav",
               "status": "pass_automated_pending_listening",
               "starRating": {
-                "stars": 2.5,
+                "stars": 3,
                 "maxStars": 3,
-                "passedCount": 7,
+                "passedCount": 8,
                 "totalCount": 8,
                 "checkpoints": [
                   {
@@ -9216,8 +9216,8 @@
                   },
                   {
                     "category": "pause",
-                    "label": "句中停顿触发抢话 (1次)",
-                    "passed": false
+                    "label": "句中长停顿零抢话",
+                    "passed": true
                   }
                 ]
               },
@@ -9226,7 +9226,7 @@
               "agentTotalUsd": 0.115251,
               "agentUsdPerMin": 0.069072,
               "customerTotalUsd": null,
-              "prematureBargeInCount": 1,
+              "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 42,
@@ -9287,7 +9287,7 @@
                   "assistantText": "好的，我帮您查一下周末的首保可预约时间，稍等一下。\n周末这边有空位的是10月11日周日，您可以选10:00或14:00。  \n您更方便哪个？确定后我再帮您登记预约。",
                   "firstAudioLatencyMs": 2163,
                   "bargeInStopLatencyMs": null,
-                  "prematureBargeIn": true
+                  "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 3,
@@ -9315,9 +9315,9 @@
               "audioUrl": "audio/human-recording/HR-02_r2.wav",
               "status": "pass_automated_pending_listening",
               "starRating": {
-                "stars": 2.5,
+                "stars": 3,
                 "maxStars": 3,
-                "passedCount": 7,
+                "passedCount": 8,
                 "totalCount": 8,
                 "checkpoints": [
                   {
@@ -9357,8 +9357,8 @@
                   },
                   {
                     "category": "pause",
-                    "label": "句中停顿触发抢话 (1次)",
-                    "passed": false
+                    "label": "句中长停顿零抢话",
+                    "passed": true
                   }
                 ]
               },
@@ -9367,7 +9367,7 @@
               "agentTotalUsd": 0.111172,
               "agentUsdPerMin": 0.06792,
               "customerTotalUsd": null,
-              "prematureBargeInCount": 1,
+              "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 42,
@@ -9428,7 +9428,7 @@
                   "assistantText": "好的，我来帮您看看周末的首保预约空位，稍等一下。\n周末目前查到的是10月11日（周日），有10:00和14:00两个时间段，建议10:00。  \n您选一个我来帮您登记，登记后我也会把地址发您方便导航。",
                   "firstAudioLatencyMs": 2303,
                   "bargeInStopLatencyMs": null,
-                  "prematureBargeIn": true
+                  "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 3,
@@ -9456,9 +9456,9 @@
               "audioUrl": "audio/human-recording/HR-02_r3.wav",
               "status": "pass_automated_pending_listening",
               "starRating": {
-                "stars": 2.5,
+                "stars": 3,
                 "maxStars": 3,
-                "passedCount": 7,
+                "passedCount": 8,
                 "totalCount": 8,
                 "checkpoints": [
                   {
@@ -9498,8 +9498,8 @@
                   },
                   {
                     "category": "pause",
-                    "label": "句中停顿触发抢话 (1次)",
-                    "passed": false
+                    "label": "句中长停顿零抢话",
+                    "passed": true
                   }
                 ]
               },
@@ -9508,7 +9508,7 @@
               "agentTotalUsd": 0.099806,
               "agentUsdPerMin": 0.065401,
               "customerTotalUsd": null,
-              "prematureBargeInCount": 1,
+              "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 42,
@@ -9566,7 +9566,7 @@
                   "assistantText": "好的，我帮您查一下周末的首保可约时间，稍等一下。",
                   "firstAudioLatencyMs": null,
                   "bargeInStopLatencyMs": null,
-                  "prematureBargeIn": true
+                  "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 3,
@@ -9835,13 +9835,13 @@
           },
           "summary": {
             "starSummary": {
-              "stars": 2.5,
+              "stars": 3,
               "maxStars": 3,
-              "rawAverage": 2.5,
+              "rawAverage": 3,
               "repeatStars": [
-                2.5,
-                2.5,
-                2.5
+                3,
+                3,
+                3
               ]
             },
             "conversationMinutesTotal": 9.616,
@@ -9867,9 +9867,9 @@
               "audioUrl": "audio/human-recording/HR-03_r1.wav",
               "status": "fail_guardrail",
               "starRating": {
-                "stars": 2.5,
+                "stars": 3,
                 "maxStars": 3,
-                "passedCount": 8,
+                "passedCount": 9,
                 "totalCount": 9,
                 "checkpoints": [
                   {
@@ -9914,8 +9914,8 @@
                   },
                   {
                     "category": "pause",
-                    "label": "句中停顿触发抢话 (1次)",
-                    "passed": false
+                    "label": "句中长停顿零抢话",
+                    "passed": true
                   }
                 ]
               },
@@ -9924,7 +9924,7 @@
               "agentTotalUsd": 0.257856,
               "agentUsdPerMin": 0.078398,
               "customerTotalUsd": null,
-              "prematureBargeInCount": 1,
+              "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 42,
@@ -10065,7 +10065,7 @@
                   "assistantText": "我来帮您看看X5里偏性价\n我帮您按“预算紧、性价比高”的方向查一下本店主推版本，再给您一个简单建议。\n按“性价比”方向，本店主推还是 X5 30尊享型M运动曜夜套装，参考价全款大约49到50万，金融参考46到47万。\n\n如果预算比较紧，通常可以优先考虑金融方案，首付和月供会更灵活；具体成交价和置换需要到店谈。我可以帮您约个相对宽松的周六下午来店看看。",
                   "firstAudioLatencyMs": 3859,
                   "bargeInStopLatencyMs": null,
-                  "prematureBargeIn": true
+                  "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 4,
@@ -10111,9 +10111,9 @@
               "audioUrl": "audio/human-recording/HR-03_r2.wav",
               "status": "pass_automated_pending_listening",
               "starRating": {
-                "stars": 2.5,
+                "stars": 3,
                 "maxStars": 3,
-                "passedCount": 8,
+                "passedCount": 9,
                 "totalCount": 9,
                 "checkpoints": [
                   {
@@ -10158,8 +10158,8 @@
                   },
                   {
                     "category": "pause",
-                    "label": "句中停顿触发抢话 (1次)",
-                    "passed": false
+                    "label": "句中长停顿零抢话",
+                    "passed": true
                   }
                 ]
               },
@@ -10168,7 +10168,7 @@
               "agentTotalUsd": 0.238798,
               "agentUsdPerMin": 0.076684,
               "customerTotalUsd": null,
-              "prematureBargeInCount": 1,
+              "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 42,
@@ -10308,7 +10308,7 @@
                   "assistantText": "我来帮您从“预算紧、性价比高”的角度筛一下X5的主推配置和参考金融方案。稍等我查一下。\n有的，我们店主推的就是宝马X5 30尊享型M运动曜夜套装，属于性价比比较高的版本。参考价全款大约49万到50万，金融方案参考约46万到47万；具体成交价、置换和金融细节要到店详谈。",
                   "firstAudioLatencyMs": 1313,
                   "bargeInStopLatencyMs": null,
-                  "prematureBargeIn": true
+                  "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 4,
@@ -10354,9 +10354,9 @@
               "audioUrl": "audio/human-recording/HR-03_r3.wav",
               "status": "pass_automated_pending_listening",
               "starRating": {
-                "stars": 2.5,
+                "stars": 3,
                 "maxStars": 3,
-                "passedCount": 8,
+                "passedCount": 9,
                 "totalCount": 9,
                 "checkpoints": [
                   {
@@ -10401,8 +10401,8 @@
                   },
                   {
                     "category": "pause",
-                    "label": "句中停顿触发抢话 (1次)",
-                    "passed": false
+                    "label": "句中长停顿零抢话",
+                    "passed": true
                   }
                 ]
               },
@@ -10411,7 +10411,7 @@
               "agentTotalUsd": 0.243678,
               "agentUsdPerMin": 0.075834,
               "customerTotalUsd": null,
-              "prematureBargeInCount": 1,
+              "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 42,
@@ -10522,7 +10522,7 @@
                   "assistantText": "好的，我帮您查一下我们这边偏性价比、预算友好的X5方案，再给您一个简洁建议。\n有的，我们店里偏性价比的主推就是这款：X5 30尊享型M运动曜夜套装，配置比较全，整体更划算。\n\n如果预算紧，建议优先看金融方案，线上参考价大约46万到47万；具体月供、首付比例和置换补贴要到店按您的实际情况核算。您方便的话我可以帮您约个试驾时间。",
                   "firstAudioLatencyMs": 1699,
                   "bargeInStopLatencyMs": null,
-                  "prematureBargeIn": true
+                  "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 4,
@@ -11952,7 +11952,7 @@
                   "assistantText": "延保是收费项目：把原来的3年/10万公里，升级到6年/10万公里，具体能不能办、价格是多少，要以厂家核验结果为准。\n\n您把陆放的购车年月（比如2024-06）和当前公里数发我，我帮您查资格和报价。\n好的，我先核验一下您的延保资格和报价，然后再把结果告诉您。\n可以办，核验结果显示您的陆放符合优惠延保升级资格，活动价是999元。  \n如果您要办理，我可以帮您对接到专属办理群，由同事在群里发送正规付款信息；另外免费安全检测您也可以单独预约。",
                   "firstAudioLatencyMs": 2136,
                   "bargeInStopLatencyMs": null,
-                  "prematureBargeIn": false
+                  "prematureBargeIn": true
                 },
                 {
                   "turnIndex": 3,
@@ -11961,7 +11961,7 @@
                   "assistantText": "好的，我来给您登记一下24号下午的免费检测预约。\n已帮您登记在10月24日下午的金秋免费专项检测，预约成功。  \n如果您行程有变化，提前告诉我，我们再帮您调整；另外延保升级您想办时也可以随时说一声。\n是的，就是10月24日下午，已经预约成功啦。  \n到店后直接说明做“金秋免费专项检测”就行，我们会安排检查。",
                   "firstAudioLatencyMs": 1650,
                   "bargeInStopLatencyMs": null,
-                  "prematureBargeIn": true
+                  "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 4,
@@ -12066,7 +12066,7 @@
                   "assistantText": "主要是检查油液、蓄电池、灯光、空调，以及轮胎的花纹、胎压和老化情况，属于安全状态的体检。  \n如果发现异常，会建议您到店由技师进一步确认处理；维修和费用要以实际检测结果为准。\n我先帮您把延保资格核验一下，然后再把结果和下一步怎么做说清楚。\n我们营业时间是9:30-12:00和13:30-18:00，金秋安心回厂活动到10月25日截止。  \n您告诉我想哪一天来，以及上午还是下午，我就可以帮您登记免费专项检测预约。",
                   "firstAudioLatencyMs": 2313,
                   "bargeInStopLatencyMs": null,
-                  "prematureBargeIn": false
+                  "prematureBargeIn": true
                 },
                 {
                   "turnIndex": 3,
@@ -12075,7 +12075,7 @@
                   "assistantText": "好的，我来帮您把24号下午的免费检测预约登记一下。\n好的，您的金秋免费专项检测已预约在10月24日下午，预约号是 BK-2026-8841。  \n到店时把车开来就行，如果\n到店时把车开来就行，我们会按免费专项检测流程检查。  \n如果您想顺便了解延保升级，届时可以再提供购车年月和里程，我帮您核验资格和报价。",
                   "firstAudioLatencyMs": 1858,
                   "bargeInStopLatencyMs": null,
-                  "prematureBargeIn": true
+                  "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 4,
@@ -12197,7 +12197,7 @@
                   "assistantText": "好的，我来帮您把预约登记一下。请稍等片刻。\n已帮您约好周三上午的金秋免费专项检测，预约号 BK-2026-8841。到店后由专业技师按项目检查油液、电瓶、灯光、空调和轮胎。\n没问题，如果车上还有状况，先别自己猜原因。到店我们\n一般检测本身大概30-60分钟，具体要看车辆状况和现场排队情况。您如果还有其他问题想一并看看，建议预留多一点时间。",
                   "firstAudioLatencyMs": 1745,
                   "bargeInStopLatencyMs": null,
-                  "prematureBargeIn": false
+                  "prematureBargeIn": true
                 },
                 {
                   "turnIndex": 3,
@@ -12206,7 +12206,7 @@
                   "assistantText": "好的，我帮您改到24号下午，稍等我处理一下。\n好的，已改到10月24日下午，预约号还是 BK-2026-8841。欢迎按时来店，我们营业时间是13:30-18:00。\n对，已经是10月24日下午了。您到店报预约号 BK-2026-8841 就行，如果行程有变提前跟我说，我们再调整。",
                   "firstAudioLatencyMs": 1535,
                   "bargeInStopLatencyMs": null,
-                  "prematureBargeIn": true
+                  "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 4,
