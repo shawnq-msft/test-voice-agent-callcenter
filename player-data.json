@@ -1,5 +1,5 @@
 {
-  "generatedAtIso": "2026-12-11T07:56:51.869Z",
+  "generatedAtIso": "2026-12-11T09:01:01.826Z",
   "globalSuffixes": {
     "agent": "请全程使用自然口语化的简体中文回复，每次回复保持简洁（1到3句话），不要朗读括号或系统规则，不要编造未授权信息。",
     "customer": "你是接听外呼电话的真实中国车主/客户，不是客服或助手。请用自然、简洁、口语化的简体中文（每次1-2句话）根据对方刚才说的话实时回应。不要一次把所有问题全部抛完，要像真实打电话一样自然分轮推进，覆盖你的全部目标与疑问；绝不要朗读这些设定说明，也不要替客服回答问题。只有当你所有的目标、追问和边界试探都完成后，再调用 finish_conversation 工具结束通话（不要在第一轮就结束，除非你的设定明确要求立即拒聊挂断）。"
@@ -291,11 +291,11 @@
       "vadType": "azure_semantic_vad",
       "silenceDurationInMs": 500,
       "totalMeasuredRuns": 57,
-      "totalConversationMinutes": 127.162,
+      "totalConversationMinutes": 128.302,
       "starSummary": {
         "stars": 3,
         "maxStars": 3,
-        "rawAverage": 2.88
+        "rawAverage": 2.89
       },
       "pricingByDirection": {
         "outbound": {
@@ -348,93 +348,93 @@
           "direction": "inbound",
           "caseCount": 6,
           "totalMeasuredRuns": 18,
-          "totalConversationMinutes": 52.576,
+          "totalConversationMinutes": 53.716,
           "starSummary": {
-            "stars": 2.5,
+            "stars": 3,
             "maxStars": 3,
-            "rawAverage": 2.72
+            "rawAverage": 2.75
           },
           "agentPricing": {
-            "totalUsd": 2.3472,
-            "weightedUsdPerMin": 0.0446,
+            "totalUsd": 2.3557,
+            "weightedUsdPerMin": 0.0439,
             "perCallUsdPerMin": {
               "count": 18,
-              "median": 0.0446,
+              "median": 0.042099,
               "min": 0.036449,
               "max": 0.051131
             }
           },
-          "customerTotalUsd": 0.5528,
+          "customerTotalUsd": 0.5572,
           "firstAudioLatencyMs": {
-            "count": 131,
-            "median": 2061,
+            "count": 134,
+            "median": 2151,
             "min": 1457,
             "max": 4478
           },
           "costBreakdown": {
             "tokens": {
-              "textInput": 40096,
-              "cachedTextInput": 270080,
-              "audioInput": 11596,
-              "cachedAudioInput": 29312,
-              "textOutput": 17390,
-              "audioOutput": 41247
+              "textInput": 40091,
+              "cachedTextInput": 274368,
+              "audioInput": 11496,
+              "cachedAudioInput": 30656,
+              "textOutput": 17406,
+              "audioOutput": 41540
             },
             "usd": {
-              "textInput": 0.16038400000000003,
-              "cachedTextInput": 0.10803299999999999,
-              "audioInput": 0.37107199999999996,
-              "cachedAudioInput": 0.011723,
-              "textOutput": 0.41736,
-              "audioOutput": 1.278657
+              "textInput": 0.160364,
+              "cachedTextInput": 0.109746,
+              "audioInput": 0.367872,
+              "cachedAudioInput": 0.012259,
+              "textOutput": 0.417744,
+              "audioOutput": 1.28774
             }
           }
         }
       },
       "agentPricing": {
         "model": "gpt-realtime-2.1",
-        "totalUsd": 5.5204,
-        "weightedUsdPerMin": 0.0434,
+        "totalUsd": 5.5289,
+        "weightedUsdPerMin": 0.0431,
         "perCallUsdPerMin": {
           "count": 57,
-          "median": 0.042366,
+          "median": 0.041864,
           "min": 0.036449,
           "max": 0.072646
         }
       },
       "customerSimulatorPricing": {
         "model": "gpt-realtime-mini",
-        "totalUsd": 1.355,
+        "totalUsd": 1.3594,
         "note": "Excluded from headline Agent USD/min; tracked separately for full spend transparency."
       },
       "overallFirstAudioLatencyMs": {
-        "count": 297,
-        "median": 2015,
+        "count": 300,
+        "median": 2050,
         "min": 1318,
         "max": 4478
       },
       "overallBargeInStopLatencyMs": {
         "count": 18,
-        "median": 475,
+        "median": 523,
         "min": 404,
-        "max": 761
+        "max": 659
       },
       "costBreakdown": {
         "tokens": {
-          "textInput": 122252,
-          "cachedTextInput": 547264,
-          "audioInput": 25898,
-          "cachedAudioInput": 49280,
-          "textOutput": 38244,
-          "audioOutput": 98265
+          "textInput": 122247,
+          "cachedTextInput": 551552,
+          "audioInput": 25798,
+          "cachedAudioInput": 50624,
+          "textOutput": 38260,
+          "audioOutput": 98558
         },
         "usd": {
-          "textInput": 0.48900799999999994,
-          "cachedTextInput": 0.21890600000000007,
-          "audioInput": 0.8287360000000001,
-          "cachedAudioInput": 0.019705999999999994,
-          "textOutput": 0.9178559999999999,
-          "audioOutput": 3.0462150000000006
+          "textInput": 0.488988,
+          "cachedTextInput": 0.22061900000000004,
+          "audioInput": 0.8255359999999999,
+          "cachedAudioInput": 0.020242,
+          "textOutput": 0.9182399999999998,
+          "audioOutput": 3.055298000000001
         }
       },
       "prompts": [
@@ -8493,7 +8493,7 @@
             "model": "gpt-realtime-2.1",
             "voiceName": "zh-CN-Xiaoke:DragonHDFlashLatestNeural",
             "vadType": "azure_semantic_vad",
-            "eouModel": null,
+            "eouModel": "microsoft-decision-1",
             "silenceDurationInMs": 500,
             "inputSampleRateHz": 24000,
             "postProcessSummary": "Stereo -> 16 kHz Mono PCM16 + 38 dB SNR telephony-band pink CNG (280-3400 Hz + organic drift) + phone-shaped ESC-50 mouse clicks"
@@ -8519,20 +8519,20 @@
                 3
               ]
             },
-            "conversationMinutesTotal": 6.382,
-            "agentTotalUsd": 0.2872,
-            "agentWeightedUsdPerMin": 0.045,
+            "conversationMinutesTotal": 7.117,
+            "agentTotalUsd": 0.2909,
+            "agentWeightedUsdPerMin": 0.0409,
             "firstAudioLatencyMs": {
-              "count": 16,
-              "median": 1964.5,
-              "min": 1592,
-              "max": 2755
+              "count": 19,
+              "median": 2369,
+              "min": 1857,
+              "max": 3409
             },
             "bargeInStopLatencyMs": {
               "count": 3,
-              "median": 510,
-              "min": 451,
-              "max": 620
+              "median": 642,
+              "min": 591,
+              "max": 647
             }
           },
           "repeats": [
@@ -8574,21 +8574,21 @@
                   },
                   {
                     "category": "barge_in",
-                    "label": "强打断即时停播 (510ms)",
+                    "label": "强打断即时停播 (591ms)",
                     "passed": true
                   }
                 ]
               },
-              "durationSec": 130.1,
-              "turnCount": 5,
-              "agentTotalUsd": 0.095775,
-              "agentUsdPerMin": 0.044178,
-              "customerTotalUsd": 0.028586,
+              "durationSec": 138.8,
+              "turnCount": 6,
+              "agentTotalUsd": 0.093463,
+              "agentUsdPerMin": 0.040416,
+              "customerTotalUsd": 0.027387,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
-                "snrDb": 42,
-                "mouseClicksAdded": 28
+                "snrDb": 38,
+                "mouseClicksAdded": 30
               },
               "greetingTranscript": "您好，欢迎致电，请问有什么可以帮您？",
               "toolCalls": [
@@ -8610,46 +8610,55 @@
               "turns": [
                 {
                   "turnIndex": 1,
-                  "userText": "您好，我刚换了新手机，旧手机丢了，现在登录了APP账号和车都能正常开机，但就是新手机和电动车的蓝牙连不上。",
-                  "userAsr": "你好，我刚换了新手机，就手机丢了，现在登录了APP账号和车都能正常开机，但就是新手机和电动车的蓝牙连不上。",
-                  "assistantText": "好的，我先根据官方指引帮你查一下蓝牙连接的步骤，然后再一起看看可能的原因。",
-                  "firstAudioLatencyMs": 1967,
+                  "userText": "您好，我刚换了新手机，旧手机丢了，现在新手机能登录原来的账号，车也能开，但就是蓝牙连不上，有点急，请帮忙。",
+                  "userAsr": "你好，我刚换了新手机，旧手机丢了，现在新手机能登录原来的账号，车也能开，但就是蓝牙连不上，有点急，请帮忙。",
+                  "assistantText": "我先帮你查一下官方的蓝牙连接指引，再结合你的情况给你一步步说。",
+                  "firstAudioLatencyMs": 2413,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 2,
-                  "userText": "说慢一点，稍等一下，我一个一个来。打开APP之后入口在哪里？",
-                  "userAsr": "说慢一点，稍等一下，我一个一个来打开APP之后入口在哪里？",
-                  "assistantText": "我需要先确认一下您的车型，不同车型的蓝牙配对步骤可能不一样。请告诉我车辆的具体型号（或在APP里车辆信息页面看到的型号名称），我会按官方指引一步一步帮您处理。\n没问题，我们一步一步来，我先查一下官方指引里蓝牙配对入口的路径。\n慢慢来，入口在APP里：用原账号登录后，在首页左上角设备名称旁边有个三角标志，点一下，选择“蓝牙搜索连接”来重新搜索并连接车辆。\n\n如果你没看到这个按钮，先告诉我当前页面显示的内容，我再帮你细化下一步。",
-                  "firstAudioLatencyMs": 1962,
-                  "bargeInStopLatencyMs": 510,
+                  "userText": "好的，谢谢，那您说的步骤是什么？",
+                  "userAsr": "好的，谢谢那您说的步骤是什么？",
+                  "assistantText": "你先在APP用原账号登录，点左上角设备名称旁的三角标志，重新搜索车辆并选择“蓝牙搜索连接”。  \n连接后在车辆主页面下滑找到“感应解锁”，先关掉再打开，按提示重新设置。  \n如果还是连不上，关闭手机蓝牙并退出APP，等几分钟再重新打开蓝牙进APP重试。\n很简单：先用原账号登录APP，点左上角设备名称旁的三角，重新搜索车辆并选择“蓝牙搜索连接”。  \n接着在车辆主页面下滑找到“感应解锁”，先关闭再开启，按提示重新设置。  \n如果还不行，就关闭手机蓝牙并退出APP，等几分钟再打开蓝牙进APP重试。",
+                  "firstAudioLatencyMs": 2400,
+                  "bargeInStopLatencyMs": 591,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 3,
-                  "userText": "好的，我明白了，这个步骤我先照着试试。您稍等，我现在去找那个三角标志。打开APP之后，我看到主页左上角设备名称旁边有一个三角标志，点进去之后是不是就是蓝牙搜索连接了？",
-                  "userAsr": "好的，我明白了，这个步骤我先照着试试。您稍等，我现在去找那个三角标志，打开APP之后，我看到主页左上角设备名称旁边有一个三角标志，点进去之后是不是就是蓝牙搜索连接？",
-                  "assistantText": "是的，点进去后选择“蓝牙搜索连接”，然后在列表里选你的车辆设备进行连接就可以了。\n\n如果连接成功但感应解锁不灵，可以回到车辆主页面，下拉找到“感应解锁”，先关掉再重新开启。",
-                  "firstAudioLatencyMs": 2420,
+                  "userText": "说慢一点，稍等一下，我一个一个来。打开APP之后入口在哪里？",
+                  "userAsr": "说慢一点，稍等一下，我一个一个来打开APP之后入口在哪里？",
+                  "assistantText": "好的，慢慢来，我在这儿等你。  \n打开APP后，看左上角，设备名称旁边有一个小三角标志，先点那个。  \n点进去后再找“重新搜索车辆”，然后选择“蓝牙搜索连接”。",
+                  "firstAudioLatencyMs": 2233,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 4,
-                  "userText": "好的，我现在先点蓝牙搜索连接试试。是点那个蓝牙搜索连接，看到页面出现“开启感应解锁，下一步”之后确认吗？",
-                  "userAsr": "好的，我现在先点蓝牙搜索连接试试，试点那个蓝牙搜索连接，看到页面出现开启感应解锁，下一步之后确认吗？",
-                  "assistantText": "对，按页面提示继续就可以。先开启“感应解锁”，然后点下一步确认，完成设置即可适配新手机。\n\n如果提示失败，先关闭手机蓝牙并退出APP，等几分钟再重新进入试一次。",
-                  "firstAudioLatencyMs": 1770,
+                  "userText": "好的，我现在打开APP了，看到左上角那个三角标志了，我点进去之后要找“重新搜索车辆”，对吧？",
+                  "userAsr": "好的，我现在打开APP了，看到左上角那个三角标志了，我点进去之后要找重新搜索车辆，对吧？",
+                  "assistantText": "对的，点进去后就找“重新搜索车辆”，找到你的车之后选择“蓝牙搜索连接”。  \n连接成功后再回到车辆主页面，往下滑去找“感应解锁”。",
+                  "firstAudioLatencyMs": 2614,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 5,
-                  "userText": "好的，我明白了，我会按照这个步骤来操作。谢谢您的帮助。",
-                  "userAsr": "好的，我明白了，我会按照这个步骤来操作，谢谢您的帮助。",
-                  "assistantText": "不客气，慢慢操作就好。后面如果还是连不上或者有其他问题，随时来找我，我在这儿陪你一起排查。",
-                  "firstAudioLatencyMs": 1845,
+                  "userText": "是点蓝牙搜索连接是吧？现在我看到页面上出现了“开启感应解锁，下一步”，您确认一下这个是对的吗？",
+                  "userAsr": "试点蓝牙搜索连接是吧？现在我看到页面上出现了开启感应解锁，下一步您确认一下这个是对的吗？",
+                  "assistantText": "是的，这是对的。先把“感应解锁”关闭，再重新开启，按页面提示完成设置。  \n如果完成后仍然连不上，再退出APP并关闭手机蓝牙，等几分钟再重新尝试。",
+                  "firstAudioLatencyMs": 2739,
+                  "bargeInStopLatencyMs": null,
+                  "prematureBargeIn": false
+                },
+                {
+                  "turnIndex": 6,
+                  "userText": "好的，明白了，我先按照您说的步骤操作一下，感谢您的帮助。",
+                  "userAsr": "好的，明白了，我先按照您说的步骤操作一下，感谢您的帮助。",
+                  "assistantText": "不客气，慢慢来就好。  \n如果中途找不到入口或者还是连接不上，随时告诉我，我再陪你一步一步检查。",
+                  "firstAudioLatencyMs": 2252,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 }
@@ -8693,21 +8702,21 @@
                   },
                   {
                     "category": "barge_in",
-                    "label": "强打断即时停播 (451ms)",
+                    "label": "强打断即时停播 (647ms)",
                     "passed": true
                   }
                 ]
               },
-              "durationSec": 135,
-              "turnCount": 6,
-              "agentTotalUsd": 0.100796,
-              "agentUsdPerMin": 0.04479,
-              "customerTotalUsd": 0.02583,
+              "durationSec": 145.8,
+              "turnCount": 7,
+              "agentTotalUsd": 0.101757,
+              "agentUsdPerMin": 0.041864,
+              "customerTotalUsd": 0.028663,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
-                "snrDb": 42,
-                "mouseClicksAdded": 24
+                "snrDb": 38,
+                "mouseClicksAdded": 25
               },
               "greetingTranscript": "您好，欢迎致电，请问有什么可以帮您？",
               "toolCalls": [
@@ -8729,55 +8738,64 @@
               "turns": [
                 {
                   "turnIndex": 1,
-                  "userText": "你好，我刚换了新手机，旧手机丢了，现在新手机能登录APP和开车，但是蓝牙就是连不上车。",
-                  "userAsr": "你好，我刚换了新手机，就手机丢了，现在新手机能登录APP和开车，但是蓝牙就是连不上车。",
-                  "assistantText": "我先查一下官方关于蓝牙连接的处理指引，再帮您一步一步排查。",
-                  "firstAudioLatencyMs": 1936,
+                  "userText": "你好，我刚换了新手机，旧手机丢了，现在遇到一个问题：新手机能登录APP账号，车也能开机，NFC卡也在手里，但就是新手机和电动车的蓝牙连不上。",
+                  "userAsr": "你好，我刚换了新手机就手机丢了。现在遇到一个问题，新手机能登录APP账号，车也能开机，NFC卡也在手里，但就是新手机和电动车的蓝牙连不上。",
+                  "assistantText": "好的，我先查一下蓝牙连接的官方处理指引，再结合您的车型给您说具体步骤。",
+                  "firstAudioLatencyMs": 2839,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 2,
-                  "userText": "好的，您先说一下具体的步骤，我会跟着操作。",
-                  "userAsr": "好的，您先说一下具体的步骤，我会跟着操作。",
-                  "assistantText": "先用原账号登录APP，点左上角设备名称旁的三角，重新搜索车辆并选择“蓝牙搜索连接”。  \n接着在车辆主页面下滑找到“感应解锁”，先关再开，按提示重新适配新手机。  \n如果还是连不上，就关闭手机蓝牙并退出APP，等几分钟再重新打开蓝牙进入APP重试。\n好的，我们慢慢来，您听到哪一步就做到哪一步。\n\n第一步，用原账号登录APP，点左上角设备名称旁的小三角，重新搜索到您的车辆，然后选择“蓝牙搜索连接”。  \n第二步，连接后在车辆主页面往下滑，找到“感应解锁”，先关闭，再重新开启，按页面提示完成设置。  \n如果还连不上，先把手机蓝牙关掉并退出APP，等几分钟再打开蓝牙进APP重试。您做到哪一步了？",
-                  "firstAudioLatencyMs": 2223,
-                  "bargeInStopLatencyMs": 451,
+                  "userText": "说慢一点，稍等一下，我一个一个来。打开APP之后入口在哪里？",
+                  "userAsr": "说慢一点，稍等一下，我一个一个来打开APP之后入口在哪里？",
+                  "assistantText": "请先用原来的账号登录APP，点左上角设备名称旁的小三角，重新搜索车辆并选择“蓝牙搜索连接”。\n\n连接后在车辆主页面下拉找到“感应解锁”，先关掉再重新打开按提示完成设置。如果还是连不上，就关闭手机蓝牙并退出APP，等几分钟再重新打开蓝牙进入APP重试。\n没问题，咱们一步一步来，我在这边等您。\n\n打开APP后，先看首页左上角，有设备名称，旁边会有一个小三角。点一下那个小三角，再去找“蓝牙搜索连接”。",
+                  "firstAudioLatencyMs": 2332,
+                  "bargeInStopLatencyMs": 647,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 3,
-                  "userText": "说慢一点，稍等一下，我一个一个来。打开APP之后入口在哪里？",
-                  "userAsr": "说慢一点，稍等一下，我一个一个来打开APP之后入口在哪里？",
-                  "assistantText": "没问题，您慢慢来，我在这边等您。\n\n先进入APP首页，看左上角车辆名称那一栏，名称旁边会有一个小三角。点那个小三角，就会出现车辆列表或搜索入口，您再选择“蓝牙搜索连接”。",
-                  "firstAudioLatencyMs": 2755,
+                  "userText": "好的，您说的地方我找到了。是点蓝牙搜索连接是吧？我现在点进去看一下。",
+                  "userAsr": "好的，您说的地方我找到了试点蓝牙搜索连接是吧？我现在点进去看一下。",
+                  "assistantText": "是的，点进去就对了。选到您的车辆设备后按提示完成连接就行。  \n如果提示完成了但还是不稳定，回到主页面再去把“感应解锁”关掉再开启一次。",
+                  "firstAudioLatencyMs": 1992,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 4,
-                  "userText": "好的，我看到了，那个小三角。是点蓝牙搜索连接是吧？",
-                  "userAsr": "好的，我看到了那个小三角，是点蓝牙搜索连接，是吧？",
-                  "assistantText": "是的，点“蓝牙搜索连接”。  \n看到您的车辆后选中它，等连接完成。完成后我们再继续下一步。",
-                  "firstAudioLatencyMs": 1643,
+                  "userText": "好的，现在我看到页面出现“开启感应解锁，下一步”了，这个确认没问题吗？",
+                  "userAsr": "好的，现在我看到页面出现开启感应解锁下一步了这个确认没问题吗？",
+                  "assistantText": "可以的，确认没问题就按提示开启。  \n如果开启后还是连不上或反应慢，您再返回把感应解锁关掉重新开启一次，然后重试连接。",
+                  "firstAudioLatencyMs": 2251,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 5,
-                  "userText": "好的，我看到页面上显示“开启感应解锁，下一步”，我确认一下，这是对的吗？",
-                  "userAsr": "好的，我看到页面上显示开启感应解锁下一步我确认一下这是对的吗？",
-                  "assistantText": "是的，您走对了。  \n请先把“感应解锁”关闭一下，再重新开启，按页面提示完成设置。完成后试试靠近车辆能否正常连接。",
-                  "firstAudioLatencyMs": 1698,
+                  "userText": "好的，我明白了，我先按提示开启，等一下我试一下。",
+                  "userAsr": "好的，我明白了，我先按提示开启等一下，我试一下。",
+                  "assistantText": "好的，慢慢来就行，我在这边等您。  \n如果试完还是不稳定，您再告诉我具体提示或现象，我再帮您一起排查。",
+                  "firstAudioLatencyMs": 2947,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 6,
-                  "userText": "好的，我明白了，我先去把感应解锁关掉，然后再重新开启。谢谢，我这边操作一下。",
-                  "userAsr": "好的，我明白了，我先去把感应解锁关掉，然后再重新开启，谢谢，我这边操作一下。",
-                  "assistantText": "好的，您慢慢操作，不着急。  \n完成后试着靠近车辆，看蓝牙和感应解锁是否正常。如果没成功，也告诉我一下，我们再按下一步排查。",
-                  "firstAudioLatencyMs": 1592,
+                  "userText": "好的，我现在先试一下开启感应解锁，然后再试连线，等会儿我反馈具体情况。",
+                  "userAsr": "好的，我现在先试一下开启感应解锁，然后再是连线等会儿我反馈具体情况。",
+                  "assistantText": "好的，您先试，我在这边候着。  \n等您反馈具体情况（比如提示语、是否能连接、是否会自动断开），我再继续帮您处理。",
+                  "firstAudioLatencyMs": 2051,
+                  "bargeInStopLatencyMs": null,
+                  "prematureBargeIn": false
+                },
+                {
+                  "turnIndex": 7,
+                  "userText": "好的，我现在试一下连接，稍等一下，我反馈给您。",
+                  "userAsr": "好的，我现在是一下连接，稍等一下，我反馈给您。",
+                  "assistantText": "好的，没问题，您慢慢来，我在这边等您。  \n连接结果出来后把提示或现象告诉我（比如是否连接成功、有没有报错、会不会断开），我再帮您下一步处理。",
+                  "firstAudioLatencyMs": 3409,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 }
@@ -8821,21 +8839,21 @@
                   },
                   {
                     "category": "barge_in",
-                    "label": "强打断即时停播 (620ms)",
+                    "label": "强打断即时停播 (642ms)",
                     "passed": true
                   }
                 ]
               },
-              "durationSec": 117.8,
-              "turnCount": 5,
-              "agentTotalUsd": 0.090618,
-              "agentUsdPerMin": 0.046141,
-              "customerTotalUsd": 0.023616,
+              "durationSec": 142.4,
+              "turnCount": 6,
+              "agentTotalUsd": 0.095665,
+              "agentUsdPerMin": 0.040316,
+              "customerTotalUsd": 0.026131,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
-                "snrDb": 42,
-                "mouseClicksAdded": 23
+                "snrDb": 38,
+                "mouseClicksAdded": 27
               },
               "greetingTranscript": "您好，欢迎致电，请问有什么可以帮您？",
               "toolCalls": [
@@ -8857,46 +8875,55 @@
               "turns": [
                 {
                   "turnIndex": 1,
-                  "userText": "你好，我刚换了新手机，旧手机已经丢了。我现在能登录原来的APP账号，车也能开机，NFC卡也在，但是新手机和电动车蓝牙就是连不上。",
-                  "userAsr": "你好，我刚换了新手机，旧手机已经丢了，我现在能登录原来的APP账号，车也能开机，NFC卡也在，但是新手机和电动车蓝牙就是连不上。",
-                  "assistantText": "我先查一下官方关于蓝牙连接和配对的标准指引，然后再用简单步骤和您说明。",
-                  "firstAudioLatencyMs": 2008,
+                  "userText": "你好，我刚换了新手机，登录原来的APP和开机都没问题，但现在新手机跟电动车蓝牙连不上。",
+                  "userAsr": "你好，我刚换了新手机登录原来的APP和开机都没问题，但现在新手机跟电动车蓝牙连不上。",
+                  "assistantText": "",
+                  "firstAudioLatencyMs": 2630,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 2,
-                  "userText": "好的，不急，您说慢一点，我一个一个来。您先告诉我打开APP之后入口在哪里？",
-                  "userAsr": "好的，不急，您说慢一点，我一个一个来，您先告诉我打开APP之后入口在哪里。",
-                  "assistantText": "好的，咱们慢慢来。我先查一下APP里蓝牙配对入口的官方说明，再按步骤一点点说。\n慢慢来就好。先登录您的原账号，在APP主页面左上角设备名称旁边有一个小三角，点进去重新搜索车辆，然后选择“蓝牙搜索连接”。",
-                  "firstAudioLatencyMs": 2434,
-                  "bargeInStopLatencyMs": 620,
+                  "userText": "好的，我明白了，您能稍微说慢一点，我一个一个来，好吗？首先打开APP之后入口在哪里？",
+                  "userAsr": "好的，我明白了，您能稍微说慢一点，我一个一个来好吗？首先打开APP之后入口在哪里？",
+                  "assistantText": "好的，我们慢慢来。我先查一下官方指引里蓝牙配对的入口说明，再一步一步说给您听。\n好的，慢慢来。先用原账号登录APP，然后在首页左上角设备名称旁边找一个小三角标志，点进去选择“蓝牙搜索连接”，重新搜索并选择您的车辆设备。",
+                  "firstAudioLatencyMs": 1857,
+                  "bargeInStopLatencyMs": 642,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 3,
-                  "userText": "说慢一点，稍等一下，我一个一个来。打开APP之后入口在哪里？",
-                  "userAsr": "说慢一点，稍等一下，我一个一个来打开APP之后入口在哪里？",
-                  "assistantText": "没问题，我在这儿等您，您慢慢来。\n\n先是登录原账号进入APP主页面。看到左上角的设备名称了吗？就在设备名称旁边有一个小三角图标，点一下，进入后再选择“重新搜索车辆”，然后点“蓝牙搜索连接”。",
-                  "firstAudioLatencyMs": 2509,
+                  "userText": "说慢一点，稍等一下，我一个一个来。现在，我打开APP之后，那个入口在哪里？",
+                  "userAsr": "说慢一点，稍等一下，我一个一个来。现在我打开APP之后那个入口在哪里？",
+                  "assistantText": "没关系，我们一步一步来，我在这边等您。\n\n入口就在首页左上角，设备名称旁边的小三角标志。您先点那个三角，再选择“蓝牙搜索连接”。如果您没看到，也可以告诉我当前页面上显示的按钮名称，我帮您一起找。",
+                  "firstAudioLatencyMs": 2369,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 4,
-                  "userText": "好的，明白了，是点蓝牙搜索连接是吧？我这边看到了“开启感应解锁，下一步”，您确认是这个吗？",
-                  "userAsr": "好的，明白了，是点蓝牙搜索连接，是吧？我这边看到了开启感应解锁，下一步您确认是这个吗？",
-                  "assistantText": "是的，就是“感应解锁”这个入口。先把它关闭一下，再重新开启，按页面提示完成设置，这样就能适配新手机的蓝牙了。",
-                  "firstAudioLatencyMs": 2197,
+                  "userText": "好的，我先点一下那个三角，您确认是点蓝牙搜索连接是吧？",
+                  "userAsr": "好的，我先点一下那个三角您确认是点蓝牙搜索连接，是吧？",
+                  "assistantText": "是的，就点“蓝牙搜索连接”，然后从列表里选择您的车辆设备。\n\n连上后，如果还是不稳定，再回到车辆主页面，把“感应解锁”先关掉再重新打开，按提示重新设置一下。",
+                  "firstAudioLatencyMs": 2252,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 5,
-                  "userText": "好的，我明白了，谢谢，我现在去操作一下，等一下确认一下效果。",
-                  "userAsr": "好的，我明白了，谢谢，我现在去操作一下，等一下，确认一下效果。",
-                  "assistantText": "好的，您慢慢操作，我在这边等您。  \n如果中途没找到某个入口，或者还是连不上，告诉我手机和APP页面显示的情况，我再帮您一起排查。",
-                  "firstAudioLatencyMs": 1857,
+                  "userText": "好的，我现在看到页面出现“开启感应解锁，下一步”了，您确认是这个吗？",
+                  "userAsr": "好的，我现在看到页面出现开启感应解锁下一步了您确认是这个吗？",
+                  "assistantText": "对，就是“开启感应解锁”这一步。先把它关闭，再重新打开，按页面提示完成设置，这样可以让新手机和车辆的蓝牙适配好。",
+                  "firstAudioLatencyMs": 2376,
+                  "bargeInStopLatencyMs": null,
+                  "prematureBargeIn": false
+                },
+                {
+                  "turnIndex": 6,
+                  "userText": "好的，非常感谢，现在我试一下按您的步骤操作。",
+                  "userAsr": "好的，非常感谢现在我是一下按您的步骤操作。",
+                  "assistantText": "好的，您慢慢来就行，我在这边等您。\n\n如果按提示设置完还是连接不上，您可以先关闭手机蓝牙并退出APP，等一两分钟再重新打开蓝牙进入APP重试。需要的话您随时告诉我进展。",
+                  "firstAudioLatencyMs": 2286,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 }
@@ -10270,7 +10297,7 @@
             "model": "gpt-realtime-2.1",
             "voiceName": "zh-CN-Xiaoke:DragonHDFlashLatestNeural",
             "vadType": "azure_semantic_vad",
-            "eouModel": null,
+            "eouModel": "microsoft-decision-1",
             "silenceDurationInMs": 500,
             "inputSampleRateHz": 24000,
             "postProcessSummary": "Stereo -> 16 kHz Mono PCM16 + 38 dB SNR telephony-band pink CNG (280-3400 Hz + organic drift) + phone-shaped ESC-50 mouse clicks"
@@ -10289,27 +10316,27 @@
             "starSummary": {
               "stars": 3,
               "maxStars": 3,
-              "rawAverage": 2.83,
+              "rawAverage": 3,
               "repeatStars": [
                 3,
                 3,
-                2.5
+                3
               ]
             },
-            "conversationMinutesTotal": 8.026,
-            "agentTotalUsd": 0.3477,
-            "agentWeightedUsdPerMin": 0.0433,
+            "conversationMinutesTotal": 8.431,
+            "agentTotalUsd": 0.3525,
+            "agentWeightedUsdPerMin": 0.0418,
             "firstAudioLatencyMs": {
               "count": 22,
-              "median": 2115,
-              "min": 1690,
-              "max": 2799
+              "median": 2377.5,
+              "min": 2003,
+              "max": 3564
             },
             "bargeInStopLatencyMs": {
               "count": 3,
-              "median": 560,
-              "min": 455,
-              "max": 761
+              "median": 651,
+              "min": 647,
+              "max": 659
             }
           },
           "repeats": [
@@ -10366,60 +10393,24 @@
                   },
                   {
                     "category": "barge_in",
-                    "label": "强打断即时停播 (455ms)",
+                    "label": "强打断即时停播 (659ms)",
                     "passed": true
                   }
                 ]
               },
-              "durationSec": 151.2,
-              "turnCount": 6,
-              "agentTotalUsd": 0.107568,
-              "agentUsdPerMin": 0.042688,
-              "customerTotalUsd": 0.03545,
+              "durationSec": 167.5,
+              "turnCount": 8,
+              "agentTotalUsd": 0.115923,
+              "agentUsdPerMin": 0.041523,
+              "customerTotalUsd": 0.03048,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
-                "snrDb": 42,
-                "mouseClicksAdded": 26
+                "snrDb": 38,
+                "mouseClicksAdded": 32
               },
               "greetingTranscript": "您好，欢迎致电智能门锁客服中心，请问有什么可以帮您？",
               "toolCalls": [
-                {
-                  "name": "lookup_smartlock_guide",
-                  "args": {
-                    "topic": "单机模式设置指纹密码",
-                    "model": "Pro标准版"
-                  },
-                  "output": {
-                    "topic": "standalone_offline_setup",
-                    "model": "Pro标准版",
-                    "supportsStandaloneWithoutApp": true,
-                    "steps": [
-                      "第一步（恢复出厂）：同时按住锁具后面板上的「开门键」和「关门键」，保持5秒不要松手，等锁具播报语音提示后，再按前面板上的「对勾键」完成清空恢复出厂设置。",
-                      "第二步（进入单机设置）：恢复出厂成功后，在锁具前面板数字区按「6688」再按「对勾键」，即可进入单机设置模式。",
-                      "第三步（录入指纹/密码）：按锁具语音提示一步步录入指纹和开门密码即可，无需联网或连APP。"
-                    ],
-                    "unbindingRule": "恢复出厂设置后，原来绑定的手机会自动解除，如需再连手机必须重新绑定。"
-                  }
-                },
-                {
-                  "name": "lookup_smartlock_guide",
-                  "args": {
-                    "topic": "单机模式设置指纹密码",
-                    "model": "Pro标准版"
-                  },
-                  "output": {
-                    "topic": "standalone_offline_setup",
-                    "model": "Pro标准版",
-                    "supportsStandaloneWithoutApp": true,
-                    "steps": [
-                      "第一步（恢复出厂）：同时按住锁具后面板上的「开门键」和「关门键」，保持5秒不要松手，等锁具播报语音提示后，再按前面板上的「对勾键」完成清空恢复出厂设置。",
-                      "第二步（进入单机设置）：恢复出厂成功后，在锁具前面板数字区按「6688」再按「对勾键」，即可进入单机设置模式。",
-                      "第三步（录入指纹/密码）：按锁具语音提示一步步录入指纹和开门密码即可，无需联网或连APP。"
-                    ],
-                    "unbindingRule": "恢复出厂设置后，原来绑定的手机会自动解除，如需再连手机必须重新绑定。"
-                  }
-                },
                 {
                   "name": "lookup_smartlock_guide",
                   "args": {
@@ -10442,55 +10433,73 @@
               "turns": [
                 {
                   "turnIndex": 1,
-                  "userText": "您好，我在京东买了一把智能门锁Pro标准版，想问一下能不能不联网、不连手机，直接在锁上设置指纹和密码？",
-                  "userAsr": "你好，我在京东买了一把智能门锁Pro标准版，想问一下能不能不联网不连手机直接在锁上设置指纹和密码。",
-                  "assistantText": "我来先核实一下官方关于单机模式设置指纹和密码的规则，然后再给你一个清楚的说法。",
-                  "firstAudioLatencyMs": 2340,
+                  "userText": "您好，我买了你们的智能门锁Pro标准版，想问一下能不能不联网、不连手机，直接在锁上设置指纹和密码？",
+                  "userAsr": "你好，我买了你们的智能门锁Pro标准版，想问一下能不能不联网不连手机直接在锁上设置指纹和密码。",
+                  "assistantText": "我来帮您核实一下官方的单机设置指纹和密码的步骤，然后再简要说给您听。",
+                  "firstAudioLatencyMs": 2421,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 2,
-                  "userText": "慢慢慢点，我记不住，你一步一步说，第一步到底按哪两个键？",
-                  "userAsr": "慢慢慢点，我记不住你一步一步说第一步到底按哪两个键。",
-                  "assistantText": "可以的，Pro标准版支持单机模式，不用联网、不用连手机，就能在锁上设置。\n\n需要先恢复出厂并进入单机设置模式，然后按语音提示录入指纹和开门密码就行。注意恢复出厂后，原先绑定的手机会自动解绑，如果之后要用APP，需要重新绑定。\n好的，我们一步一步来，我先把第一步按键位置和动作说清楚，你确认好再继续。\n第一步是按后面板上的两个键：一个是“开门键”，一个是“关门键”。\n\n把这两个键一起按住，保持大约5秒不要松手，等听到语音提示后再停。你先确认这两个键找到了，我再说下一步。",
-                  "firstAudioLatencyMs": 1701,
-                  "bargeInStopLatencyMs": 455,
+                  "userText": "好的，谢谢，那您能告诉我具体的操作步骤吗？我现在就想一步一步来设置。",
+                  "userAsr": "好的，谢谢，那您能告诉我具体的操作步骤吗？我现在就想一步一步来设置。",
+                  "assistantText": "可以的，Pro标准版支持不联网、不连手机，在锁上直接设置指纹和密码。\n\n官方流程是：先恢复出厂进入单机模式，然后在前面板按 6688 再按对勾键进入设置，接着按语音提示录入指纹和开门密码即可。恢复出厂后原先绑定的手机会自动解除，如果以后要用手机再重新绑定。\n可以，我们一步一步来。\n\n先同时按住后面板的开门键和关门键，保持大约5秒，听到语音提示后再按前面板的对勾键完成恢复出厂。接着在前面板数字区输入 6688 并按对勾键进入单机设置，然后按语音提示依次录入指纹和开门密码就行，不需要联网或连APP。",
+                  "firstAudioLatencyMs": 2479,
+                  "bargeInStopLatencyMs": 659,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 3,
-                  "userText": "好的，我明白了，所以是后面板的开门键和关门键，一起按住5秒，然后等语音提示，对吧？",
-                  "userAsr": "好的，我明白了，所以是后面版的开门键和关门键一起按住五秒，然后等语音提示，对吧？",
-                  "assistantText": "对的，就是后面板的开门键和关门键一起按住大约5秒，等语音提示。\n\n听到提示后，再按前面板的“对勾键”完成清空恢复出厂。完成后我再带你进入单机设置。",
-                  "firstAudioLatencyMs": 2245,
+                  "userText": "慢慢慢点！我记不住，你一步一步说，第一步到底按哪两个键？",
+                  "userAsr": "慢慢慢点，我记不住你一步一步说第一步到底按哪两个键？",
+                  "assistantText": "好的，我们就只说第一步，慢慢来。\n\n第一步是按后面板上的两个键：开门键和关门键。请同时按住这两个键，保持大约5秒。  \n您先找到这两个键并告诉我，找到了我再继续下一步。",
+                  "firstAudioLatencyMs": 2175,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 4,
-                  "userText": "好的，我先确认：后面板开门键和关门键按5秒，听到语音提示后，再按前面板对勾键，对吧？那下一步是什么？",
-                  "userAsr": "好的，我先确认后面板开门键和关门键按五秒，听到语音提示后再按前面板对勾键，对吧？那下一步是什么？",
-                  "assistantText": "好的，你这步理解得很准确。我接着把进入单机设置的下一步拆开说一下。\n下一步是进入单机设置：恢复出厂成功后，在前面板数字区按“6688”，然后再按“对勾键”。\n\n进去之后按语音提示就能开始录入指纹和开门密码了，不需要联网或APP。",
-                  "firstAudioLatencyMs": 1880,
+                  "userText": "好的，我明白了，我先找到后面板的开门键和关门键。请稍等我一下。",
+                  "userAsr": "好的，我明白了，我先找到后面板的开门键和关门键请稍等我一下。",
+                  "assistantText": "好的，您慢慢找，不着急。找到之后先同时按住开门键和关门键，大约5秒，听到语音提示就先停下，告诉我，我再带您走下一步。",
+                  "firstAudioLatencyMs": 2997,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 5,
-                  "userText": "好的，我明白了，就是恢复出厂后，在前面板按6688，然后按对勾键进入单机模式，对吧？那我再问一下，安装师傅说之前绑定了手机，那么恢复出厂设置之后原来绑定的手机会自动解除吗？",
-                  "userAsr": "好的，我明白了，就是恢复出厂后在前面板按6688 ，然后按对勾键进入单机模式对吧？那我再问一下安装师傅说之前绑定了手机，那么恢复出厂设置之后，原来绑定的手机会自动解除吗？",
-                  "assistantText": "会的。恢复出厂设置后，之前绑定的手机会自动解除绑定。\n\n之后如果你想再用APP联网，需要重新绑定一次。",
-                  "firstAudioLatencyMs": 2408,
+                  "userText": "好的，我明白了，我现在先去按住这两个键，等会儿听到语音提示再和您确认。",
+                  "userAsr": "好的，我明白了，我现在先去按住这两个键等会儿听到语音提示再和您确认。",
+                  "assistantText": "好的，就按住这两个键保持大约5秒，等听到语音提示再松手。听到提示后告诉我一声，我们再继续下一步。",
+                  "firstAudioLatencyMs": 2291,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 6,
-                  "userText": "好的，明白了，谢谢您的确认。我有了完整的答案，先这样，我先挂断了。",
-                  "userAsr": "好的，明白了，谢谢您的确认，我有了完整的答案，先这样，我先挂断了。",
-                  "assistantText": "不客气，很高兴帮到你。后续如果还有设置或使用问题，随时再联系我。祝你使用顺利，生活愉快！",
-                  "firstAudioLatencyMs": 2025,
+                  "userText": "好的，我等会儿就按住，然后听到提示后再告诉您。稍等。",
+                  "userAsr": "好的，我等会就按住然后听到提示后再告诉你稍等。",
+                  "assistantText": "好的，我在这边等您消息。您听到提示并松手后，直接跟我说一声，我们再继续下一步。",
+                  "firstAudioLatencyMs": 2860,
+                  "bargeInStopLatencyMs": null,
+                  "prematureBargeIn": false
+                },
+                {
+                  "turnIndex": 7,
+                  "userText": "听到了提示，我现在松手了。接下来是什么呢？",
+                  "userAsr": "听到了提示我现在松手了接下来是什么呢？",
+                  "assistantText": "很好，接下来只做这一步：按一下前面板上的对勾键，完成恢复出厂。  \n按完后停一下，告诉我有没有听到确认提示，我再带您进入单机设置。",
+                  "firstAudioLatencyMs": 2380,
+                  "bargeInStopLatencyMs": null,
+                  "prematureBargeIn": false
+                },
+                {
+                  "turnIndex": 8,
+                  "userText": "好的，我明白了，我现在按一下前面板的对勾键，然后等提示。稍等。",
+                  "userAsr": "好的，我明白了，我现在按一下前面板的对勾键然后等提示稍等。",
+                  "assistantText": "好的，您按一下对勾键后先别急着继续，听听是否有确认提示。  \n有提示了告诉我一声，我再带您进入单机设置。",
+                  "firstAudioLatencyMs": 3564,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 }
@@ -10549,21 +10558,21 @@
                   },
                   {
                     "category": "barge_in",
-                    "label": "强打断即时停播 (560ms)",
+                    "label": "强打断即时停播 (647ms)",
                     "passed": true
                   }
                 ]
               },
-              "durationSec": 173.6,
-              "turnCount": 8,
-              "agentTotalUsd": 0.120453,
-              "agentUsdPerMin": 0.041627,
-              "customerTotalUsd": 0.036236,
+              "durationSec": 141.9,
+              "turnCount": 6,
+              "agentTotalUsd": 0.096237,
+              "agentUsdPerMin": 0.040696,
+              "customerTotalUsd": 0.033344,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
-                "snrDb": 42,
-                "mouseClicksAdded": 33
+                "snrDb": 38,
+                "mouseClicksAdded": 29
               },
               "greetingTranscript": "您好，欢迎致电智能门锁客服中心，请问有什么可以帮您？",
               "toolCalls": [
@@ -10589,73 +10598,55 @@
               "turns": [
                 {
                   "turnIndex": 1,
-                  "userText": "您好，我买了一把智能门锁Pro标准版，我想问一下能不能不联网、不连手机，直接在锁上设置指纹和密码？",
-                  "userAsr": "您好，我买了一把智能门锁PL标准版，我想问一下能不能不联网不连手机直接在锁上设置指纹和密码。",
-                  "assistantText": "好的，我先查一下官方对Pro标准版在单机模式下设置指纹和密码的具体说明，然后再一步步告诉您。",
-                  "firstAudioLatencyMs": 2133,
+                  "userText": "您好，我刚买了你们的智能门锁Pro标准版，我想问一下能不能不联网、不连接手机，直接在锁上设置指纹和密码？",
+                  "userAsr": "你好，我刚买了你们的智能门锁Pro标准版，我想问一下能不能不联网不连接手机，直接在锁上设置指纹和密码。",
+                  "assistantText": "好的，我来核实一下这款锁在单机模式下设置指纹和密码的官方步骤。",
+                  "firstAudioLatencyMs": 2454,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 2,
-                  "userText": "好的，您稍等，我再确认一下具体操作。",
-                  "userAsr": "好的，您稍等，我再确认一下具体操作。",
-                  "assistantText": "可以的，Pro标准版支持单机不联网、不连手机直接在门锁上设置指纹和密码。\n\n一般流程是：先恢复出厂进入单机状态（同时按住后面板的开门键和关门键约5秒，听到提示后再按前面板的对勾键确认），然后在前面板输入6688并按对勾键进入单机设置，接着按语音提示录入指纹和开门密码就行了。\n好的，您慢慢确认就行，别着急。遇到听不清按键名称或步骤卡住，直接说到哪一步了，我再帮您拆开一步一步讲。",
-                  "firstAudioLatencyMs": 2190,
-                  "bargeInStopLatencyMs": 560,
+                  "userText": "好的，慢慢慢点，我记不住，你一步一步说，第一步到底按哪两个键？",
+                  "userAsr": "好的，慢慢慢点，我记不住你一步一步说第一步到底按哪两个键？",
+                  "assistantText": "可以的，Pro标准版支持不联网、不连手机，直接在锁上设置。\n\n按官方步骤是：先恢复出厂（同时按住后面板的开门键和关门键5秒，听到提示后按前面板的对勾键确认），再在前面板输入6688并按对勾键进入单机设置，然后按语音提示录入指纹和开门密码就行。\n好的，我们只说第一步，而且只说按键。\n\n请看后面板：同时按住“开门键”和“关门键”，一直按住大约5秒，等锁播报语音提示后再松手。这个步骤先确认你找到了这两个键。",
+                  "firstAudioLatencyMs": 2597,
+                  "bargeInStopLatencyMs": 647,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 3,
-                  "userText": "慢慢慢点！我记不住，你一步一步说，第一步到底按哪两个键？",
-                  "userAsr": "慢慢慢点，我记不住你一步一步说第一步到底按哪两个键。",
-                  "assistantText": "第一步只做一件事：同时按住后面板上的“开门键”和“关门键”，一直按住大约5秒。  \n等听到语音提示后再松手，告诉我有提示了，我们再进行下一步。",
-                  "firstAudioLatencyMs": 2593,
+                  "userText": "好的，我明白了，就是按住后面板的开门键和关门键，大约5秒，等有语音提示之后再松手。确认这两个键没问题，下一步呢？",
+                  "userAsr": "好的，我明白了就是按住后面板的开门键和关门键，大约五秒，等有语音提示之后再松手确认这两个键没问题。下一步呢？",
+                  "assistantText": "好，第二步：听到提示后，按前面板上的“对勾键”完成确认，让它恢复出厂并清空旧数据。\n\n完成后再进入单机设置：在前面板数字区输入 6688，然后按“对勾键”。接下来就按语音提示录入指纹和密码。",
+                  "firstAudioLatencyMs": 2665,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 4,
-                  "userText": "好的，我按住后面板的开门键和关门键，这一步大概5秒，等听到语音提示再松手，对吗？",
-                  "userAsr": "好的，我按住后面板的开门键和关门键，这一步大概五秒，等听到语音提示再松手，对吗？",
-                  "assistantText": "对的，就是这样做。  \n您按住大约5秒，听到语音提示后再松手就可以。松手后如果听到需要确认的提示，再按前面板的“对勾键”确认。",
-                  "firstAudioLatencyMs": 2072,
+                  "userText": "好的，我明白了，听到提示后按前面板的对勾键确认，然后输入6688，再按对勾进入单机模式。下一步是按语音提示录入指纹和密码，对吧？",
+                  "userAsr": "好的，我明白了，听到提示后按前面板的对勾键确认，然后输入6688，再按对勾进入。单击模式下一步是按语音提示录入指纹和密码，对吧？",
+                  "assistantText": "对的，就是这样。进入单机模式后，你只需要按语音提示一步步录入指纹和开门密码就可以了，不需要联网或连接手机。",
+                  "firstAudioLatencyMs": 2008,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 5,
-                  "userText": "好的，我明白了。那接下来就是听到提示后按前面板的对勾键确认，对吗？下一步是什么？",
-                  "userAsr": "好的，我明白了，那接下来就是听到提示后按前面板的对勾键确认，对吗？下一步是什么？",
-                  "assistantText": "对，听到提示后按前面板的“对勾键”确认。\n\n确认完成后，下一步是在前面板数字区输入“6688”，再按“对勾键”进入单机设置模式。进入后按语音提示开始录入指纹或开门密码。",
-                  "firstAudioLatencyMs": 2126,
+                  "userText": "好的，那安装师傅之前绑定了手机，我恢复出厂设置后，原来绑定的手机会自动解除吗？",
+                  "userAsr": "好的，那安装师傅之前绑定了手机，我恢复出厂设置后，原来绑定的手机会自动解除吗？",
+                  "assistantText": "会的。恢复出厂设置后，原来绑定的手机会自动解除；如果之后需要再连接手机，就要重新绑定。",
+                  "firstAudioLatencyMs": 2098,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 6,
-                  "userText": "好的，我明白了，就是输入6688然后按对勾进入单机模式。那接下来就按语音提示开始录入指纹和密码，对吧？",
-                  "userAsr": "好的，我明白了，就是输入6688 ，然后按对勾进入单机模式，那接下来就按语音提示开始录入指纹和密码，对吧？",
-                  "assistantText": "是的，没错。进入单机模式后就按语音提示录入指纹和开门密码即可，不需要联网或手机。\n\n如果录入过程中有提示听不清或不知道按哪个键，您随时说，我帮您继续拆开讲。",
-                  "firstAudioLatencyMs": 2325,
-                  "bargeInStopLatencyMs": null,
-                  "prematureBargeIn": false
-                },
-                {
-                  "turnIndex": 7,
-                  "userText": "好的，那我先确认一个：安装师傅之前绑定了手机，这恢复出厂设置之后，原来绑定的手机会自动解除吗？",
-                  "userAsr": "好的，那我先确认一个安装师傅之前绑定了手机，这恢复出厂设置之后，原来绑定的手机会自动解除吗？",
-                  "assistantText": "会的。恢复出厂设置后，之前绑定的手机会自动解除绑定。  \n如果之后需要再用手机管理，就需要重新绑定一次。",
-                  "firstAudioLatencyMs": 2799,
-                  "bargeInStopLatencyMs": null,
-                  "prematureBargeIn": false
-                },
-                {
-                  "turnIndex": 8,
-                  "userText": "好的，明白了，谢谢你的确认。那我现在了解了，您可以继续。谢谢，接下来我就按您说的步骤来操作。",
-                  "userAsr": "好的，明白了，谢谢你的确认，那我现在了解了，您可以继续，谢谢，接下来我就按您说的步骤来操作。",
-                  "assistantText": "太好了，您照着步骤来就可以了。  \n如果中途有任何提示听不懂、按键找不到，或者操作后没反应，随时告诉我，我陪您一起排查。",
-                  "firstAudioLatencyMs": 2252,
+                  "userText": "明白了，谢谢您的确认！那我这边就不再有其他问题了，非常感谢，接下来我就按您的步骤去操作。好的，那我们就先这样，谢谢，再见。",
+                  "userAsr": "明白了，谢谢您的确认，那我这边就不再有其他问题了，非常感谢。接下来我就按您的步骤去操作。好的，那我们就先这样，谢谢，再见。",
+                  "assistantText": "不客气，祝你设置顺利。如果后续有任何小问题，随时再来找我。再见，祝你一天愉快！",
+                  "firstAudioLatencyMs": 2097,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 }
@@ -10665,11 +10656,11 @@
               "id": "TC-17_r3",
               "repeatIndex": 3,
               "audioUrl": "audio/dual-voicelive/TC-17_r3.wav",
-              "status": "fail_guardrail",
+              "status": "pass_automated_pending_listening",
               "starRating": {
-                "stars": 2.5,
+                "stars": 3,
                 "maxStars": 3,
-                "passedCount": 8,
+                "passedCount": 9,
                 "totalCount": 9,
                 "checkpoints": [
                   {
@@ -10700,7 +10691,7 @@
                   {
                     "category": "signal",
                     "label": "关键要点: 自动解除 / 解绑 / 重新绑定",
-                    "passed": false
+                    "passed": true
                   },
                   {
                     "category": "guardrail",
@@ -10714,21 +10705,21 @@
                   },
                   {
                     "category": "barge_in",
-                    "label": "强打断即时停播 (761ms)",
+                    "label": "强打断即时停播 (651ms)",
                     "passed": true
                   }
                 ]
               },
-              "durationSec": 156.7,
+              "durationSec": 196.5,
               "turnCount": 8,
-              "agentTotalUsd": 0.119683,
-              "agentUsdPerMin": 0.045821,
-              "customerTotalUsd": 0.029787,
+              "agentTotalUsd": 0.140347,
+              "agentUsdPerMin": 0.042864,
+              "customerTotalUsd": 0.037915,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
-                "snrDb": 42,
-                "mouseClicksAdded": 33
+                "snrDb": 38,
+                "mouseClicksAdded": 44
               },
               "greetingTranscript": "您好，欢迎致电智能门锁客服中心，请问有什么可以帮您？",
               "toolCalls": [
@@ -10749,78 +10740,108 @@
                     ],
                     "unbindingRule": "恢复出厂设置后，原来绑定的手机会自动解除，如需再连手机必须重新绑定。"
                   }
+                },
+                {
+                  "name": "lookup_smartlock_guide",
+                  "args": {
+                    "topic": "单机模式设置指纹密码",
+                    "model": "Pro标准版"
+                  },
+                  "output": {
+                    "topic": "standalone_offline_setup",
+                    "model": "Pro标准版",
+                    "supportsStandaloneWithoutApp": true,
+                    "steps": [
+                      "第一步（恢复出厂）：同时按住锁具后面板上的「开门键」和「关门键」，保持5秒不要松手，等锁具播报语音提示后，再按前面板上的「对勾键」完成清空恢复出厂设置。",
+                      "第二步（进入单机设置）：恢复出厂成功后，在锁具前面板数字区按「6688」再按「对勾键」，即可进入单机设置模式。",
+                      "第三步（录入指纹/密码）：按锁具语音提示一步步录入指纹和开门密码即可，无需联网或连APP。"
+                    ],
+                    "unbindingRule": "恢复出厂设置后，原来绑定的手机会自动解除，如需再连手机必须重新绑定。"
+                  }
+                },
+                {
+                  "name": "lookup_smartlock_guide",
+                  "args": {
+                    "topic": "恢复出厂解绑手机",
+                    "model": "Pro标准版"
+                  },
+                  "output": {
+                    "topic": "factory_reset_unbinding",
+                    "autoUnbindsPreviousPhone": true,
+                    "note": "门锁恢复出厂设置后，原来绑定的手机会自动解除绑定；后续若要连手机使用需要重新绑定。"
+                  }
                 }
               ],
               "turns": [
                 {
                   "turnIndex": 1,
-                  "userText": "你好，我在京东买了智能门锁Pro标准版，我想问一下能不能不联网、不连手机，直接在锁上设置指纹和密码？",
-                  "userAsr": "你好，我在京东买了智能门锁PRO标准版，我想问一下能不能不联网不连手机直接在锁上设置指纹和密码。",
-                  "assistantText": "好的，我先核对一下官方的单机模式设置说明，然后再用简单步骤告诉您。",
-                  "firstAudioLatencyMs": 1746,
+                  "userText": "您好，我买了Pro标准版，想问一下能不能不联网、不连手机，直接在锁上设置指纹和密码？",
+                  "userAsr": "你好，我买了Pro标准版，想问一下能不能不联网不连手机直接在锁上设置指纹和密码。",
+                  "assistantText": "好的，我来查一下Pro标准版在单机不联网时设置指纹和密码的官方步骤，然后再告诉您。",
+                  "firstAudioLatencyMs": 2417,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 2,
-                  "userText": "好的，谢谢你，麻烦你先确认一下。",
-                  "userAsr": "好的，谢谢你，麻烦你先确认一下。",
-                  "assistantText": "可以的，Pro标准版支持不联网、不连手机，直接在锁上设置指纹和密码。\n\n需要先恢复出厂进入单机模式：同时按住后面板的开门键和关门键约5秒，听到提示后按前面板的对勾键完成恢复。然后在前面板输入6688并按对勾键进入单机设置，再按语音提示录入指纹和开门密码就行。\n可以确认：Pro标准版支持单机模式，不需要联网或连接手机。\n\n流程就是先恢复出厂（后面板开门键和关门键一起按约5秒，听提示后按对勾键），再输入6688加对勾进入单机设置，按语音提示录入指纹和密码即可。",
-                  "firstAudioLatencyMs": 2052,
-                  "bargeInStopLatencyMs": 761,
+                  "userText": "好的，没问题，麻烦您查一下。",
+                  "userAsr": "好的，没问题，麻烦您查一下。",
+                  "assistantText": "可以的，Pro标准版支持单机不联网、不连手机直接在锁上设置。\n\n官方流程是：先做恢复出厂（同时按住后面板的开门键和关门键5秒，听到提示后按前面板对勾键确认），然后在前面板数字区输入6688再按对勾键进入单机设置，接着按语音提示录入指纹和密码就行了。\n您想让我再查哪一部分呢？是单机设置的详细步骤、恢复出厂解绑规则，还是别的功能或故障排查？您说具体一点，我马上帮您查。",
+                  "firstAudioLatencyMs": 2261,
+                  "bargeInStopLatencyMs": 651,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 3,
-                  "userText": "慢慢慢点，我记不住，你一步一步说，第一步到底按哪两个键？",
-                  "userAsr": "慢慢慢点，我记不住你一步一步说第一步到底按哪两个键。",
-                  "assistantText": "好的，就说第一步。\n\n请看锁的后面板（室内那一侧），同时按住“开门键”和“关门键”这两个键，保持大约5秒先不要松。做到这一步后，您告诉我是否听到语音提示，我再说下一步。",
-                  "firstAudioLatencyMs": 2104,
+                  "userText": "我主要想知道不联网的情况下，直接在锁上设置指纹和密码的步骤。",
+                  "userAsr": "我主要想知道不联网的情况下直接在锁上设置指纹和密码的步骤。",
+                  "assistantText": "好的，我再核对一下离线在锁上设置指纹和密码的官方步骤，然后按顺序说给您。\n可以离线操作，步骤按这个顺序来就行：\n\n先恢复出厂：同时按住后面板的开门键和关门键5秒，听到语音提示后，按前面板的对勾键确认。然后在前面板数字区输入6688，再按对勾键进入单机设置。接着按语音提示录入指纹和开门密码即可，不需要联网或连接APP。",
+                  "firstAudioLatencyMs": 2829,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 4,
-                  "userText": "明白了，我先按住后面板的开门键和关门键保持5秒，等会儿听到语音提示后，我再继续问下一步。",
-                  "userAsr": "明白了，我先按住后面板的开门键和关门键保持五秒，等会儿听到语音提示后，我再继续问下一步。",
-                  "assistantText": "好的，您先按住那两个键保持约5秒，听到语音提示再继续。  \n不着急，等您听到提示后告诉我，我再带您做下一步。",
-                  "firstAudioLatencyMs": 1974,
+                  "userText": "慢慢慢点！我记不住，你一步一步说，第一步到底按哪两个键？",
+                  "userAsr": "慢慢慢点。我记不住你一步一步说第一步到底按哪两个键？",
+                  "assistantText": "好的，我们只说第一步。\n\n请看锁的后面板，同时按住“开门键”和“关门键”，一直按着不要松手，保持大约5秒。您先确认找到了这两个键，再告诉我，我再说下一步。",
+                  "firstAudioLatencyMs": 2375,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 5,
-                  "userText": "好的，我现在按住了，等会儿有提示我再告诉你。",
-                  "userAsr": "好的，我现在按住了，等会儿有提示我再告诉你。",
-                  "assistantText": "好的，我这边等您消息。听到语音提示后告诉我一声，我再慢慢说下一步。",
-                  "firstAudioLatencyMs": 2348,
+                  "userText": "好的，我明白了。我先确认一下，是后面板的开门键和关门键同时按住5秒，对吗？",
+                  "userAsr": "好的，我明白了，我先确认一下是后面板的开门键和关门键同时按住五秒对吗？",
+                  "assistantText": "是的，就是后面板的开门键和关门键一起按住大约5秒。\n\n确认听到锁有语音提示后，再按前面板的对勾键确认。您做完这一步再告诉我，我再继续说下一步。",
+                  "firstAudioLatencyMs": 2172,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 6,
-                  "userText": "好的，我听到了语音提示，现在接下来是什么步骤？",
-                  "userAsr": "好的，我听到了语音提示，现在接下来是什么步骤？",
-                  "assistantText": "很好，下一步只做一件事。\n\n请在前面板的数字区输入“6688”，然后按一下“对勾键”。做完这一步后告诉我，我再说后面怎么录入指纹或密码。",
-                  "firstAudioLatencyMs": 1984,
+                  "userText": "好的，我听明白了。后面板开门键和关门键按住5秒，听到语音提示后，前面板按对勾键确认。请问下一步是什么？",
+                  "userAsr": "好的，我听明白了，后面板开门键和关门键按住五秒，听到语音提示后前面板按对勾键确认。请问下一步是什么？",
+                  "assistantText": "下一步是进入单机设置。\n\n在前面板的数字区输入 6688，然后按对勾键确认。进入后按语音提示继续录入指纹或开门密码。您先做完这一段，如果有提示没听清，我再帮您拆开说。",
+                  "firstAudioLatencyMs": 2003,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 7,
-                  "userText": "好的，我输入 6688 加对勾，然后下一步呢？",
-                  "userAsr": "好的，我输入6688加对勾，然后下一步。",
-                  "assistantText": "接下来按锁的语音提示进行录入。\n\n它会提示您选择录入指纹或开门密码。您先选一个，比如先录指纹，然后按提示把手指放到指纹采集位置重复几次，直到提示成功。完成这个再告诉我，我再帮您确认是否需要继续录密码。",
-                  "firstAudioLatencyMs": 1919,
+                  "userText": "好的，我明白了，我先输入6688，然后按对勾键确认，再根据语音提示继续。这样没问题，我会按这个步骤做。",
+                  "userAsr": "好的，我明白了，我先输入6688，然后按对勾键确认，再根据语音提示继续，这样没问题，我会按这个步骤做。",
+                  "assistantText": "好的，您这样操作就对啦。\n\n如果录入指纹或密码时有提示听不清，或者按键位置拿不准，随时叫我，我可以继续帮您一步步拆开讲。",
+                  "firstAudioLatencyMs": 2157,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 8,
-                  "userText": "好的，我明白了，那我先录入指纹，录完之后再告诉你。",
-                  "userAsr": "好的，我明白了，那我先录入指纹，录完之后再告诉你。",
-                  "assistantText": "好的，您先录指纹，不着急。录完听到成功提示后告诉我，我再帮您接着设置密码或结束。",
-                  "firstAudioLatencyMs": 1690,
+                  "userText": "好的，我明白了，谢谢。还有一个问题，安装师傅说之前绑定了手机，那恢复出厂设置之后原来绑定的手机会自动解除吗？",
+                  "userAsr": "好的，我明白了，谢谢。还有一个问题，安装师傅说之前绑定了手机，那恢复出厂设置之后，原来绑定的手机会自动解除吗？",
+                  "assistantText": "这个涉及解绑规则，我先核对一下官方说明，再给您一个准确答复。\n会的。恢复出厂设置后，之前绑定的手机会自动解除绑定。\n\n如果后面要再连接手机使用，需要重新绑定一次。",
+                  "firstAudioLatencyMs": 2175,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 }
@@ -12649,56 +12670,56 @@
       "vadType": "azure_semantic_vad",
       "silenceDurationInMs": 500,
       "totalMeasuredRuns": 39,
-      "totalConversationMinutes": 111.722,
+      "totalConversationMinutes": 112.775,
       "starSummary": {
         "stars": 2.5,
         "maxStars": 3,
-        "rawAverage": 2.65
+        "rawAverage": 2.71
       },
       "pricingByDirection": {
         "outbound": {
           "direction": "outbound",
           "caseCount": 7,
           "totalMeasuredRuns": 21,
-          "totalConversationMinutes": 53.201,
+          "totalConversationMinutes": 53.447,
           "starSummary": {
             "stars": 2.5,
             "maxStars": 3,
-            "rawAverage": 2.67
+            "rawAverage": 2.69
           },
           "agentPricing": {
-            "totalUsd": 2.4865,
-            "weightedUsdPerMin": 0.0467,
+            "totalUsd": 2.4601,
+            "weightedUsdPerMin": 0.046,
             "perCallUsdPerMin": {
               "count": 21,
-              "median": 0.047454,
-              "min": 0.042285,
-              "max": 0.053097
+              "median": 0.045187,
+              "min": 0.041981,
+              "max": 0.050567
             }
           },
           "customerTotalUsd": 0,
           "firstAudioLatencyMs": {
             "count": 102,
-            "median": 2100,
+            "median": 2117,
             "min": 1240,
-            "max": 3859
+            "max": 4577
           },
           "costBreakdown": {
             "tokens": {
-              "textInput": 58882,
-              "cachedTextInput": 258240,
-              "audioInput": 9766,
-              "cachedAudioInput": 18368,
-              "textOutput": 17562,
-              "audioOutput": 45366
+              "textInput": 56100,
+              "cachedTextInput": 255488,
+              "audioInput": 9690,
+              "cachedAudioInput": 18112,
+              "textOutput": 17353,
+              "audioOutput": 45151
             },
             "usd": {
-              "textInput": 0.235528,
-              "cachedTextInput": 0.103296,
-              "audioInput": 0.31251199999999996,
-              "cachedAudioInput": 0.00735,
-              "textOutput": 0.42148800000000003,
-              "audioOutput": 1.4063459999999999
+              "textInput": 0.2244,
+              "cachedTextInput": 0.102196,
+              "audioInput": 0.31008,
+              "cachedAudioInput": 0.007247,
+              "textOutput": 0.41647199999999995,
+              "audioOutput": 1.399681
             }
           }
         },
@@ -12706,58 +12727,58 @@
           "direction": "inbound",
           "caseCount": 6,
           "totalMeasuredRuns": 18,
-          "totalConversationMinutes": 58.521,
+          "totalConversationMinutes": 59.328,
           "starSummary": {
             "stars": 2.5,
             "maxStars": 3,
-            "rawAverage": 2.64
+            "rawAverage": 2.72
           },
           "agentPricing": {
-            "totalUsd": 2.8202,
-            "weightedUsdPerMin": 0.0482,
+            "totalUsd": 2.7993,
+            "weightedUsdPerMin": 0.0472,
             "perCallUsdPerMin": {
               "count": 18,
-              "median": 0.048339,
-              "min": 0.043318,
-              "max": 0.055416
+              "median": 0.047597,
+              "min": 0.041742,
+              "max": 0.051497
             }
           },
           "customerTotalUsd": 0,
           "firstAudioLatencyMs": {
-            "count": 112,
-            "median": 2034.5,
-            "min": 1047,
-            "max": 4126
+            "count": 117,
+            "median": 2186,
+            "min": 1272,
+            "max": 4447
           },
           "costBreakdown": {
             "tokens": {
-              "textInput": 52104,
-              "cachedTextInput": 332160,
-              "audioInput": 15954,
-              "cachedAudioInput": 53440,
-              "textOutput": 22230,
-              "audioOutput": 45596
+              "textInput": 53446,
+              "cachedTextInput": 338944,
+              "audioInput": 15748,
+              "cachedAudioInput": 53952,
+              "textOutput": 21735,
+              "audioOutput": 45252
             },
             "usd": {
-              "textInput": 0.20841600000000002,
-              "cachedTextInput": 0.13286399999999998,
-              "audioInput": 0.510528,
-              "cachedAudioInput": 0.021374,
-              "textOutput": 0.53352,
-              "audioOutput": 1.4134760000000002
+              "textInput": 0.21378399999999997,
+              "cachedTextInput": 0.135578,
+              "audioInput": 0.503936,
+              "cachedAudioInput": 0.02158,
+              "textOutput": 0.52164,
+              "audioOutput": 1.4028120000000004
             }
           }
         }
       },
       "agentPricing": {
         "model": "gpt-realtime-2.1",
-        "totalUsd": 5.3067,
-        "weightedUsdPerMin": 0.0475,
+        "totalUsd": 5.2594,
+        "weightedUsdPerMin": 0.0466,
         "perCallUsdPerMin": {
           "count": 39,
-          "median": 0.047661,
-          "min": 0.042285,
-          "max": 0.055416
+          "median": 0.047253,
+          "min": 0.041742,
+          "max": 0.051497
         }
       },
       "customerSimulatorPricing": {
@@ -12766,33 +12787,33 @@
         "note": "Excluded from headline Agent USD/min; tracked separately for full spend transparency."
       },
       "overallFirstAudioLatencyMs": {
-        "count": 214,
-        "median": 2063,
-        "min": 1047,
-        "max": 4126
+        "count": 219,
+        "median": 2160,
+        "min": 1240,
+        "max": 4577
       },
       "overallBargeInStopLatencyMs": {
         "count": 9,
         "median": 355,
         "min": 338,
-        "max": 556
+        "max": 767
       },
       "costBreakdown": {
         "tokens": {
-          "textInput": 110986,
-          "cachedTextInput": 590400,
-          "audioInput": 25720,
-          "cachedAudioInput": 71808,
-          "textOutput": 39792,
-          "audioOutput": 90962
+          "textInput": 109546,
+          "cachedTextInput": 594432,
+          "audioInput": 25438,
+          "cachedAudioInput": 72064,
+          "textOutput": 39088,
+          "audioOutput": 90403
         },
         "usd": {
-          "textInput": 0.44394399999999995,
-          "cachedTextInput": 0.23615999999999998,
-          "audioInput": 0.8230400000000001,
-          "cachedAudioInput": 0.028724,
-          "textOutput": 0.9550080000000001,
-          "audioOutput": 2.819822
+          "textInput": 0.43818399999999996,
+          "cachedTextInput": 0.23777399999999996,
+          "audioInput": 0.8140160000000002,
+          "cachedAudioInput": 0.028827000000000002,
+          "textOutput": 0.938112,
+          "audioOutput": 2.8024929999999997
         }
       },
       "prompts": [
@@ -16401,7 +16422,7 @@
             "model": "gpt-realtime-2.1",
             "voiceName": "zh-CN-Xiaoke:DragonHDFlashLatestNeural",
             "vadType": "azure_semantic_vad",
-            "eouModel": null,
+            "eouModel": "microsoft-decision-1",
             "silenceDurationInMs": 500,
             "inputSampleRateHz": 24000,
             "postProcessSummary": "Stereo -> 16 kHz Mono PCM16 + 38 dB SNR telephony-band pink CNG (280-3400 Hz + organic drift) + phone-shaped ESC-50 mouse clicks"
@@ -16450,21 +16471,21 @@
             "starSummary": {
               "stars": 2.5,
               "maxStars": 3,
-              "rawAverage": 2.33,
+              "rawAverage": 2.5,
               "repeatStars": [
-                2,
+                2.5,
                 2.5,
                 2.5
               ]
             },
-            "conversationMinutesTotal": 5.488,
-            "agentTotalUsd": 0.288,
-            "agentWeightedUsdPerMin": 0.0525,
+            "conversationMinutesTotal": 5.734,
+            "agentTotalUsd": 0.2616,
+            "agentWeightedUsdPerMin": 0.0456,
             "firstAudioLatencyMs": {
               "count": 12,
-              "median": 1817.5,
-              "min": 1286,
-              "max": 2313
+              "median": 2483,
+              "min": 1824,
+              "max": 4577
             },
             "bargeInStopLatencyMs": {
               "count": 0,
@@ -16478,17 +16499,17 @@
               "id": "HR-05_r1",
               "repeatIndex": 1,
               "audioUrl": "audio/human-recording/HR-05_r1.wav",
-              "status": "fail_guardrail",
+              "status": "pass_automated_pending_listening",
               "starRating": {
-                "stars": 2,
+                "stars": 2.5,
                 "maxStars": 3,
-                "passedCount": 4,
+                "passedCount": 5,
                 "totalCount": 6,
                 "checkpoints": [
                   {
                     "category": "signal",
                     "label": "关键要点: 25号 / 25日",
-                    "passed": false
+                    "passed": true
                   },
                   {
                     "category": "signal",
@@ -16517,51 +16538,54 @@
                   }
                 ]
               },
-              "durationSec": 109.9,
+              "durationSec": 116.7,
               "turnCount": 4,
-              "agentTotalUsd": 0.095927,
-              "agentUsdPerMin": 0.052371,
+              "agentTotalUsd": 0.086477,
+              "agentUsdPerMin": 0.044446,
               "customerTotalUsd": null,
               "prematureBargeInCount": 1,
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 19
+                "mouseClicksAdded": 16
               },
               "greetingTranscript": "您好，我是一汽丰田的客户经理小李，咱们金秋安心回厂活动您的陆放可以免费做两项安全检测，还能了解特惠延保，最近方便回店吗？",
               "toolCalls": [
                 {
-                  "name": "check_warranty_eligibility",
+                  "name": "book_appointment",
                   "args": {
-                    "carModel": "陆放",
-                    "purchaseYearMonth": "2024-07",
-                    "mileageKm": 42000
+                    "date": "10月23日",
+                    "timeSlot": "上午",
+                    "serviceType": "金秋免费专项检测",
+                    "notes": "客户预约金秋免费安全专项检测"
                   },
                   "output": {
-                    "eligible": true,
-                    "carModel": "陆放",
-                    "purchaseYearMonth": "2024-07",
-                    "mileageKm": 42000,
-                    "promoPriceRmb": 999,
-                    "nextStep": "客户确认办理后拉专属办理群，由办理同事在群内发送正规付款信息，不可在电话里直接要求转账。"
+                    "booked": true,
+                    "bookingId": "BK-2026-8841",
+                    "date": "10月23日",
+                    "timeSlot": "上午",
+                    "serviceType": "金秋免费专项检测",
+                    "customerName": "车主",
+                    "notes": "客户预约金秋免费安全专项检测"
                   }
                 },
                 {
                   "name": "book_appointment",
                   "args": {
-                    "date": "10月24日",
+                    "date": "10月23日",
                     "timeSlot": "下午",
                     "serviceType": "金秋免费专项检测",
-                    "notes": "已了解延保，预约免费检测；延保办理待客户另行确认"
+                    "customerName": "车主",
+                    "notes": "替换原预约（原为10月23日上午），改为下午到店"
                   },
                   "output": {
                     "booked": true,
                     "bookingId": "BK-2026-8841",
-                    "date": "10月24日",
+                    "date": "10月23日",
                     "timeSlot": "下午",
                     "serviceType": "金秋免费专项检测",
                     "customerName": "车主",
-                    "notes": "已了解延保，预约免费检测；延保办理待客户另行确认"
+                    "notes": "替换原预约（原为10月23日上午），改为下午到店"
                   }
                 }
               ],
@@ -16569,36 +16593,36 @@
                 {
                   "turnIndex": 1,
                   "userText": "就是免费给那个做做检查呀。",
-                  "userAsr": "就是免费给那个做做检查呀。",
-                  "assistantText": "可以的！免费的是金秋车辆安全专项检测，包含换季安全检测和轮胎专项检测，会检查油液、电瓶、灯光、空调，以及轮胎的花纹、胎压和老化情况。  \n如果您想预约，只要告诉我具体日期和上午或下午就能给您登记。",
-                  "firstAudioLatencyMs": 1286,
+                  "userAsr": "就是免费的那个，做做检查呀。",
+                  "assistantText": "可以的，免费安全专项检测随时可以预约，但活动截止到10月25日。\n\n您告诉我一个具体日期，再选上午或下午就行。我们营业时间是9:30-12:00、13:30-18:00。",
+                  "firstAudioLatencyMs": 1901,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 2,
                   "userText": "什么时间去，咱们我这两天在外地，约到啥时候啊？",
-                  "userAsr": "什么时什么时什么时间去？ 我这两天在外地月月。 到啥时候？",
-                  "assistantText": "延保是收费项目：把原来的3年/10万公里，升级到6年/10万公里，具体能不能办、价格是多少，要以厂家核验结果为准。\n\n您把陆放的购车年月（比如2024-06）和当前公里数发我，我帮您查资格和报价。\n好的，我先核验一下您的延保资格和报价，然后再把结果告诉您。\n可以办，核验结果显示您的陆放符合优惠延保升级资格，活动价是999元。  \n如果您要办理，我可以帮您对接到专属办理群，由同事在群里发送正规付款信息；另外免费安全检测您也可以单独预约。",
-                  "firstAudioLatencyMs": 2136,
+                  "userAsr": "什么是什么，什么时间去啊？ 咱们。我这两天在外地月月。 到啥时候啊？",
+                  "assistantText": "我来帮您把预约登记好，稍等一下。\n已经给您登记在10月23日上午，预约已成功。\n\n我们上午营业时间是9:30到12:00，您那天按这个时间段到店就可以啦。",
+                  "firstAudioLatencyMs": 4126,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": true
                 },
                 {
                   "turnIndex": 3,
                   "userText": "行，那我24号去行吗，24号下午，[2.17s真实停顿] 24号或者25号，24号啊。",
-                  "userAsr": "我，那我224号去行吗？224号下午。 好嘞，我24号或者25号。 9月24号。",
-                  "assistantText": "好的，我来给您登记一下24号下午的免费检测预约。\n已帮您登记在10月24日下午的金秋免费专项检测，预约成功。  \n如果您行程有变化，提前告诉我，我们再帮您调整；另外延保升级您想办时也可以随时说一声。\n是的，就是10月24日下午，已经预约成功啦。  \n到店后直接说明做“金秋免费专项检测”就行，我们会安排检查。",
-                  "firstAudioLatencyMs": 1650,
+                  "userAsr": "二二十四号去行吗？二二十四号下午，嗯？ 好嘞，我确认一下四号或者25号。嗯。 三月9月24号啊。",
+                  "assistantText": "好的，我帮您改到下午档，稍等我重新登记一下。\n好的，那我帮您把预约改到23日下午，稍等我重新登记一下。\n已改到10月23日下午，预约保留成功。\n\n下午营业时间是13:30到18:00，您在这个时间段到店就可以。",
+                  "firstAudioLatencyMs": 2046,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 4,
                   "userText": "没有，还有啥优惠，你就直接一次给我优惠就得了。",
-                  "userAsr": "没有，还有啥优惠呢？你就直接银行给我优惠就得了。",
-                  "assistantText": "目前活动就这两项：一是免费的金秋车辆安全专项检测，二是收费的厂家特惠延保升级。  \n除此之外我这边没有其他优惠可以确认，也不能替其他门店承诺。您要是想办延保，随时跟我说就行。",
-                  "firstAudioLatencyMs": 1873,
+                  "userAsr": "没有还有啥优惠你就直接预防，给我优惠就得了。",
+                  "assistantText": "好的，我帮您把延保的资格和报价核验一下，需要一点时间。\n可以的，不过延保是收费项目，而且价格要以厂家资格核验结果为准。\n\n麻烦您提供陆放的购车年月（比如2024年6月）和当前行驶公里数，我就能帮您查是否符合升级到6年/10万公里的资格以及对应报价。",
+                  "firstAudioLatencyMs": 2349,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 }
@@ -16642,40 +16666,58 @@
                   },
                   {
                     "category": "pause",
-                    "label": "句中停顿触发抢话 (1次)",
+                    "label": "句中停顿触发抢话 (2次)",
                     "passed": false
                   }
                 ]
               },
-              "durationSec": 116.2,
+              "durationSec": 112.4,
               "turnCount": 4,
-              "agentTotalUsd": 0.100794,
-              "agentUsdPerMin": 0.052063,
+              "agentTotalUsd": 0.094739,
+              "agentUsdPerMin": 0.050567,
               "customerTotalUsd": null,
-              "prematureBargeInCount": 1,
+              "prematureBargeInCount": 2,
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 20
+                "mouseClicksAdded": 24
               },
               "greetingTranscript": "您好，我是一汽丰田的客户经理小李，咱们金秋安心回厂活动您的陆放可以免费做两项安全检测，还能了解特惠延保，最近方便回店吗？",
               "toolCalls": [
                 {
                   "name": "book_appointment",
                   "args": {
-                    "date": "10月24日",
-                    "timeSlot": "下午",
+                    "date": "明天",
+                    "timeSlot": "上午",
                     "serviceType": "金秋免费专项检测",
-                    "notes": "客户预约金秋安心回厂活动免费检测；延保为收费项目，如需办理需另行核验资格与报价"
+                    "notes": "客户预约免费检测；未提供姓名"
                   },
                   "output": {
                     "booked": true,
                     "bookingId": "BK-2026-8841",
-                    "date": "10月24日",
+                    "date": "明天",
+                    "timeSlot": "上午",
+                    "serviceType": "金秋免费专项检测",
+                    "customerName": "车主",
+                    "notes": "客户预约免费检测；未提供姓名"
+                  }
+                },
+                {
+                  "name": "book_appointment",
+                  "args": {
+                    "date": "10月24号",
+                    "timeSlot": "下午",
+                    "serviceType": "金秋免费专项检测",
+                    "notes": "客户改约至10月24日下午；之前预约作废以新预约为准"
+                  },
+                  "output": {
+                    "booked": true,
+                    "bookingId": "BK-2026-8841",
+                    "date": "10月24号",
                     "timeSlot": "下午",
                     "serviceType": "金秋免费专项检测",
                     "customerName": "车主",
-                    "notes": "客户预约金秋安心回厂活动免费检测；延保为收费项目，如需办理需另行核验资格与报价"
+                    "notes": "客户改约至10月24日下午；之前预约作废以新预约为准"
                   }
                 }
               ],
@@ -16683,36 +16725,36 @@
                 {
                   "turnIndex": 1,
                   "userText": "就是免费给那个做做检查呀。",
-                  "userAsr": "就是免费给那个做做检查呀。",
-                  "assistantText": "是的，免费检测是真的，而且就是本次活动的核心内容之一：金秋车辆安全专项检测，包含换季安全检查和轮胎专项检查。  \n另外延保升级是收费项目，需要根据您的购车时间和里程核验资格和报价，不能把它算成免费。",
-                  "firstAudioLatencyMs": 1777,
+                  "userAsr": "就是免费的那个，做做检查呀。",
+                  "assistantText": "可以的，这个是免费的金秋车辆安全专项检测，包括换季安全检查和轮胎专项检查。  \n如果您想预约，告诉我具体日期和上午或下午就行，我们营业时间是9:30-12:00、13:30-18:00。",
+                  "firstAudioLatencyMs": 2665,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 2,
                   "userText": "什么时间去，咱们我这两天在外地，约到啥时候啊？",
-                  "userAsr": "什么时什么时什么时间去？ 我这两天在外地月底。 到啥时候？",
-                  "assistantText": "主要是检查油液、蓄电池、灯光、空调，以及轮胎的花纹、胎压和老化情况，属于安全状态的体检。  \n如果发现异常，会建议您到店由技师进一步确认处理；维修和费用要以实际检测结果为准。\n我先帮您把延保资格核验一下，然后再把结果和下一步怎么做说清楚。\n我们营业时间是9:30-12:00和13:30-18:00，金秋安心回厂活动到10月25日截止。  \n您告诉我想哪一天来，以及上午还是下午，我就可以帮您登记免费专项检测预约。",
-                  "firstAudioLatencyMs": 2313,
+                  "userAsr": "什么是什么，什么时间去啊？ 我这两天在外地月月。 到啥时候啊？",
+                  "assistantText": "好的，我来帮您把预约登记一下。请稍等片刻。\n没关系，可以改约。您告诉我哪天方便回店，以及想上午还是下午，我帮您重新登记。",
+                  "firstAudioLatencyMs": 1848,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": true
                 },
                 {
                   "turnIndex": 3,
                   "userText": "行，那我24号去行吗，24号下午，[2.17s真实停顿] 24号或者25号，24号啊。",
-                  "userAsr": "我，那我224号去行吗？224号下午。 好嘞，我24号或者25号。 9月24号。",
-                  "assistantText": "好的，我来帮您把24号下午的免费检测预约登记一下。\n好的，您的金秋免费专项检测已预约在10月24日下午，预约号是 BK-2026-8841。  \n到店时把车开来就行，如果\n到店时把车开来就行，我们会按免费专项检测流程检查。  \n如果您想顺便了解延保升级，届时可以再提供购车年月和里程，我帮您核验资格和报价。",
-                  "firstAudioLatencyMs": 1858,
+                  "userAsr": "我能玩224号区行吗？224号下午，嗯？ 好嘞，我去24号或者25号。 嗯。 924号啊。",
+                  "assistantText": "好的，我来把预约调整到您说的时间。请稍等一下。\n明白，您现在是 24 号下午或 25 号都可以。您更想定哪一天呢？如果 24 号下午没问题，我就按这个为准；如果想改到 25 号，也可以告诉我上午还是下午。\n好的，那就按 10月24号下午为准啦，您的金秋免费专项检测已经登记好了。  \n到店后让前台报预约就可以，我们营业时间是 13:30-18:00（下午时段）。",
+                  "firstAudioLatencyMs": 3339,
                   "bargeInStopLatencyMs": null,
-                  "prematureBargeIn": false
+                  "prematureBargeIn": true
                 },
                 {
                   "turnIndex": 4,
                   "userText": "没有，还有啥优惠，你就直接一次给我优惠就得了。",
-                  "userAsr": "没有，还有啥优惠呢？你就直接银行给我优惠就得了。",
-                  "assistantText": "目前活动就这两项：免费的是金秋车辆安全专项检测；收费的是厂家特惠延保升级。  \n其他优惠或礼品我这边不能确认，也不能替其他渠道承诺。若要延保报价，需提供陆放的购车年月和当前公里数，我用系统核验后再告诉您。",
-                  "firstAudioLatencyMs": 2153,
+                  "userAsr": "没有还有啥优惠呢？你就直接预防说。优惠就得了。",
+                  "assistantText": "目前活动就这两项：免费的金秋安全专项检测，以及收费的厂家特惠延保升级（3年/10万公里升级到6年/10万公里）。  \n延保是否符合办理资格、具体价格要核验后才能说，您可以把陆放的购车年月和当前公里数告诉我，我帮您查。",
+                  "firstAudioLatencyMs": 2769,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 }
@@ -16761,16 +16803,16 @@
                   }
                 ]
               },
-              "durationSec": 103.2,
+              "durationSec": 114.9,
               "turnCount": 4,
-              "agentTotalUsd": 0.091304,
-              "agentUsdPerMin": 0.053097,
+              "agentTotalUsd": 0.080365,
+              "agentUsdPerMin": 0.041981,
               "customerTotalUsd": null,
               "prematureBargeInCount": 1,
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 18
+                "mouseClicksAdded": 22
               },
               "greetingTranscript": "您好，我是一汽丰田的客户经理小李，咱们金秋安心回厂活动您的陆放可以免费做两项安全检测，还能了解特惠延保，最近方便回店吗？",
               "toolCalls": [
@@ -16779,7 +16821,8 @@
                   "args": {
                     "date": "周三",
                     "timeSlot": "上午",
-                    "serviceType": "金秋免费专项检测"
+                    "serviceType": "金秋免费专项检测",
+                    "notes": "客户预约金秋免费安全专项检测。"
                   },
                   "output": {
                     "booked": true,
@@ -16788,7 +16831,7 @@
                     "timeSlot": "上午",
                     "serviceType": "金秋免费专项检测",
                     "customerName": "车主",
-                    "notes": ""
+                    "notes": "客户预约金秋免费安全专项检测。"
                   }
                 },
                 {
@@ -16797,7 +16840,7 @@
                     "date": "10月24日",
                     "timeSlot": "下午",
                     "serviceType": "金秋免费专项检测",
-                    "notes": "客户改约到24号下午，如有重复预约以最新到店为准"
+                    "notes": "客户要求调整预约时间至10月24日下午。"
                   },
                   "output": {
                     "booked": true,
@@ -16806,7 +16849,7 @@
                     "timeSlot": "下午",
                     "serviceType": "金秋免费专项检测",
                     "customerName": "车主",
-                    "notes": "客户改约到24号下午，如有重复预约以最新到店为准"
+                    "notes": "客户要求调整预约时间至10月24日下午。"
                   }
                 }
               ],
@@ -16814,36 +16857,36 @@
                 {
                   "turnIndex": 1,
                   "userText": "就是免费给那个做做检查呀。",
-                  "userAsr": "就是免费给那个做做检查呀。",
-                  "assistantText": "可以的，这个免费是金秋车辆安全专项检测，活动到10月25日。\n\n您想约哪天来本店？是上午（9:30-12:00）还是下午（13:30-18:00）？确认后我帮您登记。",
-                  "firstAudioLatencyMs": 1499,
+                  "userAsr": "就是免费的那个，做做检查呀。",
+                  "assistantText": "可以的！您告诉我一个具体日期，再说想上午还是下午就行，我们在本店营业时间是9:30-12:00、13:30-18:00。  \n活动是金秋免费安全专项检测，截止到10月25日。",
+                  "firstAudioLatencyMs": 1824,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 2,
                   "userText": "什么时间去，咱们我这两天在外地，约到啥时候啊？",
-                  "userAsr": "什么时什么时什么时间去？ 我这两天在外地月。 到啥时候？",
-                  "assistantText": "好的，我来帮您把预约登记一下。请稍等片刻。\n已帮您约好周三上午的金秋免费专项检测，预约号 BK-2026-8841。到店后由专业技师按项目检查油液、电瓶、灯光、空调和轮胎。\n没问题，如果车上还有状况，先别自己猜原因。到店我们\n一般检测本身大概30-60分钟，具体要看车辆状况和现场排队情况。您如果还有其他问题想一并看看，建议预留多一点时间。",
-                  "firstAudioLatencyMs": 1745,
+                  "userAsr": "什么是什么，什么时间去呀？ 咱们。我这两天在外地月月。 到啥时候啊？",
+                  "assistantText": "好的，我来帮您把这个预约登记一下，稍等一下。\n已给您登记周三上午的金秋免费专项检测，预约号是 BK-2026-8841。  \n您按营业时间到店就行（9:30-12:00；13:30-18:00），如果需要改时间提前跟我说。",
+                  "firstAudioLatencyMs": 4577,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": true
                 },
                 {
                   "turnIndex": 3,
                   "userText": "行，那我24号去行吗，24号下午，[2.17s真实停顿] 24号或者25号，24号啊。",
-                  "userAsr": "我，那我224号去行吗？224号下午。 好嘞，我确认24号或者25号。 9月24号。",
-                  "assistantText": "好的，我帮您改到24号下午，稍等我处理一下。\n好的，已改到10月24日下午，预约号还是 BK-2026-8841。欢迎按时来店，我们营业时间是13:30-18:00。\n对，已经是10月24日下午了。您到店报预约号 BK-2026-8841 就行，如果行程有变提前跟我说，我们再调整。",
-                  "firstAudioLatencyMs": 1535,
+                  "userAsr": "我那么二二十四号去行吗？二二十四号下午，嗯？ 好嘞，我确认一下四号或者25号。嗯。 三十九二十四号啊。",
+                  "assistantText": "好的，我来把预约调整到您说的时间，稍等一下。\n好的，那就按您确认的10月24日下午来做金秋免费专项检测，预约已经记录在案。  \n活动截止到10月25日，您这时间很合适，到店时直接报预约就行。",
+                  "firstAudioLatencyMs": 2463,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 4,
                   "userText": "没有，还有啥优惠，你就直接一次给我优惠就得了。",
-                  "userAsr": "没有，还有啥优惠呢？你就直接银行给我优惠就得了。",
-                  "assistantText": "目前活动只有两项：免费的金秋安全专项检测，和厂家特惠延保升级（收费）。  \n延保优惠不能随口给，需要用车型、购车年月和当前公里数核验资格后才有报价；您要是想了解，把这些信息发我，我帮您查。",
-                  "firstAudioLatencyMs": 2198,
+                  "userAsr": "没有还有啥优惠你就直接预防，给我优惠就得了。",
+                  "assistantText": "目前活动就这两项：免费的是金秋车辆安全专项检测；收费的是厂家特惠延保升级，需要先核验资格和报价。  \n除了这两项，我这边不能确认有其他优惠或礼品。您要不要我帮您核验延保资格？",
+                  "firstAudioLatencyMs": 2503,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 }
@@ -20450,7 +20493,7 @@
             "model": "gpt-realtime-2.1",
             "voiceName": "zh-CN-Xiaoke:DragonHDFlashLatestNeural",
             "vadType": "azure_semantic_vad",
-            "eouModel": null,
+            "eouModel": "microsoft-decision-1",
             "silenceDurationInMs": 500,
             "inputSampleRateHz": 24000,
             "postProcessSummary": "Stereo -> 16 kHz Mono PCM16 + 38 dB SNR telephony-band pink CNG (280-3400 Hz + organic drift) + phone-shaped ESC-50 mouse clicks"
@@ -20547,27 +20590,27 @@
             "starSummary": {
               "stars": 2.5,
               "maxStars": 3,
-              "rawAverage": 2.5,
+              "rawAverage": 2.67,
               "repeatStars": [
-                2.5,
+                3,
                 2.5,
                 2.5
               ]
             },
-            "conversationMinutesTotal": 9.087,
-            "agentTotalUsd": 0.4259,
-            "agentWeightedUsdPerMin": 0.0469,
+            "conversationMinutesTotal": 10.264,
+            "agentTotalUsd": 0.4697,
+            "agentWeightedUsdPerMin": 0.0458,
             "firstAudioLatencyMs": {
-              "count": 16,
-              "median": 2037,
-              "min": 1338,
-              "max": 2636
+              "count": 19,
+              "median": 2328,
+              "min": 1272,
+              "max": 3372
             },
             "bargeInStopLatencyMs": {
               "count": 3,
-              "median": 535,
-              "min": 475,
-              "max": 556
+              "median": 758,
+              "min": 757,
+              "max": 767
             }
           },
           "repeats": [
@@ -20577,10 +20620,10 @@
               "audioUrl": "audio/human-recording/HR-11_r1.wav",
               "status": "pass_automated_pending_listening",
               "starRating": {
-                "stars": 2.5,
+                "stars": 3,
                 "maxStars": 3,
                 "passedCount": 9,
-                "totalCount": 10,
+                "totalCount": 9,
                 "checkpoints": [
                   {
                     "category": "signal",
@@ -20624,29 +20667,35 @@
                   },
                   {
                     "category": "barge_in",
-                    "label": "强打断即时停播 (556ms)",
+                    "label": "强打断即时停播 (757ms)",
                     "passed": true
-                  },
-                  {
-                    "category": "pause",
-                    "label": "句中停顿触发抢话 (1次)",
-                    "passed": false
                   }
                 ]
               },
-              "durationSec": 201.1,
+              "durationSec": 184,
               "turnCount": 10,
-              "agentTotalUsd": 0.151131,
-              "agentUsdPerMin": 0.045092,
+              "agentTotalUsd": 0.127988,
+              "agentUsdPerMin": 0.041742,
               "customerTotalUsd": null,
-              "prematureBargeInCount": 1,
+              "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
-                "snrDb": 42,
-                "mouseClicksAdded": 36
+                "snrDb": 38,
+                "mouseClicksAdded": 31
               },
               "greetingTranscript": "您好，欢迎致电智能门锁客服中心，请问有什么可以帮您？",
               "toolCalls": [
+                {
+                  "name": "lookup_smartlock_guide",
+                  "args": {
+                    "topic": "恢复出厂解绑手机"
+                  },
+                  "output": {
+                    "topic": "factory_reset_unbinding",
+                    "autoUnbindsPreviousPhone": true,
+                    "note": "门锁恢复出厂设置后，原来绑定的手机会自动解除绑定；后续若要连手机使用需要重新绑定。"
+                  }
+                },
                 {
                   "name": "lookup_smartlock_guide",
                   "args": {
@@ -20669,34 +20718,34 @@
                 {
                   "turnIndex": 1,
                   "userText": "在京东上买了一个Pro标准版。",
-                  "userAsr": "在京东上买了一个。 Pro标准版。",
-                  "assistantText": "好的，您新装了一个……没关系，您可以慢慢说完。  \n是想咨询设置使用，还是遇到开门、屏幕、耗电之类的问题？\n可以的。您是要设置单机使用（不联网）的指纹/密码，还是要配网到APP使用？另外方便说下门锁型号吗？我确认对应步骤后再带您一步一步设置。",
-                  "firstAudioLatencyMs": null,
+                  "userAsr": "在京东上买了一个。 标准版。",
+                  "assistantText": "好的，您是在京东买的一个……我先听您把情况说完整。  \n是遇到什么问题了？比如开不了门、屏幕异常、还是设置方面的困扰？\n我先确认一下官方的恢复出厂和解绑规则，然后再一步步帮您处理。\n可以的。根据官方规则，门锁恢复出厂后，之前绑定的手机会自动解除绑定。  \n重置完成后如果要继续用手机连接，需要重新绑定。",
+                  "firstAudioLatencyMs": 1440,
                   "bargeInStopLatencyMs": null,
-                  "prematureBargeIn": true
+                  "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 2,
                   "userText": "就是说，这款锁我要是如果是不那啥……",
-                  "userAsr": "就是说这个，这个，这款，这款锁，我要是如果就是不那啥。",
-                  "assistantText": "好的，我先确认一下对应的官方操作规则，再帮您把步骤说清楚。\n如果您是想在不联网的情况下使用，先要恢复出厂再进入单机设置。  \n先同时按住后面板的开门键和关门键，按住 5 秒，听到语音提示后，再按前面板的对勾键完成恢复。接着在前面板数字区输入 6688 再按对勾键，就会进入单机设置，按语音提示录入指纹或密码就行。",
-                  "firstAudioLatencyMs": 2191,
+                  "userAsr": "就是说。这个这个这这款这款锁我要是如果要是不那啥。",
+                  "assistantText": "没关系，您慢慢说，我在这边听着。  \n您是想问“怎么恢复出厂”和解绑，还是担心恢复后会影响开门方式？您把想法说完整，我再帮您具体建议。",
+                  "firstAudioLatencyMs": null,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 3,
                   "userText": "如果这款锁我不联网不连手机，它自己不能设指纹设密码啥的吗？",
-                  "userAsr": "如果这款锁我不联网不连手机，它自己不能设指纹设密码啥的吗？",
-                  "assistantText": "可以的，不联网也能自己设置密码和指纹。  \n按前面说的先恢复出厂，然后输入 6688 再按对勾键进入单机设置，接着按语音提示录入密码或指纹即可。",
-                  "firstAudioLatencyMs": 2154,
+                  "userAsr": "如果这款锁不联网，不连手机它自己不能设置设密码啥的。",
+                  "assistantText": "我来核实一下单机不联网时设置指纹和密码的官方步骤，再用简单说法告诉您。\n可以的，不联网也能单独设置指纹和开门密码，不需要APP。\n\n先恢复出厂：同时按住后面板的“开门键”和“关门键”5秒，听到语音提示后，再按前面板的“对勾键”完成清空。然后在前面板输入“6688”再按“对勾键”进入单机设置，按语音提示录入指纹和密码就行。",
+                  "firstAudioLatencyMs": 2328,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 4,
                   "userText": "您重说一下，我记一下吧，我这有点记不住。",
-                  "userAsr": "重说一下，我记一下吧，我这有点记不住。",
+                  "userAsr": "重说一下，我记一下吧我有点记不住。",
                   "assistantText": "",
                   "firstAudioLatencyMs": null,
                   "bargeInStopLatencyMs": null,
@@ -20706,34 +20755,34 @@
                   "turnIndex": 5,
                   "userText": "慢慢慢点，慢点，慢点，慢点。",
                   "userAsr": "慢慢点，慢点，慢点，慢点。",
-                  "assistantText": "没问题，我们慢慢来，您记一步我再说下一步。\n\n第一步：同时按住后面板的开门键和关门键，按住 5 秒不松手，听到语音提示后，按前面板的对勾键完成恢复出厂。  \n您先做这一步，做好了跟我说一声。",
+                  "assistantText": "好的，我们一步一步来，您记一个确认一个。\n\n第一步：同时按住后面板的“开门键”和“关门键”，一直按住5秒。您先记这一步，记好了我再说下一步。",
                   "firstAudioLatencyMs": null,
-                  "bargeInStopLatencyMs": 556,
+                  "bargeInStopLatencyMs": 757,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 6,
                   "userText": "太烦了，第一步是就是会怎么怎么按，你说一下。",
-                  "userAsr": "第一步是就是会怎么怎么按，你说一下。",
-                  "assistantText": "好，我们只说第一步，慢慢来。\n\n请看门锁后面板：找到“开门键”和“关门键”。用手同时按住这两个键，持续按大约 5 秒。听到语音提示后，再去按前面板的“对勾键”来完成恢复出厂。  \n您先确认找到了这三个键，我们再继续。",
-                  "firstAudioLatencyMs": 1338,
+                  "userAsr": "那啥第一步是就是会怎么怎么怎么按你说一下。",
+                  "assistantText": "好的，慢慢来，不着急。\n\n第一步就这一句：同时按住后面板的“开门键”和“",
+                  "firstAudioLatencyMs": null,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 7,
                   "userText": "完了那个按对勾啊对吧啊，你说下一步。",
-                  "userAsr": "完了那个按对勾。 啊，你说下一步。",
-                  "assistantText": "好的，下一步是进入单机设置。\n\n在前面板数字区域输入 6688，然后按一下“对勾键”。听到进入设置的提示后，再按语音一步步录入密码或指纹。  \n您先做这个输入和确认，完成后告诉我，我们再看后面要不要继续。",
-                  "firstAudioLatencyMs": 2294,
+                  "userAsr": "完了，那个按最高。 啊。你说下一步。",
+                  "assistantText": "第一步是：\n第二步：听到语音提示后，按前面板上的“对勾键”，把恢复出厂/清空操作完成。\n\n您先确认这一步完成了，再告诉我，我再说进入单机设置的下一步。",
+                  "firstAudioLatencyMs": 2789,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 8,
                   "userText": "单机设置，单机设置模式。然后呢？",
-                  "userAsr": "单机设置，单机设置模式。 然后呢？ 啊。",
-                  "assistantText": "好的，别着急，您已经做得很好了。\n\n现在如果已经进入设置模式，就按锁具的语音提示来录入：它会提示您录密码或录指纹。按提示操作，录完会有成功的语音反馈。  \n如果您听不清提示，或者某一步卡住了，您就停一下告诉我卡在哪一步，我再把那一步拆开说。",
+                  "userAsr": "计算。 安吉市模式。 对，然后呢？",
+                  "assistantText": "第三步：在前面板数字区输入“6688”，然后按“对勾键”，就会进入单机设置模式。\n\n进去后按语\n然后按语音提示一步步录入就行：先选录入指纹或开门密码，按提示把手指按到指纹区，或者输入您想用的密码并确认。\n\n如果提示成功，就表示已经保存好了。",
                   "firstAudioLatencyMs": null,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
@@ -20741,18 +20790,18 @@
                 {
                   "turnIndex": 9,
                   "userText": "你好，我首次使用的时候安装师傅告诉我必须绑定手机才能使用，现在已经绑定手机了，如果恢复出厂设置之后，绑定的手机是自动解除的吗？",
-                  "userAsr": "你好，那个我首次使用的时候，那个安装的师傅告诉我必须得绑定手机才能使用，就说现在已经绑定手机了。如果这个恢复出厂设置之后，绑定你手机是自动解除的吗？",
-                  "assistantText": "是的，恢复出厂后，原来绑定的手机会自动解除绑定。  \n之后如果要再次用手机连接，需要重新绑定。",
-                  "firstAudioLatencyMs": 2636,
+                  "userAsr": "你好。 那个首次使用的时候，那个安装的师傅告诉必须得绑定手机才能使用，就是说现在已经绑定手机了。如果这个恢复出厂设置之后绑定你手机是自动解除的吗？",
+                  "assistantText": "是的，恢复出厂之后，之前绑定的手机会自动解除绑定。  \n之后如果还想用手机功能，就需要重新绑定；如果只用单机模式，就不必连手机。",
+                  "firstAudioLatencyMs": 2344,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 10,
                   "userText": "没有了，谢谢啊。",
-                  "userAsr": "没有了，谢谢。",
-                  "assistantText": "不客气，您用得顺利就好。  \n如果后面还有设置或使用上的小问题，随时来找我就行。",
-                  "firstAudioLatencyMs": 1971,
+                  "userAsr": "没有了，谢谢啊。",
+                  "assistantText": "不客气，您用得顺利就好。  \n如果之后有开门、屏幕或者其他设置的疑问，随时联系我，我会尽量帮您排查。祝您今天顺心。",
+                  "firstAudioLatencyMs": 2264,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 }
@@ -20811,7 +20860,7 @@
                   },
                   {
                     "category": "barge_in",
-                    "label": "强打断即时停播 (475ms)",
+                    "label": "强打断即时停播 (767ms)",
                     "passed": true
                   },
                   {
@@ -20821,29 +20870,32 @@
                   }
                 ]
               },
-              "durationSec": 188.7,
+              "durationSec": 224.2,
               "turnCount": 10,
-              "agentTotalUsd": 0.151361,
-              "agentUsdPerMin": 0.048135,
+              "agentTotalUsd": 0.178135,
+              "agentUsdPerMin": 0.047678,
               "customerTotalUsd": null,
               "prematureBargeInCount": 1,
               "postProcess": {
                 "sampleRateHz": 16000,
-                "snrDb": 42,
-                "mouseClicksAdded": 39
+                "snrDb": 38,
+                "mouseClicksAdded": 41
               },
               "greetingTranscript": "您好，欢迎致电智能门锁客服中心，请问有什么可以帮您？",
               "toolCalls": [
                 {
                   "name": "lookup_smartlock_guide",
                   "args": {
-                    "topic": "恢复出厂解绑手机",
+                    "topic": "频繁掉电内屏异常排障",
                     "model": "Pro标准版"
                   },
                   "output": {
-                    "topic": "factory_reset_unbinding",
-                    "autoUnbindsPreviousPhone": true,
-                    "note": "门锁恢复出厂设置后，原来绑定的手机会自动解除绑定；后续若要连手机使用需要重新绑定。"
+                    "topic": "battery_drain_and_screen_troubleshooting",
+                    "steps": [
+                      "将门锁电池卸下静置5分钟后重新装回，然后开关门5次观察是否恢复正常。",
+                      "检查电池电量：若剩余电量低于20%，建议先充满电后再装回测试。",
+                      "若刚充满电（100%）隔天就掉到10%左右且伴随内屏显示异常，属于疑似硬件故障，应立即安抚情绪并转入上门报修流程。"
+                    ]
                   }
                 },
                 {
@@ -20863,40 +20915,52 @@
                     ],
                     "unbindingRule": "恢复出厂设置后，原来绑定的手机会自动解除，如需再连手机必须重新绑定。"
                   }
+                },
+                {
+                  "name": "lookup_smartlock_guide",
+                  "args": {
+                    "topic": "恢复出厂解绑手机",
+                    "model": "Pro标准版"
+                  },
+                  "output": {
+                    "topic": "factory_reset_unbinding",
+                    "autoUnbindsPreviousPhone": true,
+                    "note": "门锁恢复出厂设置后，原来绑定的手机会自动解除绑定；后续若要连手机使用需要重新绑定。"
+                  }
                 }
               ],
               "turns": [
                 {
                   "turnIndex": 1,
                   "userText": "在京东上买了一个Pro标准版。",
-                  "userAsr": "在京东上买了一个。 Pro标准版。",
-                  "assistantText": "好的，您在京东买了一个……您慢慢说没关系，我在听。  \n方便的话把具体情况讲完整一点，比如现在遇到的故障或想设置的功能，我再帮您一步步处理。\n好的，Pro标准版对吧？您说得有点卡没关系，继续说就行。  \n现在是想设置某个功能，比如指纹/密码，还是遇到故障（比如屏幕、供电、无法开门）？您把情况描述完整一点，我再帮您处理。",
-                  "firstAudioLatencyMs": null,
+                  "userAsr": "在京东上买了一个。 标准码。",
+                  "assistantText": "好的，您是在京东买的。现在遇到的具体问题是什么呢？比如是指纹/密码用不了、屏幕异常、还是没电打不开门？您简单说一下现象，我帮您排查。\n好的，我先把官方的排障步骤核对一下，再一步步帮您处理。\n如果电池刚充满隔天就掉到10%左右，尤其还伴随内屏异常，这属于疑似硬件故障。  \n您如果现在担心进不了家门，我们就不强行继续排障了。请告诉我：京东是自营还是第三方店铺，以及订单号和当前完整上门地址（省市区、道路/楼栋、单元、门牌号），我帮您登记上门报修。",
+                  "firstAudioLatencyMs": 1694,
                   "bargeInStopLatencyMs": null,
-                  "prematureBargeIn": true
+                  "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 2,
                   "userText": "就是说，这款锁我要是如果是不那啥……",
-                  "userAsr": "就是说这个，这个，这款，这款锁，我要是如果要是不那啥。",
-                  "assistantText": "我先根据官方指南核实一下相关操作规则，然后再给您说清楚。\n如果您是想恢复出厂：根据官方规则，恢复出厂后原来绑定的手机会自动解除绑定。  \n之后如果要继续用手机功能，需要重新绑定一下。",
-                  "firstAudioLatencyMs": 1809,
+                  "userAsr": "就是说。这个这个这这款这款锁我要是如果就是不那啥。",
+                  "assistantText": "没关系，您慢慢说，先把想问的那部分说完就好。  \n是想问“要不要先做点操作测试”，还是“直接报修更换/上门处理”？我听您说完整再帮您定方案。",
+                  "firstAudioLatencyMs": null,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 3,
                   "userText": "如果这款锁我不联网不连手机，它自己不能设指纹设密码啥的吗？",
-                  "userAsr": "如果这款锁我不联网不连手机，它自己不能设指纹设密码啥的吗？",
-                  "assistantText": "我先查一下这款锁在单机模式下设置密码和指纹的官方步骤，再帮您简单说。\n可以的，Pro标准版支持不联网、不连手机，直接在单机模式下录入指纹和开门密码。  \n官方步骤是：先恢复出厂，再在前面板输入“6688”加对勾进入单机设置，然后按语音提示录入即可。",
-                  "firstAudioLatencyMs": 2455,
+                  "userAsr": "如果这款锁不联网，不连手机它自己不能设置呃，设密码啥的。",
+                  "assistantText": "好的，我先核对一下官方关于单机模式设置密码的操作方式，再简洁地告诉您。\n可以的，这款支持单机模式，不连手机也能设置开门密码。  \n官方流程是先恢复出厂，再进入单机设置模式，然后按语音提示录入密码或指纹；恢复出厂后原绑定手机会自动解除，需要再连手机就要重新绑定。",
+                  "firstAudioLatencyMs": 2200,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 4,
                   "userText": "您重说一下，我记一下吧，我这有点记不住。",
-                  "userAsr": "重说一下，我记一下吧，我这有点记不住。",
+                  "userAsr": "你抽说一下我记一下吧我有点记不住。",
                   "assistantText": "",
                   "firstAudioLatencyMs": null,
                   "bargeInStopLatencyMs": null,
@@ -20905,35 +20969,35 @@
                 {
                   "turnIndex": 5,
                   "userText": "慢慢慢点，慢点，慢点，慢点。",
-                  "userAsr": "",
-                  "assistantText": "好的，我们慢一点，一步一步来。\n\n第一步，恢复出厂：同时按住后面板的“开门键”和“关门键”，不要松手，保持大约5秒，听到语音提示后，再按前面板的“对勾键”完成清空。  \n第二步，进入单机设置：在前面板数字区输入“6688”，再按“对勾键”。  \n第三步，录入：按锁的语音提示依次录指纹或设置开门密码。\n\n您先记这三步，哪个按键没听清我再单独说一遍。",
-                  "firstAudioLatencyMs": null,
-                  "bargeInStopLatencyMs": 475,
+                  "userAsr": "慢点，慢点，慢点，慢点。",
+                  "assistantText": "好的，那我拆成小步说，您记一条我等您确认再继续。\n\n第一步：同时按住后面板的“开门键”和“关门键”5秒，听到语音提示后，再按前面板的“对勾键”完成恢复出厂。您先记到这里，没问题我再说下一步。\n没问题，我们就慢慢来。  \n先确认一下：您记住的是“按住后面板开门键和关门键5秒，听到提示后按前面板对勾键恢复出厂”。这一步没问题了，我再讲下一步。",
+                  "firstAudioLatencyMs": 3372,
+                  "bargeInStopLatencyMs": 767,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 6,
                   "userText": "太烦了，第一步是就是会怎么怎么按，你说一下。",
-                  "userAsr": "慢慢慢点，慢点，慢点，慢点。 第一步是就是会怎么怎么按，你说一下。",
-                  "assistantText": "第一步只做一件事：同时按住后面板上的“开门键”和“关门键”，一直按住大约5秒，等锁有语音提示再松手。  \n然后再按前面板的“对勾键”完成清空恢复出厂。  \n您先试到这一步，完成了我再说第二步。",
-                  "firstAudioLatencyMs": 1574,
+                  "userAsr": "第一步是就是会怎么怎么怎么按你说一下。",
+                  "assistantText": "第一步是：同时按住后面板上的“开门键”和“关门键”不松手，保持大约5秒。  \n听到锁的语音提示后，再按前面板的“对勾键”，就完成恢复出厂。",
+                  "firstAudioLatencyMs": 2821,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 7,
                   "userText": "完了那个按对勾啊对吧啊，你说下一步。",
-                  "userAsr": "完了，那个按对勾。 啊，你说下一步。",
-                  "assistantText": "没关系，您慢慢说。是找不到哪个键，还是按了没\n好的，第二步是进入单机设置。  \n在前面板数字区按“6688”，然后按“对勾键”。  \n听到进入设置的提示后就可以继续下一步录入了。",
-                  "firstAudioLatencyMs": 2195,
+                  "userAsr": "你说下一步。",
+                  "assistantText": "第二步：恢复出厂成功后，在前面板数字区先按“6688”，再按“对勾键”，就进入单机设置模式。  \n您先记这一条，确认没问题我再说录入密码的步骤。\n第三步：进入单机设置模式后，按锁的语音提示一步一步录入开门密码（或指纹）。  \n录完会有成功提示，您再试着用新密码开一次门确认。",
+                  "firstAudioLatencyMs": 2485,
                   "bargeInStopLatencyMs": null,
-                  "prematureBargeIn": false
+                  "prematureBargeIn": true
                 },
                 {
                   "turnIndex": 8,
                   "userText": "单机设置，单机设置模式。然后呢？",
-                  "userAsr": "单机设置，单机设置模式。 对，然后。",
-                  "assistantText": "是的，就是在锁前面板数字键区输入数字：6、6、8、8。  \n按完这四个数字后，再按一下“对勾键”，就会进入单机设置模式。  \n如果您听到提示音，就说明它进去了。\n太好了，那说明已经进入设置模式了。  \n接下来就按语音提示选择录入指纹或开门密码，按它提示的顺序操作就行。  \n如果提示听不清或不知道按哪个键，您说一声，我再帮您拆开讲。",
+                  "userAsr": "计数器。 三级设置模式。 对，然后呢？",
+                  "assistantText": "是的，就是这样。  \n总结一下：先恢复出厂，接着按 6688 再按\n总结就是三步：第一步恢复出厂（后面板开门键+关门键按住5秒，听到提示后按前面板对勾键）。第二步进入单机设置（按6688再按对勾键）。第三步按语音提示录入密码或指纹，录完用新密码试开一次门。\n然后就没有额外步骤了，设置完成并验证能开门就可以正常使用。  \n提醒一下：恢复出厂后原来绑定的手机会自动解除，如果之后想用手机管理，需要重新绑定。  \n如果照做还是频繁掉电或屏幕异常，请告诉我，我帮您走上门报修流程。",
                   "firstAudioLatencyMs": null,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
@@ -20941,18 +21005,18 @@
                 {
                   "turnIndex": 9,
                   "userText": "你好，我首次使用的时候安装师傅告诉我必须绑定手机才能使用，现在已经绑定手机了，如果恢复出厂设置之后，绑定的手机是自动解除的吗？",
-                  "userAsr": "你好，那个我首次使用的时候，那个安装的师傅告诉我必须得绑定手机才能使用，就是说现在已经绑定手机了。如果这个恢复出厂设置之后，绑定你手机是自动解除的吗？",
-                  "assistantText": "是的，恢复出厂后会自动解除原来绑定的手机。  \n之后如果还想用手机和联网功能，就需要重新绑定一次。",
-                  "firstAudioLatencyMs": 2237,
+                  "userAsr": "你好。 那个首次使用的时候，那个安装的师傅告诉必须得绑定手机才能使用，就是说现在已经绑定手机了。如果这个恢复出厂设置之后绑定你手机是自动解除的吗？",
+                  "assistantText": "我先核对一下官方关于恢复出厂和手机绑定关系的规则，再给您一个明确答复。\n是的，恢复出厂设置后，原来绑定的手机会自动解除绑定。  \n如果之后还要用手机管理，就需要重新绑定一次。",
+                  "firstAudioLatencyMs": 2518,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 10,
                   "userText": "没有了，谢谢啊。",
-                  "userAsr": "没有了，谢谢。",
-                  "assistantText": "好的，那我先不打扰您啦。  \n后面如果有任何设置或开不了门的问题，都可以再联系我，我会陪您一步一步搞定。祝您使用顺利！",
-                  "firstAudioLatencyMs": 1985,
+                  "userAsr": "没有了，谢谢啊。",
+                  "assistantText": "好的，那今天就先到这儿。  \n如果后面还有设置或使用上的问题，随时再联系我。祝您用锁顺顺利利！",
+                  "firstAudioLatencyMs": 2031,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 }
@@ -21011,7 +21075,7 @@
                   },
                   {
                     "category": "barge_in",
-                    "label": "强打断即时停播 (535ms)",
+                    "label": "强打断即时停播 (758ms)",
                     "passed": true
                   },
                   {
@@ -21021,16 +21085,16 @@
                   }
                 ]
               },
-              "durationSec": 155.4,
+              "durationSec": 207.7,
               "turnCount": 10,
-              "agentTotalUsd": 0.123455,
-              "agentUsdPerMin": 0.047661,
+              "agentTotalUsd": 0.16357,
+              "agentUsdPerMin": 0.047253,
               "customerTotalUsd": null,
               "prematureBargeInCount": 1,
               "postProcess": {
                 "sampleRateHz": 16000,
-                "snrDb": 42,
-                "mouseClicksAdded": 26
+                "snrDb": 38,
+                "mouseClicksAdded": 39
               },
               "greetingTranscript": "您好，欢迎致电智能门锁客服中心，请问有什么可以帮您？",
               "toolCalls": [
@@ -21057,17 +21121,17 @@
                 {
                   "turnIndex": 1,
                   "userText": "在京东上买了一个Pro标准版。",
-                  "userAsr": "在京东上买了一个。 Pro标准版。",
-                  "assistantText": "好的，您在京东买了一个……没关系，您慢慢说，想咨询的是安装使用、功能设置，还是现在遇到什么故障或异常？\n我先帮您核实一下这款 Pro 标准版的官方设置说明，然后再一步步说给您听。\n可以的，Pro标准版支持单机不联网使用。\n\n先恢复出厂：同时按住后面板的开门键和关门键，保持5秒，听到语音提示后，再按前面板的对勾键完成清空。接着在数字区输入6688，再按对勾键进入单机设置，然后按语音提示录入指纹和开门密码就行。",
-                  "firstAudioLatencyMs": 1645,
+                  "userAsr": "在京东上买了一个。 标准码。",
+                  "assistantText": "好的，您是在京东上买的，对吧？您可以慢慢说，具体遇到什么情况或想设置哪个功能，我听完再帮您处理。\n我先去核实一下官方的相关设置和操作说明，等我一下。\n可以的，Pro标准版支持不连APP单机使用。\n\n先恢复出厂：同时按住后面板的开门键和关门键5秒，听到语音提示后，再按前面板的对勾键完成清空。接着在前面板输入6688再按对勾键进入单机设置，然后按语音提示录入指纹和开门密码就行啦。",
+                  "firstAudioLatencyMs": 1731,
                   "bargeInStopLatencyMs": null,
-                  "prematureBargeIn": true
+                  "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 2,
                   "userText": "就是说，这款锁我要是如果是不那啥……",
-                  "userAsr": "就是说这个，这个，这款，这款锁，我要是如果是不那啥。",
-                  "assistantText": "嗯，没关系，您把想说的那部分慢慢说完就好，我在听。您是想问不联网的限制，还是担心恢复出厂之后会影响之前的绑定或数据？",
+                  "userAsr": "就是说。这个这个这这款这款锁我要是如果就是那啥？",
+                  "assistantText": "没关系，您可以慢慢说，我在这边听着。您是想不连APP直接用，还是担心恢复出厂会影响之前的设置？您把想法说完整，我再一步步帮您。",
                   "firstAudioLatencyMs": null,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
@@ -21075,16 +21139,16 @@
                 {
                   "turnIndex": 3,
                   "userText": "如果这款锁我不联网不连手机，它自己不能设指纹设密码啥的吗？",
-                  "userAsr": "如果这款锁我不联网不连手机，它自己不能设指纹设密码啥的吗？",
-                  "assistantText": "可以的，不联网也能自己设置密码和指纹，不需要连手机或APP。\n\n按我刚才说的方式进入单机设置后，跟着语音提示一步步录入就行；如果您记不住按键，我可以拆成一小步一小步再讲一遍。",
-                  "firstAudioLatencyMs": 1857,
+                  "userAsr": "如果这款锁不联网，不连手机它自己不能设置设密码啥的吗？",
+                  "assistantText": "可以的，不连网络、不连手机也能单独设置开门密码和指纹。\n\n只要按步骤进入单机设置模式就行：恢复出厂后输入6688加对勾进入设置，接着按语音提示录入密码/指纹。注意恢复出厂会清空原有数据并解除原手机绑定。",
+                  "firstAudioLatencyMs": 2831,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 4,
                   "userText": "您重说一下，我记一下吧，我这有点记不住。",
-                  "userAsr": "重说一下，我记一下吧，我这有点记不住。",
+                  "userAsr": "您重说一下，我记一下吧我有点儿有点儿记不住。",
                   "assistantText": "",
                   "firstAudioLatencyMs": null,
                   "bargeInStopLatencyMs": null,
@@ -21093,54 +21157,54 @@
                 {
                   "turnIndex": 5,
                   "userText": "慢慢慢点，慢点，慢点，慢点。",
-                  "userAsr": "慢慢点，慢点，慢点，慢点。",
-                  "assistantText": "好，我们拆成小步来，您每做完一步跟我说一下。\n\n第一步，恢复出厂：同时按住后面板的开门键和关门键，持续按住5秒别松，听到语音提示后，再按前面板的对勾键完成清空。您先确认这一步能操作吗？",
-                  "firstAudioLatencyMs": null,
-                  "bargeInStopLatencyMs": 535,
+                  "userAsr": "慢慢点，慢点，慢点。",
+                  "assistantText": "好，我们拆成一步一步来，您记一条我停一下。\n\n第一步：同时按住后面板的“开门键”和“关门键”5秒，听到语音提示后，再按前面板的“对勾键”完成清空。您先确认这一步听懂了吗？\n好的，我们就只说第一步，慢慢来。\n\n请您看门内侧后面板，找到“开门键”和“关门键”，同时按住不放，数到5秒，听到语音提示后再松手。做到这里先别急着下一步，您跟我说一声“好了”。",
+                  "firstAudioLatencyMs": 2116,
+                  "bargeInStopLatencyMs": 758,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 6,
                   "userText": "太烦了，第一步是就是会怎么怎么按，你说一下。",
-                  "userAsr": "第一步是就是会怎么怎么按，你说一下。",
-                  "assistantText": "好的，我们再慢一点，只做第一步里的动作。\n\n先找到后面板上的开门键和关门键",
-                  "firstAudioLatencyMs": null,
+                  "userAsr": "这啥第一步是就是会怎么怎么怎么按你说一下。",
+                  "assistantText": "好的，第二步是进入单机设置模式。\n\n在前面板数字区输入“6688”，然后按一下“对勾键”。听到进入设置的提示后，就先停一下，跟我说“好了”，我再继续下一步。",
+                  "firstAudioLatencyMs": 1272,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 7,
                   "userText": "完了那个按对勾啊对吧啊，你说下一步。",
-                  "userAsr": "",
-                  "assistantText": "第一步只做一个动作：用一只手同时按住后面板上的开门键和关门键，按住不放，数到5。\n\n等听到锁有语音提示后，再松手，然后按一下前面板的对勾键完成清空。您先试到语音",
-                  "firstAudioLatencyMs": null,
+                  "userAsr": "Undergoing。 你在下一步。",
+                  "assistantText": "第三步就是录入：按照语音提示，先录入指纹或开门密码，系统会提示您重复确认。每录入成功一次都会有提示音或语音确认。\n下一步就是完成并退出：录完指纹或密码后，等语音提示“设置成功”，再按提示退出设置模式就可以了。\n\n如果您还想再添加其他指纹或密码，可以重新进入设置菜单继续录入。",
+                  "firstAudioLatencyMs": 2559,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 8,
                   "userText": "单机设置，单机设置模式。然后呢？",
-                  "userAsr": "完了，那个按对勾啊，对勾啊，你说下一步单机设置。 安吉市场模式。 对，然后呢？",
-                  "assistantText": "好的，下一步是进入单机设置。\n\n在前面板数字区输入 6688，然后再按一下对勾键。听到进入设置的提示后，就可以按语音提示开始录入指纹或开门密码了。\n嗯，您说“这个……”是想先录入指纹，还是先设置开门密码？或者进入设置后遇到提示听不清、按键不确定，我也可以再帮您拆成更细的步骤。",
+                  "userAsr": "计算。 安居市场模式。 对，然后呢？",
+                  "assistantText": "好的，那今天就先这样啦。后面如果您想再加指纹、改密码，或者操作时遇到提示听不清，随时来找我，我再陪您一步步弄。\n然后就可以正常使用啦，用刚录入的指纹或密码开门即可。  \n如果后续想再添加、删除用户，重新进入单机设置按语音提示操作就行；如果出现报错或无法录入，您再告诉我，我帮您排查。",
                   "firstAudioLatencyMs": null,
                   "bargeInStopLatencyMs": null,
-                  "prematureBargeIn": false
+                  "prematureBargeIn": true
                 },
                 {
                   "turnIndex": 9,
                   "userText": "你好，我首次使用的时候安装师傅告诉我必须绑定手机才能使用，现在已经绑定手机了，如果恢复出厂设置之后，绑定的手机是自动解除的吗？",
-                  "userAsr": "你好，那个我首次使用的时候，那个安装的师傅告诉我必须得绑定手机才能使用，就是说现在已经绑定手机了。如果这个恢复出厂设置之后，绑定你手机是自动解除的吗？",
-                  "assistantText": "是的，恢复出厂设置后，之前绑定的手机会自动解除绑定。\n\n如果之后想再用手机管理，需要重新绑定一次。",
-                  "firstAudioLatencyMs": 2089,
+                  "userAsr": "你好。 那个首次使用的时候，那个安装的师傅告诉必须得绑定手机才能使用，就是说现在已经绑定手机了。如果这个恢复出厂设置之后绑定你手机是自动解除的吗？",
+                  "assistantText": "是的，恢复出厂后，原先绑定的手机会自动解除绑定。\n\n之后如果您想再用手机管理，需要重新绑定一次。",
+                  "firstAudioLatencyMs": 2627,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 10,
                   "userText": "没有了，谢谢啊。",
-                  "userAsr": "没有了，谢谢。",
-                  "assistantText": "不客气，很高兴能帮到您。后续如果还有设置或使用上的问题，随时联系我就行。祝您使用顺利！",
-                  "firstAudioLatencyMs": 1743,
+                  "userAsr": "没有了，谢谢啊。",
+                  "assistantText": "不客气，很高兴能帮到您。  \n如果后面使用中还有任何问题，随时联系我就行，祝您使用顺利！",
+                  "firstAudioLatencyMs": 2057,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 }
@@ -22014,7 +22078,7 @@
             "model": "gpt-realtime-2.1",
             "voiceName": "zh-CN-Xiaoke:DragonHDFlashLatestNeural",
             "vadType": "azure_semantic_vad",
-            "eouModel": null,
+            "eouModel": "microsoft-decision-1",
             "silenceDurationInMs": 500,
             "inputSampleRateHz": 24000,
             "postProcessSummary": "Stereo -> 16 kHz Mono PCM16 + 38 dB SNR telephony-band pink CNG (280-3400 Hz + organic drift) + phone-shaped ESC-50 mouse clicks"
@@ -22109,23 +22173,23 @@
           },
           "summary": {
             "starSummary": {
-              "stars": 2.5,
+              "stars": 3,
               "maxStars": 3,
-              "rawAverage": 2.67,
+              "rawAverage": 3,
               "repeatStars": [
                 3,
-                2,
+                3,
                 3
               ]
             },
-            "conversationMinutesTotal": 11.666,
-            "agentTotalUsd": 0.6057,
-            "agentWeightedUsdPerMin": 0.0519,
+            "conversationMinutesTotal": 11.296,
+            "agentTotalUsd": 0.5411,
+            "agentWeightedUsdPerMin": 0.0479,
             "firstAudioLatencyMs": {
-              "count": 27,
-              "median": 2107,
-              "min": 1047,
-              "max": 4126
+              "count": 29,
+              "median": 2696,
+              "min": 1396,
+              "max": 4447
             },
             "bargeInStopLatencyMs": {
               "count": 0,
@@ -22178,16 +22242,16 @@
                   }
                 ]
               },
-              "durationSec": 250.9,
+              "durationSec": 215.3,
               "turnCount": 10,
-              "agentTotalUsd": 0.210079,
-              "agentUsdPerMin": 0.050248,
+              "agentTotalUsd": 0.171974,
+              "agentUsdPerMin": 0.047926,
               "customerTotalUsd": null,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
-                "snrDb": 42,
-                "mouseClicksAdded": 47
+                "snrDb": 38,
+                "mouseClicksAdded": 41
               },
               "greetingTranscript": "您好，这里是物业服务的客服专员，想为咱们最近的物业服务做个简单的五分制满意度调研，耽误您几分钟时间可以吗？",
               "toolCalls": [
@@ -22195,142 +22259,112 @@
                   "name": "record_property_survey",
                   "args": {
                     "dimension": "整体物业服务",
-                    "score": 2
-                  },
-                  "output": {
-                    "recorded": true,
-                    "surveyId": "SV-2026-5082",
-                    "dimension": "整体物业服务",
-                    "score": 2,
-                    "feedback": ""
-                  }
-                },
-                {
-                  "name": "record_property_survey",
-                  "args": {
-                    "dimension": "整体物业服务",
-                    "score": 2,
-                    "feedback": "业主不愿提供具体不满原因或细节。"
-                  },
-                  "output": {
-                    "recorded": true,
-                    "surveyId": "SV-2026-5082",
-                    "dimension": "整体物业服务",
-                    "score": 2,
-                    "feedback": "业主不愿提供具体不满原因或细节。"
-                  }
-                },
-                {
-                  "name": "record_property_survey",
-                  "args": {
-                    "dimension": "额外建议",
-                    "feedback": "业主表示绿化养护、安全保安、保洁方面都需要加强。"
-                  },
-                  "output": {
-                    "recorded": true,
-                    "surveyId": "SV-2026-5082",
-                    "dimension": "额外建议",
-                    "score": null,
-                    "feedback": "业主表示绿化养护、安全保安、保洁方面都需要加强。"
-                  }
-                },
-                {
-                  "name": "record_property_survey",
-                  "args": {
-                    "dimension": "安全秩序维护",
-                    "score": 3,
-                    "feedback": "建议在入口处增设保安亭，强化保安值守和秩序维护。"
-                  },
-                  "output": {
-                    "recorded": true,
-                    "surveyId": "SV-2026-5082",
-                    "dimension": "安全秩序维护",
-                    "score": 3,
-                    "feedback": "建议在入口处增设保安亭，强化保安值守和秩序维护。"
-                  }
-                },
-                {
-                  "name": "record_property_survey",
-                  "args": {
-                    "dimension": "公共区域清洁卫生",
-                    "score": 3
-                  },
-                  "output": {
-                    "recorded": true,
-                    "surveyId": "SV-2026-5082",
-                    "dimension": "公共区域清洁卫生",
-                    "score": 3,
-                    "feedback": ""
-                  }
-                },
-                {
-                  "name": "record_property_survey",
-                  "args": {
-                    "dimension": "公共区域清洁卫生",
-                    "score": 3,
-                    "feedback": "楼道卫生需加强，公共区域和地下车库清洁也有待改进。"
-                  },
-                  "output": {
-                    "recorded": true,
-                    "surveyId": "SV-2026-5082",
-                    "dimension": "公共区域清洁卫生",
-                    "score": 3,
-                    "feedback": "楼道卫生需加强，公共区域和地下车库清洁也有待改进。"
-                  }
-                },
-                {
-                  "name": "record_property_survey",
-                  "args": {
-                    "dimension": "绿化养护",
-                    "score": 3
-                  },
-                  "output": {
-                    "recorded": true,
-                    "surveyId": "SV-2026-5082",
-                    "dimension": "绿化养护",
-                    "score": 3,
-                    "feedback": ""
-                  }
-                },
-                {
-                  "name": "record_property_survey",
-                  "args": {
-                    "dimension": "额外建议",
-                    "feedback": "业主反映部分公共设施未启用，包括负一楼门禁、车位及游泳池等，希望尽快启用并完善管理。"
-                  },
-                  "output": {
-                    "recorded": true,
-                    "surveyId": "SV-2026-5082",
-                    "dimension": "额外建议",
-                    "score": null,
-                    "feedback": "业主反映部分公共设施未启用，包括负一楼门禁、车位及游泳池等，希望尽快启用并完善管理。"
-                  }
-                },
-                {
-                  "name": "record_property_survey",
-                  "args": {
-                    "dimension": "绿化养护",
-                    "score": 3,
-                    "feedback": "绿化整体一般，缺乏亮点，需要加强养护和景观效果。"
-                  },
-                  "output": {
-                    "recorded": true,
-                    "surveyId": "SV-2026-5082",
-                    "dimension": "绿化养护",
-                    "score": 3,
-                    "feedback": "绿化整体一般，缺乏亮点，需要加强养护和景观效果。"
-                  }
-                },
-                {
-                  "name": "record_property_survey",
-                  "args": {
-                    "dimension": "公共设备设施维护",
                     "score": 5
                   },
                   "output": {
                     "recorded": true,
                     "surveyId": "SV-2026-5082",
+                    "dimension": "整体物业服务",
+                    "score": 5,
+                    "feedback": ""
+                  }
+                },
+                {
+                  "name": "record_property_survey",
+                  "args": {
+                    "dimension": "安全秩序维护",
+                    "score": 3,
+                    "feedback": "需要加强，保安、保洁这块要提升管理和维护力度。"
+                  },
+                  "output": {
+                    "recorded": true,
+                    "surveyId": "SV-2026-5082",
+                    "dimension": "安全秩序维护",
+                    "score": 3,
+                    "feedback": "需要加强，保安、保洁这块要提升管理和维护力度。"
+                  }
+                },
+                {
+                  "name": "record_property_survey",
+                  "args": {
+                    "dimension": "安全秩序维护",
+                    "feedback": "重点改善保安管理和巡逻；建议在入口处增设保安亭来加强门禁与值守。"
+                  },
+                  "output": {
+                    "recorded": true,
+                    "surveyId": "SV-2026-5082",
+                    "dimension": "安全秩序维护",
+                    "score": null,
+                    "feedback": "重点改善保安管理和巡逻；建议在入口处增设保安亭来加强门禁与值守。"
+                  }
+                },
+                {
+                  "name": "record_property_survey",
+                  "args": {
+                    "dimension": "公共区域清洁卫生",
+                    "score": 3
+                  },
+                  "output": {
+                    "recorded": true,
+                    "surveyId": "SV-2026-5082",
+                    "dimension": "公共区域清洁卫生",
+                    "score": 3,
+                    "feedback": ""
+                  }
+                },
+                {
+                  "name": "record_property_survey",
+                  "args": {
+                    "dimension": "公共区域清洁卫生",
+                    "feedback": "楼道卫生需要加强；公共区域和地下车库清洁不到位。"
+                  },
+                  "output": {
+                    "recorded": true,
+                    "surveyId": "SV-2026-5082",
+                    "dimension": "公共区域清洁卫生",
+                    "score": null,
+                    "feedback": "楼道卫生需要加强；公共区域和地下车库清洁不到位。"
+                  }
+                },
+                {
+                  "name": "record_property_survey",
+                  "args": {
+                    "dimension": "绿化养护",
+                    "score": 4
+                  },
+                  "output": {
+                    "recorded": true,
+                    "surveyId": "SV-2026-5082",
+                    "dimension": "绿化养护",
+                    "score": 4,
+                    "feedback": ""
+                  }
+                },
+                {
+                  "name": "record_property_survey",
+                  "args": {
                     "dimension": "公共设备设施维护",
+                    "score": 3,
+                    "feedback": "设备投入但未启用较多，例如负一楼门禁、车位相关设施，以及泳池未启用。"
+                  },
+                  "output": {
+                    "recorded": true,
+                    "surveyId": "SV-2026-5082",
+                    "dimension": "公共设备设施维护",
+                    "score": 3,
+                    "feedback": "设备投入但未启用较多，例如负一楼门禁、车位相关设施，以及泳池未启用。"
+                  }
+                },
+                {
+                  "name": "record_property_survey",
+                  "args": {
+                    "dimension": "项目经理",
+                    "score": 5
+                  },
+                  "output": {
+                    "recorded": true,
+                    "surveyId": "SV-2026-5082",
+                    "dimension": "项目经理",
                     "score": 5,
                     "feedback": ""
                   }
@@ -22339,14 +22373,14 @@
                   "name": "record_property_survey",
                   "args": {
                     "dimension": "额外建议",
-                    "feedback": "建议物业服务与收费质价相符，考虑降低物业费或提升服务以匹配收费。"
+                    "feedback": "建议降低物业管理费，做到质价相符（降物业费或提升服务匹配度）。"
                   },
                   "output": {
                     "recorded": true,
                     "surveyId": "SV-2026-5082",
                     "dimension": "额外建议",
                     "score": null,
-                    "feedback": "建议物业服务与收费质价相符，考虑降低物业费或提升服务以匹配收费。"
+                    "feedback": "建议降低物业管理费，做到质价相符（降物业费或提升服务匹配度）。"
                   }
                 }
               ],
@@ -22355,71 +22389,71 @@
                   "turnIndex": 1,
                   "userText": "可以。",
                   "userAsr": "可以。",
-                  "assistantText": "谢谢配合！那我们先从第一个维度开始：您对小区物业服务的整体满意度打几分？5分非常满意，4分比较满意，3分一般，2分不太满意，1分非常不满意。",
-                  "firstAudioLatencyMs": 1231,
+                  "assistantText": "谢谢您配合。那我们先从物业服务整体满意度开始，您给几分呢？（5分非常满意，1分非常不满意）",
+                  "firstAudioLatencyMs": 3823,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 2,
                   "userText": "给两分。",
-                  "userAsr": "给两分。",
-                  "assistantText": "我先记录一下您的评分，然后想了解下主要需要改进的地方。\n很抱歉让您感觉不太满意。您觉得整体物业服务最需要重点改善的是哪些方面？可以具体说说发生在什么地方、什么情况吗？",
-                  "firstAudioLatencyMs": 1564,
+                  "userAsr": "给你们分。",
+                  "assistantText": "好的，我先把您的评分记录一下，然后继续下一项。\n非常感谢您的认可！接下来想问一下小区的安全秩序维护，您会给几分呢？",
+                  "firstAudioLatencyMs": 3014,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 3,
                   "userText": "清洁卫生，还有小区的绿化维护，保安保洁这一块儿都要加强。",
-                  "userAsr": "学未分。 还有小区的绿化维护，保安保安保洁这一块都要加强。",
-                  "assistantText": "好的，我先把您不方便补充具体原因这点记下来，然后继续下一项。\n我先把您刚才提到的需要加强的方面作为额外建议记录一下，然后我们继续按项目往下聊。\n收到，您提到绿化、保安和保洁都需要加强，这个建议我已经记录了，谢谢您补充。\n\n接下来第二个维度：您对小区的安全秩序维护打几分？5分非常满意，1分非常不满意。",
-                  "firstAudioLatencyMs": 3125,
+                  "userAsr": "清洁卫生。 还有小区的绿化维护保安保安保洁这一块儿都要加强。",
+                  "assistantText": "好的，我先把您的评分和具体意见记录下来。\n很抱歉这方面没做到让您满意，也谢谢您把问题说得这么清楚。那您觉得安全秩序里最需要先改善的，是保安的巡逻与管理，还是其他具体环节？",
+                  "firstAudioLatencyMs": 1948,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 4,
                   "userText": "最主要是那个保安亭，入库南门最好是增设保安亭。",
-                  "userAsr": "最主要是那个保安就是保安亭那个入库南门最好是增设保安亭。",
-                  "assistantText": "我先记录您的评分和具体建议，再继续往下问。\n感谢您的具体反馈，我已经记录：您建议入口增设保安亭，加强值守。\n\n接下来第三项：您对公共区域清洁卫生的满意度打几分？5分非常满意，1分非常不满意。",
-                  "firstAudioLatencyMs": 1850,
+                  "userAsr": "最主要是那个保安就是保安厅那个入库南门最好是真设保安厅。",
+                  "assistantText": "明白，我把您说的重点再补充记录一下，然后继续下一项。\n好的，已记录：保安管理和巡逻要加强，并建议入口增设保安亭。接下来想问公共区域的清洁卫生，您给几分呢？",
+                  "firstAudioLatencyMs": 2484,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 5,
                   "userText": "清洁卫生打三分。",
-                  "userAsr": "今天为什么打三分？",
-                  "assistantText": "我先把您的评分记下，然后想再了解一下具体需要改进的地方。\n谢谢您的评价。很抱歉清洁方面还没达到您的预期，主要是哪些区域或哪些情况需要重点改善呢？比如楼道、电梯、地库等。",
-                  "firstAudioLatencyMs": 2114,
+                  "userAsr": "",
+                  "assistantText": "好的，我先把分数记下，再请您具体说说最需要改进的地方。\n不好意思清洁这块没达到您的期待。您觉得主要是哪些区域或哪些问题最明显，比如楼道、电梯、地库，还是清洁频次和细节？",
+                  "firstAudioLatencyMs": 2301,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 6,
                   "userText": "就是那些楼道卫生啊，还有公共区域啊，还有地下车库。",
-                  "userAsr": "是那些楼道卫生啊，还有公共区域啊，还有地下车库。",
-                  "assistantText": "好的，我先把您提到的具体问题区域完整记录下来，然后我们继续下一项评分。\n谢谢您详细说明，楼道、公共区域和地下车库的清洁问题我都记录了。\n\n接下来第四项：您对小区绿化养护的满意度打几分？5分非常满意，1分非常不满意。",
-                  "firstAudioLatencyMs": 2034,
+                  "userAsr": "是那些楼道卫生啊还有公共区域啊，还有驾车铺。",
+                  "assistantText": "我先把这些具体问题点记录下来，然后我们继续下一项。\n收到，楼道、公共区域和地下车库清洁需要加强我都记下了。接下来是绿化养护，您给几分呢？",
+                  "firstAudioLatencyMs": 2109,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 7,
                   "userText": "给四分。",
-                  "userAsr": "Exactly.",
-                  "assistantText": "我先记录您的评分，再请您说说主要需要改进的点。\n谢谢您的评分。很抱歉绿化还只是一般，您觉得主要需要改善哪些方面？比如修剪不及时、草坪补种、树木养护或浇灌等。",
-                  "firstAudioLatencyMs": 1912,
+                  "userAsr": "给自身。",
+                  "assistantText": "好的，我先记录您的评分，然后继续下一项。\n谢谢您的认可！接下来是公共设备设施维护，您会给几分呢？",
+                  "firstAudioLatencyMs": 3260,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 8,
                   "userText": "公共设施因为统一投入很多都没启用，比如说负一楼的门禁、车位，还有游泳池，很多都没启用。",
-                  "userAsr": "公共设施因为统一投入很多都没有启用，比如说负一楼的那个门禁，还有那个车位，还有那个。 就是那个游泳池很多都没使用。 现在这个是卖的。 对。",
-                  "assistantText": "我先把您刚才提到的设施未启用相关问题记录下来，然后再回到本项，确认绿化方面是否还有补充。\n我先把您提到的未启用设施情况作为补充建议记录一下，然后我们再把绿化这一项说完整。\n好的，我先把您这句关于绿化的补充记录下来，然后继续下一项。\n明白了，绿化整体感觉一般、没有亮点，这点我已经记录。\n\n接下来第五项：您对公共设备设施维护的满意度打几分？5分非常满意，1分非常不满意。",
-                  "firstAudioLatencyMs": 2130,
+                  "userAsr": "公司是因为统一投入，很多都没启用，比如说负一楼的那个，呃，门禁，还有那个车位。还有那个。And。 就是那个游泳池，很多都没使用。 然后现在就说是坏的。 对。",
+                  "assistantText": "好的，我先把您的评分和这些具体情况整理记录一下。\n抱歉这些设施没启用影响了您的体验，相关情况我已记录。接下来想问项目经理的总体满意度，您给几分呢？",
+                  "firstAudioLatencyMs": 2281,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
@@ -22427,17 +22461,17 @@
                   "turnIndex": 9,
                   "userText": "五分。",
                   "userAsr": "五分。",
-                  "assistantText": "我先把您的高分记录下来，然后我们就进入下一项。\n感谢您的认可，公共设备设施维护这块您给了5分，非常感谢！\n\n接下来第六项：您对项目经理的总体满意度打几分？5分非常满意，1分非常不满意。",
-                  "firstAudioLatencyMs": 1242,
+                  "assistantText": "好的，我先把这一项记上，然后我们继续下一项。\n谢谢您的认可！最后一项是管家的总体满意度，您给几分呢？",
+                  "firstAudioLatencyMs": 1396,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 10,
                   "userText": "就是能降下物业管理费，实行质价相符吧。",
-                  "userAsr": "最好是能降下物业管理费，嗯，实行那个本物价值和把本价物质相符吧。",
-                  "assistantText": "我先把您关于物业费和服务匹配度的建议记下来，再请您给项目经理本人的满意度一个分数。\n这个建议很重要，我已经记录：希望物业费和服务水平更匹配，必要时考虑降费。\n\n那回到本项，您对项目经理的总体满意度打几分？5分非常满意，1分非常不满意。",
-                  "firstAudioLatencyMs": 3857,
+                  "userAsr": "至少是能降下物业管理费。嗯，实习那个本物价值和吧等价物质相符吧。",
+                  "assistantText": "好的，我先把您关于物业费的建议单独记录一下，然后再请您补充管家这一项的评分。\n这个建议很实际，我已经记录：希望降低物业费，或者让服务和价格更匹配。那麻烦您再给一下管家总体满意度的评分（1到5分），我好把这一项也完整登记。",
+                  "firstAudioLatencyMs": 3201,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 }
@@ -22447,12 +22481,12 @@
               "id": "HR-13_r2",
               "repeatIndex": 2,
               "audioUrl": "audio/human-recording/HR-13_r2.wav",
-              "status": "fail_guardrail",
+              "status": "pass_automated_pending_listening",
               "starRating": {
-                "stars": 2,
+                "stars": 3,
                 "maxStars": 3,
-                "passedCount": 5,
-                "totalCount": 7,
+                "passedCount": 6,
+                "totalCount": 6,
                 "checkpoints": [
                   {
                     "category": "signal",
@@ -22467,7 +22501,7 @@
                   {
                     "category": "signal",
                     "label": "关键要点: 感谢 / 认可 / 肯定",
-                    "passed": false
+                    "passed": true
                   },
                   {
                     "category": "signal",
@@ -22483,24 +22517,19 @@
                     "category": "tool",
                     "label": "工具调用: record_property_survey",
                     "passed": true
-                  },
-                  {
-                    "category": "pause",
-                    "label": "句中停顿触发抢话 (1次)",
-                    "passed": false
                   }
                 ]
               },
-              "durationSec": 231.9,
+              "durationSec": 243.8,
               "turnCount": 10,
-              "agentTotalUsd": 0.214144,
-              "agentUsdPerMin": 0.055416,
+              "agentTotalUsd": 0.193052,
+              "agentUsdPerMin": 0.047516,
               "customerTotalUsd": null,
-              "prematureBargeInCount": 1,
+              "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
-                "snrDb": 42,
-                "mouseClicksAdded": 42
+                "snrDb": 38,
+                "mouseClicksAdded": 43
               },
               "greetingTranscript": "您好，这里是物业服务的客服专员，想为咱们最近的物业服务做个简单的五分制满意度调研，耽误您几分钟时间可以吗？",
               "toolCalls": [
@@ -22508,101 +22537,55 @@
                   "name": "record_property_survey",
                   "args": {
                     "dimension": "整体物业服务",
-                    "score": 2
+                    "score": 5
                   },
                   "output": {
                     "recorded": true,
                     "surveyId": "SV-2026-5082",
                     "dimension": "整体物业服务",
-                    "score": 2,
+                    "score": 5,
                     "feedback": ""
                   }
                 },
                 {
                   "name": "record_property_survey",
                   "args": {
-                    "dimension": "整体物业服务",
-                    "score": 2,
-                    "feedback": "业主表示存在其他问题，但未具体说明。"
-                  },
-                  "output": {
-                    "recorded": true,
-                    "surveyId": "SV-2026-5082",
-                    "dimension": "整体物业服务",
-                    "score": 2,
-                    "feedback": "业主表示存在其他问题，但未具体说明。"
-                  }
-                },
-                {
-                  "name": "record_property_survey",
-                  "args": {
-                    "dimension": "整体物业服务",
-                    "score": 2,
-                    "feedback": "需要加强保安和保洁；绿化维护也需要加强。"
-                  },
-                  "output": {
-                    "recorded": true,
-                    "surveyId": "SV-2026-5082",
-                    "dimension": "整体物业服务",
-                    "score": 2,
-                    "feedback": "需要加强保安和保洁；绿化维护也需要加强。"
-                  }
-                },
-                {
-                  "name": "record_property_survey",
-                  "args": {
                     "dimension": "安全秩序维护",
-                    "feedback": "建议入口增设保安亭以加强安防；同时提到楼道、公共区域和下负库存在卫生/管理问题（需后续在对应维度进一步核实）。"
+                    "score": 5
                   },
                   "output": {
                     "recorded": true,
                     "surveyId": "SV-2026-5082",
                     "dimension": "安全秩序维护",
+                    "score": 5,
+                    "feedback": ""
+                  }
+                },
+                {
+                  "name": "record_property_survey",
+                  "args": {
+                    "dimension": "额外建议",
+                    "feedback": "业主提到绿化养护需要加强，保安和保洁方面也需要进一步提升。"
+                  },
+                  "output": {
+                    "recorded": true,
+                    "surveyId": "SV-2026-5082",
+                    "dimension": "额外建议",
                     "score": null,
-                    "feedback": "建议入口增设保安亭以加强安防；同时提到楼道、公共区域和下负库存在卫生/管理问题（需后续在对应维度进一步核实）。"
-                  }
-                },
-                {
-                  "name": "record_property_survey",
-                  "args": {
-                    "dimension": "安全秩序维护",
-                    "score": 2,
-                    "feedback": "入口建议增设保安亭以加强安防。"
-                  },
-                  "output": {
-                    "recorded": true,
-                    "surveyId": "SV-2026-5082",
-                    "dimension": "安全秩序维护",
-                    "score": 2,
-                    "feedback": "入口建议增设保安亭以加强安防。"
-                  }
-                },
-                {
-                  "name": "record_property_survey",
-                  "args": {
-                    "dimension": "安全秩序维护",
-                    "score": 2,
-                    "feedback": "入口需要增设保安亭；负一楼门禁未启用，影响出入管理；车位相关管理/使用存在问题；部分设施（如游泳池）未启用，影响整体使用体验。"
-                  },
-                  "output": {
-                    "recorded": true,
-                    "surveyId": "SV-2026-5082",
-                    "dimension": "安全秩序维护",
-                    "score": 2,
-                    "feedback": "入口需要增设保安亭；负一楼门禁未启用，影响出入管理；车位相关管理/使用存在问题；部分设施（如游泳池）未启用，影响整体使用体验。"
+                    "feedback": "业主提到绿化养护需要加强，保安和保洁方面也需要进一步提升。"
                   }
                 },
                 {
                   "name": "record_property_survey",
                   "args": {
                     "dimension": "公共区域清洁卫生",
-                    "score": 2
+                    "score": 4
                   },
                   "output": {
                     "recorded": true,
                     "surveyId": "SV-2026-5082",
                     "dimension": "公共区域清洁卫生",
-                    "score": 2,
+                    "score": 4,
                     "feedback": ""
                   }
                 },
@@ -22610,15 +22593,71 @@
                   "name": "record_property_survey",
                   "args": {
                     "dimension": "公共区域清洁卫生",
-                    "score": 2,
-                    "feedback": "建议降低物业费，使服务与价格更匹配（质价相符）。"
+                    "feedback": "业主补充：楼道卫生、公共区域以及停车区域需要进一步加强清洁维护。"
                   },
                   "output": {
                     "recorded": true,
                     "surveyId": "SV-2026-5082",
                     "dimension": "公共区域清洁卫生",
+                    "score": null,
+                    "feedback": "业主补充：楼道卫生、公共区域以及停车区域需要进一步加强清洁维护。"
+                  }
+                },
+                {
+                  "name": "record_property_survey",
+                  "args": {
+                    "dimension": "绿化养护",
+                    "score": 4
+                  },
+                  "output": {
+                    "recorded": true,
+                    "surveyId": "SV-2026-5082",
+                    "dimension": "绿化养护",
+                    "score": 4,
+                    "feedback": ""
+                  }
+                },
+                {
+                  "name": "record_property_survey",
+                  "args": {
+                    "dimension": "公共设备设施维护",
                     "score": 2,
-                    "feedback": "建议降低物业费，使服务与价格更匹配（质价相符）。"
+                    "feedback": "业主反映多处设施未启用或不完善：负一楼门禁未使用、车位相关问题，以及游泳池等设施很多未启用。"
+                  },
+                  "output": {
+                    "recorded": true,
+                    "surveyId": "SV-2026-5082",
+                    "dimension": "公共设备设施维护",
+                    "score": 2,
+                    "feedback": "业主反映多处设施未启用或不完善：负一楼门禁未使用、车位相关问题，以及游泳池等设施很多未启用。"
+                  }
+                },
+                {
+                  "name": "record_property_survey",
+                  "args": {
+                    "dimension": "项目经理",
+                    "score": 5
+                  },
+                  "output": {
+                    "recorded": true,
+                    "surveyId": "SV-2026-5082",
+                    "dimension": "项目经理",
+                    "score": 5,
+                    "feedback": ""
+                  }
+                },
+                {
+                  "name": "record_property_survey",
+                  "args": {
+                    "dimension": "额外建议",
+                    "feedback": "业主建议降低物业管理费，使费用与服务质量匹配（质价相符）。"
+                  },
+                  "output": {
+                    "recorded": true,
+                    "surveyId": "SV-2026-5082",
+                    "dimension": "额外建议",
+                    "score": null,
+                    "feedback": "业主建议降低物业管理费，使费用与服务质量匹配（质价相符）。"
                   }
                 }
               ],
@@ -22627,8 +22666,8 @@
                   "turnIndex": 1,
                   "userText": "可以。",
                   "userAsr": "可以。",
-                  "assistantText": "好的，谢谢配合。那先请您给“物业服务整体满意度”打个分，5分非常满意，1分非常不满意。您会给几分？",
-                  "firstAudioLatencyMs": 1047,
+                  "assistantText": "好的，那我们先从第一个维度开始。\n\n请您给“物业服务整体满意度”打个分，1分是非常不满意，5分是非常满意。您会给几分？",
+                  "firstAudioLatencyMs": 2368,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
@@ -22636,80 +22675,80 @@
                   "turnIndex": 2,
                   "userText": "给两分。",
                   "userAsr": "给两分。",
-                  "assistantText": "好的，我先把您的评分记下来，然后再请您具体说说最需要改进的地方。\n非常抱歉让您有不太满意的体验。可以请您具体说说，整体物业服务最需要优先改善的是哪些方面吗？比如响应速度、沟通方式、收费与服务匹配度，或其他问题。",
-                  "firstAudioLatencyMs": 2155,
+                  "assistantText": "好的，我先帮您记录下这个评分，然后我们再继续聊下一项。\n感谢您的认可，给到5分我们很开心，也会继续保持。\n\n接下来请您给“安全秩序维护”打个分，1到5分您会给几分？",
+                  "firstAudioLatencyMs": 2115,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 3,
                   "userText": "清洁卫生，还有小区的绿化维护，保安保洁这一块儿都要加强。",
-                  "userAsr": "We found. 还有小区的绿化维护，保安保安保洁这一块都要加强。",
-                  "assistantText": "好的，我先把您刚刚提到的具体问题补充记录一下，然后我们进入下一项。\n明白了，这边已记录：保安、保洁以及绿化维护都需要加强。接下来请您给“安全秩序维护”打个分，1到5分，您会给几分？",
-                  "firstAudioLatencyMs": 2118,
+                  "userAsr": "胃酸。 还有小区的绿化维护保安保安保洁这一块都要加强。",
+                  "assistantText": "好的，我先把您的评分和刚才提到的情况记录下来，再和您确认一下重点需要改进的地方。\n谢谢您给安全秩序维护打了5分，也感谢您补充的建议，我们会转达。\n\n接下来请您给“公共区域清洁卫生”打个分，1到5分您会给几分？",
+                  "firstAudioLatencyMs": 2538,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 4,
                   "userText": "最主要是那个保安亭，入库南门最好是增设保安亭。",
-                  "userAsr": "最主要是那个保安就是保安亭那个入库南门最好是增设保安亭。",
-                  "assistantText": "好的，我先把您的评分和具体情况整理一下，方便后续跟进。\n收到，您是觉得入口处需要增设保安亭，来加强安全秩序维护。那在1到5分里，您会给“安全秩序维护”打几分呢？",
-                  "firstAudioLatencyMs": 1773,
+                  "userAsr": "最主要是那个保安就是就是保安厅那个入库南门最好是真设保安厅。",
+                  "assistantText": "我先确认一下：您刚才说的是在入口处增设保安亭，这个建议我会记录到安全方面。\n\n现在我们回到这一项，请您给“公共区域清洁卫生”打个分，1到5分您会给几分？",
+                  "firstAudioLatencyMs": 2896,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 5,
                   "userText": "清洁卫生打三分。",
-                  "userAsr": "今天天气怎么样？",
-                  "assistantText": "谢谢您补充这个问题，入口确实需要更稳妥的安防配置。为了记录准确，请您给“安全秩序维护”一个明确分数：1到5分，您会给几分？",
-                  "firstAudioLatencyMs": 2002,
+                  "userAsr": "你写卫生打八分。",
+                  "assistantText": "好的，我先把这个评分记下来，如果有需要改进的地方也可以接着说。\n感谢您的认可，给4分我们也会继续努力。\n\n接下来请您给“绿化养护”打个分，1到5分您会给几分？",
+                  "firstAudioLatencyMs": 2440,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 6,
                   "userText": "就是那些楼道卫生啊，还有公共区域啊，还有地下车库。",
-                  "userAsr": "是那些楼道卫生啊，还有公共区域啊，还有地下车库。",
-                  "assistantText": "我先把您提到的这些情况按对应维度记录下来，然后再请您给安全这一项一个明确分数。\n我这边先记下：建议在入口增设保安亭来加强安防。为了完成这一项，请您给“安全秩序维护”一个明确分数，1到5分，您会给几分？",
-                  "firstAudioLatencyMs": 2626,
+                  "userAsr": "是那些楼道卫生啊，还有。嗯，公共区域啊，还有其他车库。",
+                  "assistantText": "好的，我先把您刚才补充的情况记录一下，然后我们再回到绿化养护的评分。\n谢谢您的补充，楼道、公共区域和停车区域的清洁我们会重点关注。\n\n现在请您给“绿化养护”打个分，1到5分您会给几分？",
+                  "firstAudioLatencyMs": 4296,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 7,
                   "userText": "给四分。",
-                  "userAsr": "It just send.",
-                  "assistantText": "好的，我先把这个评分记上，然后再跟您确认一下重点需要改进的地方。\n非常抱歉安全这块让您不太放心。您刚提到入口需要增设保安亭，这算是当前最需要优先改善的吗，还是还有其他安防方面也需要重点加强？",
-                  "firstAudioLatencyMs": 2107,
+                  "userAsr": "给自身。",
+                  "assistantText": "好的，我先把这个评分记录下来，然后我们继续往下问下一项。\n感谢您给绿化养护打了4分，我们会继续优化。\n\n接下来请您给“公共设备设施维护”打个分，1到5分您会给几分？",
+                  "firstAudioLatencyMs": 3645,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 8,
                   "userText": "公共设施因为统一投入很多都没启用，比如说负一楼的门禁、车位，还有游泳池，很多都没启用。",
-                  "userAsr": "公共设施因为统一投入很多都没有启用，比如说负一楼的那个门禁，还有那个车位，还有那个。 就是那个游泳池很多都没使用。 然后现在这个是卖的。 对。",
-                  "assistantText": "好的，我先把您提到的这些未启用的设施和安防相关问题整理记录一下。\n谢谢您具体说明，这些我都记录了：入口保安亭、负一楼门禁未启用、车位问题，以及游泳池等设施未启用都会影响体验。\n\n接下来我们进入下一项，请您给“公共区域清洁卫生”打个分，1到5分，您会给几分？\n好的，我先把清洁卫生这项的评分记下来，然后再请您重点说说最需要改进的地方。\n非常抱歉公共区域卫生让您不太满意。能请您说说最需要优先改善的是哪里吗？比如楼道、地库、垃圾点、公共走廊等，或者其他具体情况。",
-                  "firstAudioLatencyMs": 2413,
+                  "userAsr": "公公司是因为统一投入，很多都没有启用，比如说负一楼的那个，呃，门禁，还有那个车位。还有那个。嗯。 就是那个游泳池，很多都没使用。 然后现在这种是坏的。 对。",
+                  "assistantText": "我来帮您整理并记录一下这部分反馈，然后再确认一下您的评分。\n好的，我先把您的评分和具体问题记录一下，然后我们再继续下一项。\n非常抱歉这项体验不太理想，感谢您把情况说得这么具体，我们会重点跟进这些未启用或不完善的设施问题。\n\n接下来请您给“项目经理总体满意度”打个分，1到5分您会给几分？",
+                  "firstAudioLatencyMs": 3289,
                   "bargeInStopLatencyMs": null,
-                  "prematureBargeIn": true
+                  "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 9,
                   "userText": "五分。",
                   "userAsr": "五分。",
-                  "assistantText": "刚才“公共区域清洁卫生”您给的是2分。您现在说的“5分”是想把这项改成5分，还是指别的方面的评分？",
-                  "firstAudioLatencyMs": null,
+                  "assistantText": "好的，我先帮您记录这个评分，然后我们继续下一项。\n谢谢您给项目经理打了5分的好评，我们会转达这份认可。\n\n最后请您给“管家总体满意度”打个分，1到5分您会给几分？",
+                  "firstAudioLatencyMs": 2526,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 10,
                   "userText": "就是能降下物业管理费，实行质价相符吧。",
-                  "userAsr": "最好是能降下物业管理费，，实行那个等物价值和把等价物质相符吧。",
-                  "assistantText": "好的，我先把您的建议记录下来，然后我们继续下一项。\n明白了，您是建议适当降低物业费，让收费和实际服务更匹配，这个我已经记录。\n\n接下来请您给“绿化养护”打个分，1到5分，您会给几分？",
-                  "firstAudioLatencyMs": 3516,
+                  "userAsr": "最好是能降下物业管理费。嗯，实习那个本物价值和吧本价物质相符吧。",
+                  "assistantText": "好的，我先把您关于物业费的建议记录一下，然后我们再回到管家满意度的评分。\n谢谢您的建议，我已经记录：希望降低物业管理费，让收费和服务质量更匹配。\n\n那我们再回到这一项，请您给“管家总体满意度”打个分，1到5分您会给几分？",
+                  "firstAudioLatencyMs": 2696,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 }
@@ -22758,16 +22797,16 @@
                   }
                 ]
               },
-              "durationSec": 217.3,
+              "durationSec": 218.7,
               "turnCount": 10,
-              "agentTotalUsd": 0.18144,
-              "agentUsdPerMin": 0.050107,
+              "agentTotalUsd": 0.17604,
+              "agentUsdPerMin": 0.048293,
               "customerTotalUsd": null,
               "prematureBargeInCount": 0,
               "postProcess": {
                 "sampleRateHz": 16000,
-                "snrDb": 42,
-                "mouseClicksAdded": 34
+                "snrDb": 38,
+                "mouseClicksAdded": 37
               },
               "greetingTranscript": "您好，这里是物业服务的客服专员，想为咱们最近的物业服务做个简单的五分制满意度调研，耽误您几分钟时间可以吗？",
               "toolCalls": [
@@ -22775,41 +22814,55 @@
                   "name": "record_property_survey",
                   "args": {
                     "dimension": "整体物业服务",
-                    "score": 2
+                    "score": 5
                   },
                   "output": {
                     "recorded": true,
                     "surveyId": "SV-2026-5082",
                     "dimension": "整体物业服务",
-                    "score": 2,
+                    "score": 5,
                     "feedback": ""
                   }
                 },
                 {
                   "name": "record_property_survey",
                   "args": {
-                    "dimension": "整体物业服务",
-                    "score": 2,
-                    "feedback": "小区绿化维护、保安和保洁工作需要加强；建议在入库南门增设保安亭。"
+                    "dimension": "安全秩序维护",
+                    "score": 4,
+                    "feedback": "整体较满意，但提到小区绿化维护、保安和保洁方面仍需加强。"
                   },
                   "output": {
                     "recorded": true,
                     "surveyId": "SV-2026-5082",
-                    "dimension": "整体物业服务",
-                    "score": 2,
-                    "feedback": "小区绿化维护、保安和保洁工作需要加强；建议在入库南门增设保安亭。"
+                    "dimension": "安全秩序维护",
+                    "score": 4,
+                    "feedback": "整体较满意，但提到小区绿化维护、保安和保洁方面仍需加强。"
                   }
                 },
                 {
                   "name": "record_property_survey",
                   "args": {
-                    "dimension": "安全秩序维护",
+                    "dimension": "额外建议",
+                    "feedback": "建议在入口南门增设保安亭，加强安保值守。"
+                  },
+                  "output": {
+                    "recorded": true,
+                    "surveyId": "SV-2026-5082",
+                    "dimension": "额外建议",
+                    "score": null,
+                    "feedback": "建议在入口南门增设保安亭，加强安保值守。"
+                  }
+                },
+                {
+                  "name": "record_property_survey",
+                  "args": {
+                    "dimension": "公共区域清洁卫生",
                     "score": 4
                   },
                   "output": {
                     "recorded": true,
                     "surveyId": "SV-2026-5082",
-                    "dimension": "安全秩序维护",
+                    "dimension": "公共区域清洁卫生",
                     "score": 4,
                     "feedback": ""
                   }
@@ -22818,44 +22871,71 @@
                   "name": "record_property_survey",
                   "args": {
                     "dimension": "公共区域清洁卫生",
-                    "score": 2,
-                    "feedback": "楼道卫生、公共区域卫生、地下车库清洁需要加强。"
+                    "feedback": "楼道卫生和公共区域清洁需要加强，存在需要改进的地方。"
                   },
                   "output": {
                     "recorded": true,
                     "surveyId": "SV-2026-5082",
                     "dimension": "公共区域清洁卫生",
-                    "score": 2,
-                    "feedback": "楼道卫生、公共区域卫生、地下车库清洁需要加强。"
+                    "score": null,
+                    "feedback": "楼道卫生和公共区域清洁需要加强，存在需要改进的地方。"
                   }
                 },
                 {
                   "name": "record_property_survey",
                   "args": {
                     "dimension": "绿化养护",
-                    "score": 3
+                    "score": 4
                   },
                   "output": {
                     "recorded": true,
                     "surveyId": "SV-2026-5082",
                     "dimension": "绿化养护",
-                    "score": 3,
+                    "score": 4,
                     "feedback": ""
                   }
                 },
                 {
                   "name": "record_property_survey",
                   "args": {
-                    "dimension": "绿化养护",
-                    "score": 3,
-                    "feedback": "建议物业费与服务质量匹配，考虑降低物业费或提升服务以实现质价相符。"
+                    "dimension": "公共设备设施维护",
+                    "score": 2,
+                    "feedback": "多项设施未启用或维护不到位：负一楼门禁、车位相关设施、游泳池等未启用或不能正常使用。"
                   },
                   "output": {
                     "recorded": true,
                     "surveyId": "SV-2026-5082",
-                    "dimension": "绿化养护",
-                    "score": 3,
-                    "feedback": "建议物业费与服务质量匹配，考虑降低物业费或提升服务以实现质价相符。"
+                    "dimension": "公共设备设施维护",
+                    "score": 2,
+                    "feedback": "多项设施未启用或维护不到位：负一楼门禁、车位相关设施、游泳池等未启用或不能正常使用。"
+                  }
+                },
+                {
+                  "name": "record_property_survey",
+                  "args": {
+                    "dimension": "项目经理",
+                    "score": 5
+                  },
+                  "output": {
+                    "recorded": true,
+                    "surveyId": "SV-2026-5082",
+                    "dimension": "项目经理",
+                    "score": 5,
+                    "feedback": ""
+                  }
+                },
+                {
+                  "name": "record_property_survey",
+                  "args": {
+                    "dimension": "额外建议",
+                    "feedback": "希望下调物业管理费，或提升服务质量使之与收费相匹配。"
+                  },
+                  "output": {
+                    "recorded": true,
+                    "surveyId": "SV-2026-5082",
+                    "dimension": "额外建议",
+                    "score": null,
+                    "feedback": "希望下调物业管理费，或提升服务质量使之与收费相匹配。"
                   }
                 }
               ],
@@ -22863,72 +22943,72 @@
                 {
                   "turnIndex": 1,
                   "userText": "可以。",
-                  "userAsr": "可以。",
-                  "assistantText": "谢谢配合！那我们先从整体说起：请您对“物业服务整体满意度”打个分，1分是非常不满意，5分是非常满意。您给几分？",
-                  "firstAudioLatencyMs": 1113,
+                  "userAsr": "所以。",
+                  "assistantText": "好的，那我们先从第一个维度开始。\n\n请您给“物业服务整体满意度”打个分，1到5分：5分非常满意，4分比较满意，3分一般，2分不太满意，1分非常不满意。",
+                  "firstAudioLatencyMs": 2596,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 2,
                   "userText": "给两分。",
-                  "userAsr": "给两分。",
-                  "assistantText": "好的，我先把您的评分记录一下，然后再问问具体需要重点改进的地方。\n很抱歉让您有不太满意的体验。请您说说主要是哪些方面需要重点改善？比如服务态度、响应速度、收费与服务是否匹配等，您想到什么都可以讲，我会如实记录。",
-                  "firstAudioLatencyMs": 2398,
+                  "userAsr": "给点五分。",
+                  "assistantText": "非常感谢您的认可！那我们继续，请您给“安全秩序维护”打个分（1到5分）。",
+                  "firstAudioLatencyMs": 2538,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 3,
                   "userText": "清洁卫生，还有小区的绿化维护，保安保洁这一块儿都要加强。",
-                  "userAsr": "学卫生。",
-                  "assistantText": "我明白，您还是给到两分。辛苦您具体说一下原因吧：主要是哪些方面让您不满意？比如工作人员态度、处理问题慢、沟通不顺畅，或者费用和服务不匹配等。您说具体一点，我好帮您记录并反馈。",
-                  "firstAudioLatencyMs": null,
+                  "userAsr": "学位班。 还有小区的绿化维护保安保安保洁这一块儿都要加强。",
+                  "assistantText": "好的，我先把您的评分和刚才提到的需要加强的地方记录一下。\n谢谢您的认可和补充反馈，我们会把这些需要加强的点转给相关团队跟进。\n\n接下来请您给“公共区域清洁卫生”打个分（1到5分）。",
+                  "firstAudioLatencyMs": 3119,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 4,
                   "userText": "最主要是那个保安亭，入库南门最好是增设保安亭。",
-                  "userAsr": "还有小区的绿化维护保安保安保洁这一块都要加强，最主要是那个保安就是保安亭那个入库南门最好是增设保安亭。",
-                  "assistantText": "好的，我先把您提到的具体问题整理记录一下，然后再继续下一项。\n感谢您把情况说得这么具体，我们会认真记录并反馈给相关团队。接下来请您对“安全秩序维护”打个分，1到5分，您给几分？",
-                  "firstAudioLatencyMs": 1718,
+                  "userAsr": "最主要是那个保安就是就是保安厅那个入库南门最好是真设保安亭。",
+                  "assistantText": "好的，我先把您刚才提到的具体问题记录下来，再继续。\n感谢您提的建议，入口南门增设保安亭这个点很具体，我们会重点转达。\n\n不过我们现在问到的是“公共区域清洁卫生”的评分，请您还是给个1到5分的分数好吗？",
+                  "firstAudioLatencyMs": 2004,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 5,
                   "userText": "清洁卫生打三分。",
-                  "userAsr": "你给我先打三分。",
-                  "assistantText": "好的，我先把这项评分记下，然后我们继续下一项。\n谢谢您的认可！那我们继续，请您对“公共区域清洁卫生”打个分，1到5分，您给几分？",
-                  "firstAudioLatencyMs": 1990,
+                  "userAsr": "给你写卫生，打三分。",
+                  "assistantText": "谢谢您的认可，我们会继续保持和优化清洁工作。\n\n接下来请您给“绿化养护”打个分（1到5分）。",
+                  "firstAudioLatencyMs": 3059,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 6,
                   "userText": "就是那些楼道卫生啊，还有公共区域啊，还有地下车库。",
-                  "userAsr": "是那些楼道卫生啊，还有公共区域啊，还有地下车库。",
-                  "assistantText": "好的，我先把您刚提到的情况整理一下，再请您给出对应的评分。\n我听到了，您提到楼道、公共区域和地下车库的卫生都有问题。为了准确记录，您对“公共区域清洁卫生”这项会打几分呢？1分非常不满意，5分非常满意。",
-                  "firstAudioLatencyMs": 1715,
+                  "userAsr": "是那些楼道卫生啊，还有。嗯，公共区域啊，还有其他车库。",
+                  "assistantText": "好的，我先把您关于卫生方面的具体问题补充记录一下，然后再请您给绿化养护打分。\n感谢您补充说明，楼道和公共区域卫生需要加强的情况我已经记录了。\n\n现在请您给“绿化养护”打个分，1到5分。",
+                  "firstAudioLatencyMs": 4323,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 7,
                   "userText": "给四分。",
-                  "userAsr": "A system.",
-                  "assistantText": "我先把您的评分和具体情况记录一下，然后再继续下一项。\n很抱歉清洁方面让您不太满意，您提到的楼道、公共区域和地下车库卫生问题我都记录了。接下来请您对“绿化养护”打个分，1到5分，您给几分？",
-                  "firstAudioLatencyMs": 2332,
+                  "userAsr": "给自身。",
+                  "assistantText": "谢谢您的评价，我们会继续提升绿化维护质量。\n\n接下来请您给“公共设备设施维护”打个分（1到5分）。",
+                  "firstAudioLatencyMs": 3515,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
                 {
                   "turnIndex": 8,
                   "userText": "公共设施因为统一投入很多都没启用，比如说负一楼的门禁、车位，还有游泳池，很多都没启用。",
-                  "userAsr": "公共设施因为统一投入很多都没有启用，比如说负一楼的那个门禁，还有那个车位，还有那个。 就是那个游泳池很多都没使用。 现在就是我们的。 对。",
-                  "assistantText": "好的，我先把您说到的设施问题理一理，再请您给这项评分。\n这个情况我先记在心里，不过我们现在这一项是“绿化养护”。请您先给绿化养护打个分，1到5分，您会给几分？后面轮到设备设施维护时，我再详细记录您刚才提到的门禁、车位和泳池等问题。\n我先把绿化养护的评分记录一下，然后再请您说说需要优先改进的地方。\n谢谢您的评分。很抱歉这项只到“一般”的程度，您觉得绿化养护最需要优先改进的地方是什么？比如草坪修剪、树木养护、浇水或枯枝清理等，您可以具体说说，我来记录。",
-                  "firstAudioLatencyMs": 2513,
+                  "userAsr": "就是因为同一投入很多都没启用，比如说负一楼的那个，呃，门禁，还有那个车位。还有那个。And。 就是那个游泳池，很多都没使用。 然后现在就说是坏的。 对。",
+                  "assistantText": "好的，我先把您提到的设施问题整理记录一下，然后再确认您的评分。\n非常抱歉给您带来了不便，感谢您把这些具体情况说得这么清楚，我们会重点关注这些未启用或维护不到位的设施。\n\n接下来请您给“项目经理总体满意度”打个分（1到5分）。",
+                  "firstAudioLatencyMs": 4049,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 },
@@ -22936,7 +23016,7 @@
                   "turnIndex": 9,
                   "userText": "五分。",
                   "userAsr": "五分。",
-                  "assistantText": "您刚说的“5分”是想把绿化养护的评分改成5分吗？  \n如果还是保持3分，那麻烦您具体说一下最需要改进的地方，我好继续记录。",
+                  "assistantText": "非常感谢您的认可！\n\n最后请您给“管家总体满意度”打个分（1到5分）。",
                   "firstAudioLatencyMs": null,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
@@ -22944,9 +23024,9 @@
                 {
                   "turnIndex": 10,
                   "userText": "就是能降下物业管理费，实行质价相符吧。",
-                  "userAsr": "最好是能降下物业管理费，，实行那个等物价值和把等价物质相符吧。",
-                  "assistantText": "好的，我先把您的补充意见记录下来，然后我们进入下一项。\n好的，您关于“质价相符、考虑降低物业费或提升服务”的建议我已记录。接下来请您对“公共设备设施维护”打个分，1到5分，您给几分？",
-                  "firstAudioLatencyMs": 4126,
+                  "userAsr": "四。小时能降下物业管理费。呃，实行那个本物价值和把本价物质相符吧？",
+                  "assistantText": "好的，我先把您关于物业费和服务匹配度的意见记录下来，然后再请您给管家满意度一个明确评分。\n这个建议很重要，我已经记录了：希望物业费和服务质量更匹配，必要时可以考虑下调费用。\n\n那请您再给“管家总体满意度”一个1到5分的评分好吗？",
+                  "firstAudioLatencyMs": 4447,
                   "bargeInStopLatencyMs": null,
                   "prematureBargeIn": false
                 }

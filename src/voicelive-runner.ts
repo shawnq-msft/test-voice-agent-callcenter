@@ -29,6 +29,12 @@ export const PINNED_SAMPLE_REPO = "microsoft-foundry/voicelive-samples";
 export const PINNED_SAMPLE_COMMIT = "7c2c97702d4e9aa28ed229d5330d8a2f661ef896";
 export const SDK_PACKAGE = "@azure/ai-voicelive@1.0.0-beta.4";
 
+export type EouModelOption =
+  | "microsoft-decision-1"
+  | "semantic_detection_v1_multilingual"
+  | "semantic_detection_v1"
+  | null;
+
 export interface RunnerOptions {
   workspaceRoot: string;
   runId: string;
@@ -42,10 +48,33 @@ export interface RunnerOptions {
   model: string;
   voiceName: string;
   vadType: "azure_semantic_vad" | "server_vad";
-  eouModel: "semantic_detection_v1_multilingual" | "semantic_detection_v1" | null;
+  eouModel: EouModelOption;
   silenceDurationInMs: number;
   eouTimeoutInMs: number | null;
   isSmoke: boolean;
+}
+
+/**
+ * Sends a verbatim `session.update` payload over the SDK WebSocket connection.
+ * Necessary because `@azure/ai-voicelive@1.0.0-beta.4`'s `eouDetectionSerializer` drops
+ * `threshold_level` and `timeout_ms` for `microsoft-decision-1`.
+ */
+export async function sendRawSessionUpdate(
+  session: unknown,
+  rawSession: Record<string, unknown>,
+): Promise<void> {
+  const cm = (session as { _connectionManager?: { isConnected?: boolean; send?: (data: string) => Promise<void> } })
+    ._connectionManager;
+  if (!cm?.isConnected || typeof cm.send !== "function") {
+    throw new Error("VoiceLive session connection manager is not connected");
+  }
+  await cm.send(
+    JSON.stringify({
+      type: "session.update",
+      event_id: `evt_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`,
+      session: rawSession,
+    }),
+  );
 }
 
 const CHUNK_MS = 100;
@@ -453,22 +482,22 @@ export async function runSingleCaseRepeat(
     await session.connect();
     logEvent("client", "session.connected", { endpoint: options.endpoint, model: options.model });
 
-    const turnDetection: TurnDetectionUnion =
+    const rawTurnDetection: Record<string, unknown> =
       options.vadType === "azure_semantic_vad"
         ? {
             type: "azure_semantic_vad",
             threshold: 0.3,
-            prefixPaddingInMs: 200,
-            silenceDurationInMs: options.silenceDurationInMs,
-            removeFillerWords: false,
-            createResponse: true,
-            interruptResponse: true,
+            prefix_padding_ms: 200,
+            silence_duration_ms: options.silenceDurationInMs,
+            remove_filler_words: false,
+            create_response: true,
+            interrupt_response: true,
             ...(options.eouModel
               ? {
-                  endOfUtteranceDetection: {
+                  end_of_utterance_detection: {
                     model: options.eouModel,
-                    thresholdLevel: "default",
-                    ...(options.eouTimeoutInMs ? { timeoutInMs: options.eouTimeoutInMs } : {}),
+                    threshold_level: "default",
+                    timeout_ms: options.eouTimeoutInMs ?? 1000,
                   },
                 }
               : {}),
@@ -476,13 +505,13 @@ export async function runSingleCaseRepeat(
         : {
             type: "server_vad",
             threshold: 0.5,
-            prefixPaddingInMs: 300,
-            silenceDurationInMs: options.silenceDurationInMs,
-            createResponse: true,
-            interruptResponse: true,
+            prefix_padding_ms: 300,
+            silence_duration_ms: options.silenceDurationInMs,
+            create_response: true,
+            interrupt_response: true,
           };
 
-    const sessionConfig: RequestSession = {
+    await sendRawSessionUpdate(session, {
       model: options.model,
       modalities: ["text", "audio"],
       instructions: fullInstructions,
@@ -490,19 +519,19 @@ export async function runSingleCaseRepeat(
         type: "azure-standard",
         name: options.voiceName,
       },
-      inputAudioFormat: "pcm16",
-      inputAudioSamplingRate: SAMPLE_RATE_HZ,
-      outputAudioFormat: "pcm16",
-      inputAudioTranscription: {
-        model: "azure-speech",
+      input_audio_format: "pcm16",
+      input_audio_sampling_rate: SAMPLE_RATE_HZ,
+      output_audio_format: "pcm16",
+      input_audio_echo_cancellation: { type: "server_echo_cancellation" },
+      input_audio_noise_reduction: { type: "azure_deep_noise_suppression" },
+      input_audio_transcription: {
+        model: "azure-speech-streaming",
         language: "zh-CN",
       },
-      turnDetection,
+      turn_detection: rawTurnDetection,
       tools: getToolsForCase(testCase.agentProfile.tools),
-      toolChoice: "auto",
-    };
-
-    await session.updateSession(sessionConfig);
+      tool_choice: "auto",
+    });
     await Promise.race([
       sessionReady,
       sleep(15_000).then(() => {

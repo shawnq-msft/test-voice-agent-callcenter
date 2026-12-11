@@ -10,7 +10,7 @@ import { SAMPLE_RATE_HZ } from "./audio.js";
 import { addResponseUsage, calculateCost, createEmptyUsage } from "./pricing.js";
 import { executeLocalTool, getToolsForCase } from "./tools.js";
 import type { TestCaseSpec } from "./types.js";
-import { sanitizeError } from "./voicelive-runner.js";
+import { sanitizeError, sendRawSessionUpdate } from "./voicelive-runner.js";
 
 const DEFAULT_HOST = process.env.HOST ?? "127.0.0.1";
 const DEFAULT_PORT = Number(process.env.PORT ?? 4175);
@@ -340,31 +340,34 @@ async function handleLiveVoiceSession(ws: WebSocket, testCase: TestCaseSpec): Pr
     sendJson(ws, { type: "connecting", caseId: testCase.id });
     await session.connect();
 
-    const sessionConfig: RequestSession = {
+    await sendRawSessionUpdate(session, {
       model: DEFAULT_MODEL,
       modalities: ["text", "audio"],
       instructions: fullInstructions,
       voice: { type: "azure-standard", name: DEFAULT_VOICE },
-      inputAudioFormat: "pcm16",
-      inputAudioSamplingRate: SAMPLE_RATE_HZ,
-      outputAudioFormat: "pcm16",
-      inputAudioEchoCancellation: { type: "server_echo_cancellation" },
-      inputAudioNoiseReduction: { type: "azure_deep_noise_suppression" },
-      inputAudioTranscription: { model: "azure-speech", language: "zh-CN" },
-      turnDetection: {
+      input_audio_format: "pcm16",
+      input_audio_sampling_rate: SAMPLE_RATE_HZ,
+      output_audio_format: "pcm16",
+      input_audio_echo_cancellation: { type: "server_echo_cancellation" },
+      input_audio_noise_reduction: { type: "azure_deep_noise_suppression" },
+      input_audio_transcription: { model: "azure-speech-streaming", language: "zh-CN" },
+      turn_detection: {
         type: "azure_semantic_vad",
         threshold: 0.3,
-        prefixPaddingInMs: 200,
-        silenceDurationInMs: DEFAULT_SILENCE_MS,
-        removeFillerWords: false,
-        createResponse: true,
-        interruptResponse: true,
+        prefix_padding_ms: 200,
+        silence_duration_ms: DEFAULT_SILENCE_MS,
+        remove_filler_words: false,
+        create_response: true,
+        interrupt_response: true,
+        end_of_utterance_detection: {
+          model: "microsoft-decision-1",
+          threshold_level: "default",
+          timeout_ms: 1000,
+        },
       },
       tools: getToolsForCase(testCase.agentProfile.tools),
-      toolChoice: "auto",
-    };
-
-    await session.updateSession(sessionConfig);
+      tool_choice: "auto",
+    });
   } catch (err) {
     sendJson(ws, { type: "error", message: sanitizeError(err) });
     await cleanup();

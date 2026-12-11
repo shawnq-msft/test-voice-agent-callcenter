@@ -1516,7 +1516,7 @@ function buildHtml(): string {
             output_audio_format: "pcm16",
             input_audio_echo_cancellation: { type: "server_echo_cancellation" },
             input_audio_noise_reduction: { type: "azure_deep_noise_suppression" },
-            input_audio_transcription: { model: "azure-speech", language: "zh-CN" },
+            input_audio_transcription: { model: "azure-speech-streaming", language: "zh-CN" },
             turn_detection: {
               type: vl.vadType || "azure_semantic_vad",
               threshold: 0.3,
@@ -1525,6 +1525,11 @@ function buildHtml(): string {
               remove_filler_words: false,
               create_response: true,
               interrupt_response: true,
+              end_of_utterance_detection: {
+                model: "microsoft-decision-1",
+                threshold_level: "default",
+                timeout_ms: 1000,
+              },
             },
             tools: tc.mountedToolSchemas || [],
             tool_choice: "auto",
@@ -1673,7 +1678,7 @@ function buildHtml(): string {
         '<div class="detail-sub" style="margin-top:0;margin-bottom:10px;">' +
           '<span class="pill blue">' + esc(vl.model) + '</span>' +
           '<span class="pill">' + esc(vl.voiceName) + '</span>' +
-          '<span class="pill">' + esc(vl.vadType) + ' (' + esc(vl.silenceDurationInMs) + 'ms)</span>' +
+          '<span class="pill">' + esc(vl.vadType) + ' (' + esc(vl.silenceDurationInMs) + 'ms · EOU microsoft-decision-1)</span>' +
           '<span class="pill">' + esc(tc.promptLabel) + ' · ' + tc.mountedTools.length + ' Mock Tools</span>' +
         '</div>' +
         '<div class="cred-grid">' +

@@ -32,6 +32,7 @@ import {
   PINNED_SAMPLE_REPO,
   SDK_PACKAGE,
   sanitizeError,
+  sendRawSessionUpdate,
   type RunnerOptions,
 } from "./voicelive-runner.js";
 
@@ -523,22 +524,22 @@ export async function runDualVoiceLiveCaseRepeat(
       customerModel: options.customerModel,
     });
 
-    const agentTurnDetection: TurnDetectionUnion =
+    const rawAgentTurnDetection: Record<string, unknown> =
       options.vadType === "azure_semantic_vad"
         ? {
             type: "azure_semantic_vad",
             threshold: 0.3,
-            prefixPaddingInMs: 200,
-            silenceDurationInMs: options.silenceDurationInMs,
-            removeFillerWords: false,
-            createResponse: true,
-            interruptResponse: true,
+            prefix_padding_ms: 200,
+            silence_duration_ms: options.silenceDurationInMs,
+            remove_filler_words: false,
+            create_response: true,
+            interrupt_response: true,
             ...(options.eouModel
               ? {
-                  endOfUtteranceDetection: {
+                  end_of_utterance_detection: {
                     model: options.eouModel,
-                    thresholdLevel: "default",
-                    ...(options.eouTimeoutInMs ? { timeoutInMs: options.eouTimeoutInMs } : {}),
+                    threshold_level: "default",
+                    timeout_ms: options.eouTimeoutInMs ?? 1000,
                   },
                 }
               : {}),
@@ -546,24 +547,26 @@ export async function runDualVoiceLiveCaseRepeat(
         : {
             type: "server_vad",
             threshold: 0.5,
-            prefixPaddingInMs: 300,
-            silenceDurationInMs: options.silenceDurationInMs,
-            createResponse: true,
-            interruptResponse: true,
+            prefix_padding_ms: 300,
+            silence_duration_ms: options.silenceDurationInMs,
+            create_response: true,
+            interrupt_response: true,
           };
 
-    const agentConfig: RequestSession = {
+    const rawAgentSession: Record<string, unknown> = {
       model: options.model,
       modalities: ["text", "audio"],
       instructions: fullAgentInstructions,
       voice: { type: "azure-standard", name: options.voiceName },
-      inputAudioFormat: "pcm16",
-      inputAudioSamplingRate: SAMPLE_RATE_HZ,
-      outputAudioFormat: "pcm16",
-      inputAudioTranscription: { model: "azure-speech", language: "zh-CN" },
-      turnDetection: agentTurnDetection,
+      input_audio_format: "pcm16",
+      input_audio_sampling_rate: SAMPLE_RATE_HZ,
+      output_audio_format: "pcm16",
+      input_audio_echo_cancellation: { type: "server_echo_cancellation" },
+      input_audio_noise_reduction: { type: "azure_deep_noise_suppression" },
+      input_audio_transcription: { model: "azure-speech-streaming", language: "zh-CN" },
+      turn_detection: rawAgentTurnDetection,
       tools: getToolsForCase(testCase.agentProfile.tools),
-      toolChoice: "auto",
+      tool_choice: "auto",
     };
 
     const customerConfig: RequestSession = {
@@ -580,7 +583,7 @@ export async function runDualVoiceLiveCaseRepeat(
     };
 
     await Promise.all([
-      agentSession.updateSession(agentConfig),
+      sendRawSessionUpdate(agentSession, rawAgentSession),
       customerSession.updateSession(customerConfig),
     ]);
 

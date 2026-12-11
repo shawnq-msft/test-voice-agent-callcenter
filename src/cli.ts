@@ -77,11 +77,10 @@ async function main() {
   const vadType = (flags.vad === "server_vad" ? "server_vad" : "azure_semantic_vad") as
     | "azure_semantic_vad"
     | "server_vad";
+  const rawEou = flags["eou-model"] ?? "microsoft-decision-1";
   const eouModel =
-    vadType === "azure_semantic_vad" && flags["eou-model"] !== "none"
-      ? ((flags["eou-model"] ?? "none") === "none"
-          ? null
-          : (flags["eou-model"] as "semantic_detection_v1_multilingual" | "semantic_detection_v1"))
+    vadType === "azure_semantic_vad" && rawEou !== "none"
+      ? (rawEou as "microsoft-decision-1" | "semantic_detection_v1_multilingual" | "semantic_detection_v1")
       : null;
 
   const baseOptions: RunnerOptions = {
@@ -98,7 +97,7 @@ async function main() {
     vadType,
     eouModel,
     silenceDurationInMs: Number(flags["silence-ms"] ?? 500),
-    eouTimeoutInMs: eouModel ? Number(flags["eou-timeout-ms"] ?? 2000) : null,
+    eouTimeoutInMs: eouModel ? Number(flags["eou-timeout-ms"] ?? 1000) : null,
     isSmoke: command === "smoke",
   };
   const customerModel = flags["customer-model"] ?? DEFAULT_CUSTOMER_MODEL;
