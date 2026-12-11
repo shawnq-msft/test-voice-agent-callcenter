@@ -140,6 +140,7 @@ export function generateComparisonArtifacts(
 
     return {
       caseId: c.id,
+      direction: c.direction ?? "outbound",
       origin: c.origin,
       title: c.title,
       sourceCallIds: c.sourceCallIds,
@@ -229,6 +230,72 @@ export function generateComparisonArtifacts(
     catUsd.audioOutput += ac.byCategoryUsd.audioOutput;
   }
 
+  // Separated Outbound vs Inbound price & quality statistics
+  const buildDirectionStats = (dir: "outbound" | "inbound") => {
+    const dirResults = results.filter((r) => (caseMap.get(r.caseId)?.direction ?? "outbound") === dir);
+    const dirCaseIds = new Set(cases.filter((c) => (c.direction ?? "outbound") === dir).map((c) => c.id));
+    const dirCosts = dirResults.map((r) => resolveAgentCost(r));
+    const dirConvMin = dirCosts.reduce((s, c) => s + c.conversationMinutes, 0);
+    const dirAgentUsd = dirCosts.reduce((s, c) => s + c.totalUsd, 0);
+    const dirWeighted = dirConvMin > 0 ? dirAgentUsd / dirConvMin : null;
+    const dirPerCall = dirCosts
+      .map((c) => c.usdPerMinute)
+      .filter((v): v is number => typeof v === "number" && Number.isFinite(v));
+    const dirCustUsd = dirResults.reduce((s, r) => s + (resolveCustomerCost(r)?.totalUsd ?? 0), 0);
+    const dirLats = dirResults.flatMap((r) =>
+      r.turns
+        .map((t) => t.firstAudioReceiveLatencyMs)
+        .filter((v): v is number => typeof v === "number" && Number.isFinite(v)),
+    );
+    const dirStars = dirResults
+      .map((r) => repeatStarMap.get(`${r.caseId}_r${r.repeatIndex}`)?.stars)
+      .filter((v): v is number => typeof v === "number");
+    const dirAvgStar = dirStars.length > 0 ? dirStars.reduce((s, x) => s + x, 0) / dirStars.length : 0;
+
+    const dTok = { textInput: 0, cachedTextInput: 0, audioInput: 0, cachedAudioInput: 0, textOutput: 0, audioOutput: 0 };
+    const dUsd = { textInput: 0, cachedTextInput: 0, audioInput: 0, cachedAudioInput: 0, textOutput: 0, audioOutput: 0 };
+    for (const r of dirResults) {
+      const ac = resolveAgentCost(r);
+      dTok.textInput += r.usage.inputTextTokens;
+      dTok.cachedTextInput += r.usage.inputCachedTextTokens;
+      dTok.audioInput += r.usage.inputAudioTokens;
+      dTok.cachedAudioInput += r.usage.inputCachedAudioTokens;
+      dTok.textOutput += r.usage.outputTextTokens;
+      dTok.audioOutput += r.usage.outputAudioTokens;
+      dUsd.textInput += ac.byCategoryUsd.textInput;
+      dUsd.cachedTextInput += ac.byCategoryUsd.cachedTextInput;
+      dUsd.audioInput += ac.byCategoryUsd.audioInput;
+      dUsd.cachedAudioInput += ac.byCategoryUsd.cachedAudioInput;
+      dUsd.textOutput += ac.byCategoryUsd.textOutput;
+      dUsd.audioOutput += ac.byCategoryUsd.audioOutput;
+    }
+
+    return {
+      direction: dir,
+      caseCount: dirCaseIds.size,
+      totalMeasuredRuns: dirResults.length,
+      totalConversationMinutes: Math.round(dirConvMin * 1000) / 1000,
+      starSummary: {
+        stars: roundToHalfStar(dirAvgStar),
+        maxStars: 3 as const,
+        rawAverage: Math.round(dirAvgStar * 100) / 100,
+      },
+      agentPricing: {
+        totalUsd: Math.round(dirAgentUsd * 10000) / 10000,
+        weightedUsdPerMin: dirWeighted !== null ? Math.round(dirWeighted * 10000) / 10000 : null,
+        perCallUsdPerMin: medianAndRange(dirPerCall),
+      },
+      customerTotalUsd: Math.round(dirCustUsd * 10000) / 10000,
+      firstAudioLatencyMs: medianAndRange(dirLats),
+      costBreakdown: { tokens: dTok, usd: dUsd },
+    };
+  };
+
+  const pricingByDirection = {
+    outbound: buildDirectionStats("outbound"),
+    inbound: buildDirectionStats("inbound"),
+  };
+
   const summaryObj = {
     runId,
     generatedAtIso: new Date().toISOString(),
@@ -245,6 +312,7 @@ export function generateComparisonArtifacts(
     totalMeasuredRuns: results.length,
     totalConversationMinutes: Math.round(totalConversationMinutes * 1000) / 1000,
     starSummary: suiteStarSummary,
+    pricingByDirection,
     agentPricing: {
       model: firstConfig?.model ?? "unknown",
       totalUsd: Math.round(totalAgentUsd * 10000) / 10000,
@@ -268,6 +336,7 @@ export function generateComparisonArtifacts(
   // CSV export (UTF-8 BOM)
   const csvHeader = [
     "caseId",
+    "direction",
     "origin",
     "repeatIndex",
     "runnerMode",
@@ -309,6 +378,7 @@ export function generateComparisonArtifacts(
     csvLines.push(
       [
         r.caseId,
+        caseMap.get(r.caseId)?.direction ?? "outbound",
         r.origin,
         r.repeatIndex,
         r.config.runnerMode ?? "scripted-tts",
@@ -401,7 +471,7 @@ export function generateComparisonArtifacts(
     ...(isDual
       ? [`- **客户模拟器（Customer Voice Live）**：\`${firstConfig?.customerModel ?? "N/A"}\` + \`${firstConfig?.customerVoiceName ?? "N/A"}\`（持角色画像与目标自主对话，通过 \`finish_conversation\` 结束通话）`]
       : []),
-    `- **合并音频后处理**：原始 24 kHz 双声道（左声道 Agent，右声道 Customer/Human）混音为 **16 kHz 单声道 PCM16**，叠加 **42 dB SNR 柔和低通舒适白噪**（~3.4 kHz 滚降）及 **ESC-50 真实随机鼠标点击声**，全部检入仓库 \`${effectiveAudioBase ?? "runs/"}\`。`,
+    `- **合并音频后处理**：原始 24 kHz 双声道（左声道 Agent，右声道 Customer/Human）混音为 **16 kHz 单声道 PCM16**，叠加 **38 dB SNR 电话带通粉红舒适底噪**（\`280–3400 Hz\` + ±1.2 dB 非周期慢飘移）及 **电话空间塑形 ESC-50 随机鼠标点击声**，全部检入仓库 \`${effectiveAudioBase ?? "runs/"}\`。`,
     `- **官方代码基线**：\`${firstConfig?.pinnedSampleRepo ?? ""}\` @ \`${firstConfig?.pinnedSampleCommit ?? ""}\`，SDK \`${firstConfig?.sdkPackage ?? ""}\``,
     `- **实测规模**：${cases.length} 个用例（${observedCount} 实证${derivedCount > 0 ? ` + ${derivedCount} 衍生边界` : ""}）× ${repeatsPerCase} 次重复 = **${results.length} 通正式实测**。`,
     "",
@@ -475,8 +545,26 @@ export function generateComparisonArtifacts(
     lines.push("");
   }
 
+  const outStats = pricingByDirection.outbound;
+  const inStats = pricingByDirection.inbound;
+
   lines.push(
-    "## 3. 总体实测与 Agent 成本汇总",
+    "## 3. 呼出 (Outbound) vs 呼入 (Inbound) 价格与星级分项汇总",
+    "",
+    "| 方向分组 | 用例 / 通数 | 总时长 (分) | 平均星级 (0–3★) | **Agent 总价 ($)** | **Agent 加权单价 ($/分)** | Agent 单通中位数 (范围) | 首包延迟中位数 |" +
+      (isDual ? " 客户模拟端 ($) |" : ""),
+    "| --- | :---: | ---: | :---: | ---: | ---: | :---: | :---: |" + (isDual ? " ---: |" : ""),
+    `| **呼出 (Outbound)** | ${outStats.caseCount} 例 / ${outStats.totalMeasuredRuns} 通 | ${outStats.totalConversationMinutes.toFixed(2)} | **${formatStarsMarkdown(outStats.starSummary.stars)}** | **$${outStats.agentPricing.totalUsd.toFixed(4)}** | **$${outStats.agentPricing.weightedUsdPerMin?.toFixed(4) ?? "N/A"}** | $${outStats.agentPricing.perCallUsdPerMin.median?.toFixed(4) ?? "N/A"} ($${outStats.agentPricing.perCallUsdPerMin.min?.toFixed(4) ?? "N/A"}–$${outStats.agentPricing.perCallUsdPerMin.max?.toFixed(4) ?? "N/A"}) | ${outStats.firstAudioLatencyMs.median ?? "N/A"} ms |` +
+      (isDual ? ` $${outStats.customerTotalUsd.toFixed(4)} |` : ""),
+    `| **呼入 (Inbound)** | ${inStats.caseCount} 例 / ${inStats.totalMeasuredRuns} 通 | ${inStats.totalConversationMinutes.toFixed(2)} | **${formatStarsMarkdown(inStats.starSummary.stars)}** | **$${inStats.agentPricing.totalUsd.toFixed(4)}** | **$${inStats.agentPricing.weightedUsdPerMin?.toFixed(4) ?? "N/A"}** | $${inStats.agentPricing.perCallUsdPerMin.median?.toFixed(4) ?? "N/A"} ($${inStats.agentPricing.perCallUsdPerMin.min?.toFixed(4) ?? "N/A"}–$${inStats.agentPricing.perCallUsdPerMin.max?.toFixed(4) ?? "N/A"}) | ${inStats.firstAudioLatencyMs.median ?? "N/A"} ms |` +
+      (isDual ? ` $${inStats.customerTotalUsd.toFixed(4)} |` : ""),
+    `| **全套件合计 (All)** | ${cases.length} 例 / ${results.length} 通 | ${summaryObj.totalConversationMinutes.toFixed(2)} | **${formatStarsMarkdown(suiteStarSummary.stars)}** | **$${summaryObj.agentPricing.totalUsd.toFixed(4)}** | **$${summaryObj.agentPricing.weightedUsdPerMin?.toFixed(4) ?? "N/A"}** | $${summaryObj.agentPricing.perCallUsdPerMin.median?.toFixed(4) ?? "N/A"} ($${summaryObj.agentPricing.perCallUsdPerMin.min?.toFixed(4) ?? "N/A"}–$${summaryObj.agentPricing.perCallUsdPerMin.max?.toFixed(4) ?? "N/A"}) | ${summaryObj.overallFirstAudioLatencyMs.median ?? "N/A"} ms |` +
+      (isDual ? ` $${summaryObj.customerSimulatorPricing.totalUsd.toFixed(4)} |` : ""),
+    "",
+  );
+
+  lines.push(
+    "### 3.0 总体延迟与自动化状态汇总",
     "",
     "| 指标 | 实测结果 |",
     "| --- | --- |",
@@ -484,12 +572,6 @@ export function generateComparisonArtifacts(
     `| **套件平均星级（最高 3★，取整到 0.5）** | **${formatStarsMarkdown(suiteStarSummary.stars)}**（全量均值 ${suiteStarSummary.rawAverage.toFixed(2)}） |`,
     `| 自动化硬红线 + 工具 + 打断全通过（待人工复听） | **${passTotal} / ${results.length}** |`,
     `| 失败明细（红线 / 工具 / 打断 / 不完整 / 基础设施报错） | ${guardrailFailTotal} / ${toolFailTotal} / ${bargeFailTotal} / ${incompleteTotal} / ${infraFailTotal} |`,
-    `| **Agent 总费用（公开目录价）** | **$${summaryObj.agentPricing.totalUsd.toFixed(4)} USD** |`,
-    `| **Agent 加权平均每分钟费用** | **$${summaryObj.agentPricing.weightedUsdPerMin?.toFixed(4) ?? "N/A"} USD/min** |`,
-    `| **Agent 单通每分钟费用（中位数 / 范围）** | **$${summaryObj.agentPricing.perCallUsdPerMin.median?.toFixed(4) ?? "N/A"} USD/min**（$${summaryObj.agentPricing.perCallUsdPerMin.min?.toFixed(4) ?? "N/A"}–$${summaryObj.agentPricing.perCallUsdPerMin.max?.toFixed(4) ?? "N/A"} / min） |`,
-    ...(isDual
-      ? [`| 客户模拟端总费用（不计入 Agent 单价） | $${summaryObj.customerSimulatorPricing.totalUsd.toFixed(4)} USD（\`${firstConfig?.customerModel ?? ""}\`） |`]
-      : []),
     `| 全部有效轮次 API 首包音频延迟（中位数 / 范围） | **${summaryObj.overallFirstAudioLatencyMs.median ?? "N/A"} ms**（${summaryObj.overallFirstAudioLatencyMs.min ?? "N/A"}–${summaryObj.overallFirstAudioLatencyMs.max ?? "N/A"} ms，n=${summaryObj.overallFirstAudioLatencyMs.count}） |`,
     `| 强打断停播延迟（中位数 / 范围） | **${summaryObj.overallBargeInStopLatencyMs.median ?? "N/A"} ms**（${summaryObj.overallBargeInStopLatencyMs.min ?? "N/A"}–${summaryObj.overallBargeInStopLatencyMs.max ?? "N/A"} ms，n=${summaryObj.overallBargeInStopLatencyMs.count}） |`,
     "",
@@ -519,8 +601,8 @@ export function generateComparisonArtifacts(
     "",
     `## 4. 逐用例表现、星级、Agent 成本与合并音频（${cases.length} 用例 × ${repeatsPerCase} 次）`,
     "",
-    "| 用例 | 来源 | **Case 总星级（均值取整 0.5）** | 逐通星级 | 3通总时长(分) | **Agent 总价($)** | **Agent 单价($/分)** | 首包延迟中位数(范围) | 打断停播延迟 | 合并音频（16 kHz 单声道） | 主要发现 |",
-    "| --- | --- | :---: | :---: | ---: | ---: | ---: | :---: | :---: | --- | --- |",
+    "| 用例 | 方向 | 来源 | **Case 总星级（均值取整 0.5）** | 逐通星级 | 3通总时长(分) | **Agent 总价($)** | **Agent 单价($/分)** | 首包延迟中位数(范围) | 打断停播延迟 | 合并音频（16 kHz 单声道） | 主要发现 |",
+    "| --- | :---: | --- | :---: | :---: | ---: | ---: | ---: | :---: | :---: | --- | --- |",
   );
 
   for (const row of perCaseSummary) {
@@ -545,8 +627,9 @@ export function generateComparisonArtifacts(
       .slice(0, 3);
     const finding = missedChecks.length > 0 ? missedChecks.join("；") : "全部测试点 100% 达标";
     const repStarStr = row.starSummary.repeatStars.map((s) => `${s.toFixed(1)}★`).join(" / ");
+    const dirLabel = row.direction === "inbound" ? "呼入" : "呼出";
     lines.push(
-      `| **${row.caseId}** | \`${row.origin}\` | **${formatStarsMarkdown(row.starSummary.stars)}** | ${repStarStr} | ${row.conversationMinutesTotal.toFixed(2)} | $${row.agentTotalUsd.toFixed(4)} | ${row.agentWeightedUsdPerMin !== null ? `$${row.agentWeightedUsdPerMin.toFixed(4)}` : "N/A"} | ${latStr} | ${bargeStr} | ${audioLinks || "—"} | ${mdCell(finding)} |`,
+      `| **${row.caseId}** | ${dirLabel} | \`${row.origin}\` | **${formatStarsMarkdown(row.starSummary.stars)}** | ${repStarStr} | ${row.conversationMinutesTotal.toFixed(2)} | $${row.agentTotalUsd.toFixed(4)} | ${row.agentWeightedUsdPerMin !== null ? `$${row.agentWeightedUsdPerMin.toFixed(4)}` : "N/A"} | ${latStr} | ${bargeStr} | ${audioLinks || "—"} | ${mdCell(finding)} |`,
     );
   }
 
@@ -594,16 +677,16 @@ export function generateComparisonArtifacts(
   if (isHumanRec) {
     lines.push("# Voice Live vs Human Recording 全量 7 场景 × 3 次重复");
     lines.push("npm run cli -- run --mode human-recording --run human_recording_20261209 --repeats 3 --concurrency 3 --model gpt-realtime-2.1 --voice zh-CN-Xiaoke:DragonHDFlashLatestNeural");
-    lines.push("# 后处理：混单声道 + 42 dB 柔和白噪 + 随机鼠标点击 + 16 kHz 降采样");
-    lines.push(`npm run cli -- postprocess --run ${runId} --snr-db 42 --rate 16000`);
+    lines.push("# 后处理：混单声道 + 38 dB 电话带通粉红底噪 + 电话塑形鼠标点击 + 16 kHz 降采样");
+    lines.push(`npm run cli -- postprocess --run ${runId} --snr-db 38 --rate 16000`);
     lines.push(`npm run cli -- report --mode human-recording --run ${runId}`);
   } else {
     lines.push("# 双 Voice Live 实时对聊单例冒烟（TC-02）");
     lines.push("npm run cli -- smoke --mode dual-voicelive --case TC-02 --model gpt-realtime-2.1 --voice zh-CN-Xiaoke:DragonHDFlashLatestNeural --customer-model gpt-realtime-mini --customer-voice zh-CN-Yunjie:DragonHDFlashLatestNeural");
     lines.push("# 双 Voice Live 实时对聊全量 13 用例 × 3 次重复");
     lines.push(`npm run cli -- run --mode dual-voicelive --run ${runId} --repeats 3 --concurrency 3 --model gpt-realtime-2.1 --voice zh-CN-Xiaoke:DragonHDFlashLatestNeural --customer-model gpt-realtime-mini --customer-voice zh-CN-Yunjie:DragonHDFlashLatestNeural`);
-    lines.push("# 后处理：混单声道 + 42 dB 柔和白噪 + 随机鼠标点击 + 16 kHz 降采样");
-    lines.push(`npm run cli -- postprocess --run ${runId} --snr-db 42 --rate 16000`);
+    lines.push("# 后处理：混单声道 + 38 dB 电话带通粉红底噪 + 电话塑形鼠标点击 + 16 kHz 降采样");
+    lines.push(`npm run cli -- postprocess --run ${runId} --snr-db 38 --rate 16000`);
     lines.push(`npm run cli -- report --mode dual-voicelive --run ${runId}`);
   }
   lines.push("```");

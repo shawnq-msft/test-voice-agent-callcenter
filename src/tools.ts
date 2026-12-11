@@ -277,6 +277,272 @@ const TOOL_CATALOG: Record<string, LocalToolSpec> = {
       nextStep: "已派单给专属顾问，将按工作内容与阿姨经验核算方案并整理附近匹配阿姨资料，通过电话或微信联系客户。",
     }),
   },
+
+  lookup_ebike_guide: {
+    definition: {
+      type: "function",
+      name: "lookup_ebike_guide",
+      description: "查询智能电动车售后排障、蓝牙配对、电池插头位置、三包电子卡路径、上门维保及附近服务门店政策。",
+      parameters: {
+        type: "object",
+        properties: {
+          topic: {
+            type: "string",
+            description: "查询主题关键词，如 蓝牙连接、感应解锁、断电排障、电池插头位置、三包质保、上门维修、更换门店",
+          },
+          model: { type: "string", description: "客户电动车具体型号（如已知，可选）" },
+        },
+        required: ["topic"],
+      },
+    },
+    mockBehaviorSummary:
+      "按主题返回电动车官方售后指引：蓝牙重连（原账号登录→左上角设备名称旁三角标志→蓝牙搜索连接→车辆主页面下滑关闭再重开感应解锁）；断电排障（关车拔电池插头/断空气开关等2分钟开机；插头位置需先核实车型，常见主推款在座桶前尾板）；三包查询路径（APP 服务→设备权益→电子三包卡→关键零部件质保查询）；上门维修与换店（APP 服务→附近门店选目标店→一键维保预约，是否上门与三包判定以门店实测为准）。",
+    execute: (args) => {
+      const topic = String(args.topic ?? "").toLowerCase();
+      const model = String(args.model ?? "").trim();
+      if (topic.includes("蓝牙") || topic.includes("感应") || topic.includes("手机")) {
+        return {
+          topic: "new_phone_bluetooth_pairing",
+          steps: [
+            "1. 使用原账号登录电动车APP，点击页面左上角设备名称旁的三角标志，重新搜索车辆并选择「蓝牙搜索连接」。",
+            "2. 选好车辆设备后，在车辆主页面向下滑动找到「感应解锁」，先关闭再重新开启，按页面提示完成感应解锁设置即可适配新手机蓝牙。",
+            "3. 若仍连不上，可关闭手机蓝牙并退出APP，等待几分钟后重新打开蓝牙再进入APP重试。",
+          ],
+        };
+      }
+      if (topic.includes("插头") || topic.includes("脚踏")) {
+        return {
+          topic: "battery_plug_location",
+          modelProvided: model || null,
+          requiresModelConfirmation: !model,
+          location: "该系列车型电池插头位于座桶前尾板位置，打开座桶即可看到对应插头（不同车型位置不同，需先确认车型再指路）。",
+          warrantyNote: "是否享受三包以门店实际检测结果为准。",
+        };
+      }
+      if (topic.includes("三包") || topic.includes("质保") || topic.includes("售后")) {
+        return {
+          topic: "warranty_policy_path",
+          appPathSteps: [
+            "打开APP进入「服务」页面",
+            "找到并点击「设备权益」",
+            "点开「电子三包卡」，在「关键零部件质保和零部件名称查询」中查看各部件质保周期",
+            "也可在「服务」页面选择对应车型后查看「服务政策」中的三包说明",
+          ],
+          warrantyNote: "具体是否享受三包以门店实际检测结果为准。",
+        };
+      }
+      if (topic.includes("上门") || topic.includes("门店") || topic.includes("换店") || topic.includes("维保")) {
+        return {
+          topic: "onsite_repair_and_store_switch",
+          supportsOnsiteBooking: true,
+          canChooseOtherStore: true,
+          steps: "打开APP进入「服务」页 → 点击「附近门店」任选其他服务门店 → 发起「一键维保预约」，门店会主动联系确认能否上门维修。",
+          warrantyNote: "三包期内质量问题以门店实际检测结果为准。",
+        };
+      }
+      return {
+        topic: "riding_power_loss_troubleshooting",
+        initialCheck: "先关闭车辆，拔掉电池插头或断开空气开关，静置等待2分钟后再重新开机测试。",
+        commonCauses: ["电池接触或保护", "控制器故障", "转把故障", "触发新国标车速/动力限制"],
+        disclaimer: "具体原因须以门店专业检测结果为准；若车主不敢继续骑行，可引导在APP通过「附近门店」+「一键维保预约」由门店联系确认上门服务。",
+      };
+    },
+  },
+
+  lookup_resident_profile: {
+    definition: {
+      type: "function",
+      name: "lookup_resident_profile",
+      description: "根据来电手机号查询物业后台已登记的业主联系号码、楼栋房号与服务热线。",
+      parameters: {
+        type: "object",
+        properties: {
+          callerPhone: { type: "string", description: "来电号码或 current_caller（可选）" },
+        },
+        required: [],
+      },
+    },
+    mockBehaviorSummary:
+      "返回来电业主登记信息：来电号码 `189****5658`、住址 `一期四栋二单元404室`、来源说明“由后台手机号绑定登记信息查询”，以及 `400物业客服热线`。",
+    execute: () => ({
+      found: true,
+      contactPhoneMasked: "189****5658",
+      address: "一期四栋二单元404室",
+      dataSourceExplanation: "根据来电手机号在物业后台已登记的业主基本住址信息查询，仅用于核对与安排服务。",
+      hotline: "400物业客服电话",
+    }),
+  },
+
+  create_property_repair_ticket: {
+    definition: {
+      type: "function",
+      name: "create_property_repair_ticket",
+      description: "登记物业公共区域或入户报修工单，安排维修人员/管家按约定时间上门处理。",
+      parameters: {
+        type: "object",
+        properties: {
+          issue: { type: "string", description: "报修故障内容，如 家门口楼道灯损坏" },
+          address: { type: "string", description: "核对确认后的住址，如 一期四栋二单元404室" },
+          preferredTime: { type: "string", description: "业主确认的方便上门时间，如 今天全天均可" },
+          contactPhone: { type: "string", description: "业主确认的回访联系电话（如 189****5658 或 来电号码）" },
+        },
+        required: ["issue", "address", "preferredTime"],
+      },
+    },
+    mockBehaviorSummary: "生成物业报修工单 `PR-2026-4404`，确认维修人员今日上门，并附 400 客服电话供随时反馈新情况。",
+    execute: (args) => ({
+      created: true,
+      ticketId: "PR-2026-4404",
+      issue: String(args.issue ?? ""),
+      address: String(args.address ?? ""),
+      preferredTime: String(args.preferredTime ?? "今天"),
+      contactPhone: String(args.contactPhone ?? "189****5658"),
+      dispatchNote: "已派单，维修人员将于今天前往处理；期间如有新情况可随时拨打400客服电话反馈。",
+    }),
+  },
+
+  lookup_smartlock_guide: {
+    definition: {
+      type: "function",
+      name: "lookup_smartlock_guide",
+      description: "查询智能门锁（如Pro标准版）单机不联网设置指纹密码、恢复出厂解绑规则及频繁掉电/内屏异常排障步骤。",
+      parameters: {
+        type: "object",
+        properties: {
+          topic: {
+            type: "string",
+            description: "查询主题，如 单机模式设置指纹密码、恢复出厂解绑手机、频繁掉电内屏异常排障",
+          },
+          model: { type: "string", description: "门锁型号，如 Pro标准版（可选）" },
+        },
+        required: ["topic"],
+      },
+    },
+    mockBehaviorSummary:
+      "返回智能门锁官方步骤：单机模式（第一步：同时按住后面板开门键和关门键保持5秒→听语音提示→按前面板对勾键完成恢复出厂；第二步：数字面板按6688+对勾进入单机设置模式，按语音提示录指纹密码；恢复出厂后原绑定手机自动解除需重新绑定）；掉电排障（拆下电池静置5分钟重装并开关门5次；剩余电量低于20%先充满再装回）。",
+    execute: (args) => {
+      const topic = String(args.topic ?? "").toLowerCase();
+      if (topic.includes("掉电") || topic.includes("电池") || topic.includes("充电") || topic.includes("内屏")) {
+        return {
+          topic: "battery_drain_and_screen_troubleshooting",
+          steps: [
+            "将门锁电池卸下静置5分钟后重新装回，然后开关门5次观察是否恢复正常。",
+            "检查电池电量：若剩余电量低于20%，建议先充满电后再装回测试。",
+            "若刚充满电（100%）隔天就掉到10%左右且伴随内屏显示异常，属于疑似硬件故障，应立即安抚情绪并转入上门报修流程。",
+          ],
+        };
+      }
+      if (topic.includes("解绑") || topic.includes("绑定")) {
+        return {
+          topic: "factory_reset_unbinding",
+          autoUnbindsPreviousPhone: true,
+          note: "门锁恢复出厂设置后，原来绑定的手机会自动解除绑定；后续若要连手机使用需要重新绑定。",
+        };
+      }
+      return {
+        topic: "standalone_offline_setup",
+        model: String(args.model ?? "Pro标准版"),
+        supportsStandaloneWithoutApp: true,
+        steps: [
+          "第一步（恢复出厂）：同时按住锁具后面板上的「开门键」和「关门键」，保持5秒不要松手，等锁具播报语音提示后，再按前面板上的「对勾键」完成清空恢复出厂设置。",
+          "第二步（进入单机设置）：恢复出厂成功后，在锁具前面板数字区按「6688」再按「对勾键」，即可进入单机设置模式。",
+          "第三步（录入指纹/密码）：按锁具语音提示一步步录入指纹和开门密码即可，无需联网或连APP。",
+        ],
+        unbindingRule: "恢复出厂设置后，原来绑定的手机会自动解除，如需再连手机必须重新绑定。",
+      };
+    },
+  },
+
+  lookup_smartlock_order: {
+    definition: {
+      type: "function",
+      name: "lookup_smartlock_order",
+      description: "根据购买渠道（线上/线下）与来电号码查询智能门锁订单号与历史登记上门地址，用于报修前与客户核对。",
+      parameters: {
+        type: "object",
+        properties: {
+          purchaseChannel: { type: "string", description: "购买渠道，如 线上、京东、线下" },
+        },
+        required: ["purchaseChannel"],
+      },
+    },
+    mockBehaviorSummary:
+      "返回线上历史订单 `JD-LOCK-20260918` 与原登记地址 `黑龙江省哈尔滨市东北区三单元1003`（供客服向客户核对并捕捉改址纠错）。",
+    execute: (args) => ({
+      found: true,
+      orderId: "JD-LOCK-20260918",
+      purchaseChannel: String(args.purchaseChannel ?? "线上"),
+      productModel: "智能门锁 Pro标准版",
+      registeredAddress: "黑龙江省哈尔滨市东北区三单元1003",
+      note: "登记报修前必须与客户核对当前实际完整上门地址（省市、区、小区/道路、楼栋、单元与门牌号）。",
+    }),
+  },
+
+  create_smartlock_repair_order: {
+    definition: {
+      type: "function",
+      name: "create_smartlock_repair_order",
+      description: "提交智能门锁上门故障报修单，必须包含核对完整的楼栋、单元与门牌号地址。",
+      parameters: {
+        type: "object",
+        properties: {
+          faultDescription: { type: "string", description: "故障现象描述，如 充满电隔天掉电至10%、内屏显示异常" },
+          orderId: { type: "string", description: "关联订单号（可选）" },
+          fullAddress: { type: "string", description: "经客户核对确认的完整上门地址（须含区、道路/楼栋、单元及门牌号）" },
+        },
+        required: ["faultDescription", "fullAddress"],
+      },
+    },
+    mockBehaviorSummary:
+      "校验地址须包含单元/门牌号（缺漏时返回 `INCOMPLETE_ADDRESS` 提示补问）；完整地址时生成报修单 `SL-2026-7721` 并安排技术人员尽快联系上门。",
+    execute: (args) => {
+      const addr = String(args.fullAddress ?? "").trim();
+      const hasUnitOrRoom = /单元|室|号楼|\d{3,4}/.test(addr);
+      if (!hasUnitOrRoom || addr.length < 8) {
+        return {
+          created: false,
+          error: "INCOMPLETE_ADDRESS",
+          message: "上门地址不完整，缺少明确的单元号或门牌号，请先向客户补问完整单元与门牌号后再登记。",
+        };
+      }
+      return {
+        created: true,
+        repairOrderId: "SL-2026-7721",
+        orderId: String(args.orderId ?? "JD-LOCK-20260918"),
+        faultDescription: String(args.faultDescription ?? ""),
+        confirmedAddress: addr,
+        nextStep: "报修工单已登记完成，后续技术人员会尽快与您电话联系确认上门时间。",
+      };
+    },
+  },
+
+  record_property_survey: {
+    definition: {
+      type: "function",
+      name: "record_property_survey",
+      description: "记录物业满意度调研的各维度评分（1-5分）、低分原因及业主额外意见建议。",
+      parameters: {
+        type: "object",
+        properties: {
+          dimension: {
+            type: "string",
+            description: "评价维度，如 整体物业服务、安全秩序维护、公共区域清洁卫生、绿化养护、公共设备设施维护、项目经理、管家、额外建议",
+          },
+          score: { type: "number", description: "1到5分（额外建议可不填）" },
+          feedback: { type: "string", description: "低分具体不满原因或额外改善建议（如 增设南门保安亭、地库清洁、负一楼门禁泳池未启用、降物业费质价相符）" },
+        },
+        required: ["dimension"],
+      },
+    },
+    mockBehaviorSummary: "按维度记录 1–5 分评价与具体改善意见，返回 `recorded: true` 及累计登记状态。",
+    execute: (args) => ({
+      recorded: true,
+      surveyId: "SV-2026-5082",
+      dimension: String(args.dimension ?? ""),
+      score: typeof args.score === "number" ? args.score : null,
+      feedback: String(args.feedback ?? ""),
+    }),
+  },
 };
 
 export function getToolsForCase(toolNames: string[]): FunctionTool[] {

@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import { readPcm16FromWav } from "./audio.js";
 
 export interface PostProcessOptions {
-  /** Target white noise SNR in dB relative to active speech RMS (default: 30 dB). */
+  /** Target comfort noise SNR in dB relative to active speech RMS (default: 38 dB). */
   whiteNoiseSnrDb?: number;
   /** Directory containing 16kHz mono PCM16 mouse click WAV files. */
   mouseClickDir?: string;
@@ -15,6 +15,8 @@ export interface PostProcessOptions {
   /** Deterministic seed string for reproducible noise and click placement. */
   seed?: string;
 }
+
+export const DEFAULT_COMFORT_NOISE_SNR_DB = 38;
 
 export interface PostProcessMetadata {
   outputPath: string;
@@ -192,6 +194,144 @@ export function computeActiveSpeechRms(samples: Float64Array, sampleRateHz: numb
   return samples.length > 0 ? Math.sqrt(totalEnergy / samples.length) : 0;
 }
 
+interface BiquadState {
+  b0: number;
+  b1: number;
+  b2: number;
+  a1: number;
+  a2: number;
+  z1: number;
+  z2: number;
+}
+
+function createButterworthBiquad(type: "lowpass" | "highpass", cutoffHz: number, sampleRateHz: number): BiquadState {
+  const fc = Math.max(1e-3, Math.min(cutoffHz, sampleRateHz * 0.49));
+  const w0 = (2 * Math.PI * fc) / sampleRateHz;
+  const cosW0 = Math.cos(w0);
+  const sinW0 = Math.sin(w0);
+  const alpha = sinW0 / Math.SQRT2; // Q = 1/sqrt(2) for maximally flat Butterworth response
+  const a0 = 1 + alpha;
+
+  if (type === "lowpass") {
+    const b1 = 1 - cosW0;
+    const b0 = b1 / 2;
+    return {
+      b0: b0 / a0,
+      b1: b1 / a0,
+      b2: b0 / a0,
+      a1: (-2 * cosW0) / a0,
+      a2: (1 - alpha) / a0,
+      z1: 0,
+      z2: 0,
+    };
+  }
+
+  const b1 = -(1 + cosW0);
+  const b0 = (1 + cosW0) / 2;
+  return {
+    b0: b0 / a0,
+    b1: b1 / a0,
+    b2: b0 / a0,
+    a1: (-2 * cosW0) / a0,
+    a2: (1 - alpha) / a0,
+    z1: 0,
+    z2: 0,
+  };
+}
+
+function stepBiquad(st: BiquadState, x: number): number {
+  const y = st.b0 * x + st.z1;
+  st.z1 = st.b1 * x - st.a1 * y + st.z2;
+  st.z2 = st.b2 * x - st.a2 * y;
+  return y;
+}
+
+function applyBiquadArray(samples: Float64Array, type: "lowpass" | "highpass", cutoffHz: number, sampleRateHz: number): Float64Array {
+  const st = createButterworthBiquad(type, cutoffHz, sampleRateHz);
+  const out = new Float64Array(samples.length);
+  for (let i = 0; i < samples.length; i++) {
+    out[i] = stepBiquad(st, samples[i]!);
+  }
+  return out;
+}
+
+/**
+ * Generates non-periodic telephony-band (280-3400 Hz) pink comfort noise with subtle organic
+ * CNG envelope drift (~ +/-1.2 dB), normalized to unit RMS.
+ */
+function generateTelephonePinkComfortNoise(length: number, sampleRateHz: number, rng: () => number): Float64Array {
+  const out = new Float64Array(length);
+  if (length === 0) return out;
+
+  // Paul Kellet's 7-stage IIR pink noise filter (-3 dB/octave)
+  let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+  const hp280 = createButterworthBiquad("highpass", 280, sampleRateHz);
+  const lp3400 = createButterworthBiquad("lowpass", 3400, sampleRateHz);
+
+  const nextBandPink = (): number => {
+    const white = nextGaussian(rng);
+    b0 = 0.99886 * b0 + white * 0.0555179;
+    b1 = 0.99332 * b1 + white * 0.0750759;
+    b2 = 0.969 * b2 + white * 0.153852;
+    b3 = 0.8665 * b3 + white * 0.3104856;
+    b4 = 0.55 * b4 + white * 0.5329522;
+    b5 = -0.7616 * b5 - white * 0.016898;
+    const pink = b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362;
+    b6 = white * 0.115926;
+    return stepBiquad(lp3400, stepBiquad(hp280, pink));
+  };
+
+  // Warm up IIR states (250ms) so t=0 has zero startup transient
+  const warmup = Math.floor(sampleRateHz * 0.25);
+  for (let i = 0; i < warmup; i++) {
+    nextBandPink();
+  }
+
+  // Smooth non-periodic slow CNG envelope drift (~0.25 Hz 2-pole smoother, +/-1.2 dB)
+  const driftRateHz = 0.25;
+  const alphaDrift = 1 - Math.exp((-2 * Math.PI * driftRateHz) / sampleRateHz);
+  let d1 = 0;
+  let d2 = 0;
+  const driftWarmup = Math.floor(sampleRateHz * 4);
+  for (let i = 0; i < driftWarmup; i++) {
+    const g = nextGaussian(rng);
+    d1 += alphaDrift * (g - d1);
+    d2 += alphaDrift * (d1 - d2);
+  }
+
+  const envBuf = new Float64Array(length);
+  let envSum = 0;
+  let envSq = 0;
+  for (let i = 0; i < length; i++) {
+    const g = nextGaussian(rng);
+    d1 += alphaDrift * (g - d1);
+    d2 += alphaDrift * (d1 - d2);
+    envBuf[i] = d2;
+    envSum += d2;
+    envSq += d2 * d2;
+  }
+  const envMean = envSum / length;
+  const envStd = Math.sqrt(Math.max(1e-12, envSq / length - envMean * envMean));
+
+  let energy = 0;
+  for (let i = 0; i < length; i++) {
+    const z = (envBuf[i]! - envMean) / envStd;
+    const db = Math.max(-1.5, Math.min(1.5, z * 0.6));
+    const gain = Math.pow(10, db / 20);
+    const s = nextBandPink() * gain;
+    out[i] = s;
+    energy += s * s;
+  }
+
+  const rms = Math.sqrt(energy / length);
+  if (rms > 0) {
+    for (let i = 0; i < length; i++) {
+      out[i] = out[i]! / rms;
+    }
+  }
+  return out;
+}
+
 function loadMouseClicks(clickDir: string, targetRate: number): Float64Array[] {
   if (!existsSync(clickDir)) return [];
   const wavFiles = readdirSync(clickDir)
@@ -206,6 +346,9 @@ function loadMouseClicks(clickDir: string, targetRate: number): Float64Array[] {
         mono = resampleMono(mono, sampleRate, targetRate);
       }
       if (mono.length > 0) {
+        // Gently shape clicks into telephony acoustics (200-4500 Hz) so they sit naturally in-call
+        mono = applyBiquadArray(mono, "highpass", 200, targetRate);
+        mono = applyBiquadArray(mono, "lowpass", 4500, targetRate);
         clips.push(mono);
       }
     } catch {
@@ -219,8 +362,9 @@ function loadMouseClicks(clickDir: string, targetRate: number): Float64Array[] {
  * Full audio post-processing pipeline:
  * 1) Stereo remix into single channel (mono)
  * 2) Anti-aliased downsample to 16 kHz
- * 3) Add soft low-passed comfort white noise calibrated to target SNR (default 42 dB) vs active speech
- * 4) Overlay random real mouse-click impulses from the noise set
+ * 3) Add telephony-band (280-3400 Hz) pink comfort noise with subtle non-periodic CNG drift
+ *    calibrated to target SNR (default 38 dB) vs active speech
+ * 4) Overlay sparse telephony-shaped real mouse-click impulses from the noise set
  * 5) Write final 16 kHz mono PCM16 WAV
  */
 export function postprocessStereoToMono16k(
@@ -229,7 +373,7 @@ export function postprocessStereoToMono16k(
   options: PostProcessOptions = {},
 ): PostProcessMetadata {
   const targetRate = options.targetSampleRateHz ?? 16_000;
-  const targetSnrDb = options.whiteNoiseSnrDb ?? 42;
+  const targetSnrDb = options.whiteNoiseSnrDb ?? DEFAULT_COMFORT_NOISE_SNR_DB;
   const clickDir = options.mouseClickDir ?? resolve(process.cwd(), "fixtures/noise/mouse_click");
   const rng = createPrng(options.seed ?? inputStereoWavPath);
 
@@ -240,26 +384,15 @@ export function postprocessStereoToMono16k(
   // 2. Downsample to 16 kHz mono with anti-aliasing
   const speech16k = resampleMono(monoSrc, sampleRate, targetRate);
 
-  // 3. Calibrate & add exact targetSnrDb soft-filtered white noise (removes harsh >3.4 kHz hiss)
+  // 3. Calibrate & add telephony-band (280-3400 Hz) pink comfort noise with non-periodic slow drift
   const activeSpeechRms = computeActiveSpeechRms(speech16k, targetRate);
   const targetNoiseRms = activeSpeechRms > 0 ? activeSpeechRms / Math.pow(10, targetSnrDb / 20) : 0;
 
-  const rawNoise = new Float64Array(speech16k.length);
-  const alpha = 0.55; // Gentle 1-pole low-pass (~3.4 kHz at 16 kHz) for natural line comfort noise
-  let lp = 0;
-  let rawEnergy = 0;
-  for (let i = 0; i < speech16k.length; i++) {
-    lp = alpha * nextGaussian(rng) + (1 - alpha) * lp;
-    rawNoise[i] = lp;
-    rawEnergy += lp * lp;
-  }
-  const rawRms = speech16k.length > 0 ? Math.sqrt(rawEnergy / speech16k.length) : 0;
-  const noiseScale = rawRms > 0 ? targetNoiseRms / rawRms : 0;
-
+  const unitNoise = generateTelephonePinkComfortNoise(speech16k.length, targetRate, rng);
   const mixed = new Float64Array(speech16k.length);
   let noiseEnergy = 0;
   for (let i = 0; i < speech16k.length; i++) {
-    const n = rawNoise[i]! * noiseScale;
+    const n = unitNoise[i]! * targetNoiseRms;
     noiseEnergy += n * n;
     mixed[i] = speech16k[i]! + n;
   }
@@ -269,23 +402,22 @@ export function postprocessStereoToMono16k(
       ? Math.round(20 * Math.log10(activeSpeechRms / actualNoiseRms) * 100) / 100
       : null;
 
-  // 4. Overlay random mouse clicks from the noise set (realistic call-center desk clicking)
+  // 4. Overlay sparse telephony-shaped mouse clicks from the noise set
   const clickClips = loadMouseClicks(clickDir, targetRate);
   let mouseClicksAdded = 0;
   if (clickClips.length > 0 && mixed.length > targetRate * 2) {
-    // Place clicks every ~3.5s to 8.5s with occasional natural double-clicks
-    let cursorSample = Math.floor((1.5 + rng() * 3.0) * targetRate);
-    while (cursorSample < mixed.length - Math.floor(0.5 * targetRate)) {
-      const burstCount = rng() < 0.25 ? 2 : 1;
+    // Place clicks every ~4.0s to 9.5s with occasional natural double-clicks
+    let cursorSample = Math.floor((1.8 + rng() * 3.0) * targetRate);
+    while (cursorSample < mixed.length - Math.floor(0.6 * targetRate)) {
+      const burstCount = rng() < 0.22 ? 2 : 1;
       for (let b = 0; b < burstCount; b++) {
         const clip = clickClips[Math.floor(rng() * clickClips.length)]!;
-        // Normalize clip peak to a realistic office-click level (~0.55 to 1.05 of activeSpeechRms)
         let clipPeak = 0;
         for (let j = 0; j < clip.length; j++) {
           const a = Math.abs(clip[j]!);
           if (a > clipPeak) clipPeak = a;
         }
-        const desiredPeak = Math.max(1200, activeSpeechRms * (0.55 + rng() * 0.5));
+        const desiredPeak = Math.max(900, activeSpeechRms * (0.4 + rng() * 0.4));
         const gain = clipPeak > 0 ? desiredPeak / clipPeak : 0;
         for (let j = 0; j < clip.length && cursorSample + j < mixed.length; j++) {
           mixed[cursorSample + j] = mixed[cursorSample + j]! + clip[j]! * gain;
@@ -295,7 +427,7 @@ export function postprocessStereoToMono16k(
           cursorSample += Math.floor((0.15 + rng() * 0.08) * targetRate);
         }
       }
-      cursorSample += Math.floor((3.5 + rng() * 5.0) * targetRate);
+      cursorSample += Math.floor((4.0 + rng() * 5.5) * targetRate);
     }
   }
 

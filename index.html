@@ -355,9 +355,14 @@
       <div class="sidebar-controls">
         <input id="searchInput" class="search" type="search" placeholder="搜索用例 / 工具 / 关键词..." />
         <div class="filter-pills">
-          <button class="fpill active" data-filter="all">全部 (20)</button>
-          <button class="fpill" data-filter="human">Human (7)</button>
-          <button class="fpill" data-filter="dual">Dual (13)</button>
+          <button class="fpill active" data-filter="all">全部 (32)</button>
+          <button class="fpill" data-filter="human">Human (13)</button>
+          <button class="fpill" data-filter="dual">Dual (19)</button>
+        </div>
+        <div class="filter-pills">
+          <button class="fpill active" data-dir="all">全部方向</button>
+          <button class="fpill" data-dir="outbound">呼出 Outbound</button>
+          <button class="fpill" data-dir="inbound">呼入 Inbound</button>
         </div>
       </div>
       <div id="caseList">Loading...</div>
@@ -381,6 +386,7 @@
   <script>
     let DATA = null;
     let listFilter = "all";
+    let dirFilter = "all";
     let searchQuery = "";
     let activeSuiteId = "human"; // Default: HR suite on top
     let activeCaseId = "HR-01";
@@ -445,27 +451,44 @@
       const ap = suite.agentPricing || {};
       const lat = suite.overallFirstAudioLatencyMs || {};
       const ss = suite.starSummary || { stars: 0, rawAverage: 0 };
+      const pbd = suite.pricingByDirection || null;
+      const outS = pbd && pbd.outbound && pbd.outbound.totalMeasuredRuns > 0 ? pbd.outbound : null;
+      const inS = pbd && pbd.inbound && pbd.inbound.totalMeasuredRuns > 0 ? pbd.inbound : null;
+
       document.getElementById("suiteTag").textContent =
-        suite.id === "human" ? "Suite: Human Recording (21 calls)" : "Suite: Dual Voice Live (39 calls)";
+        (suite.id === "human" ? "Suite: Human Recording" : "Suite: Dual Voice Live") +
+        " (" + suite.totalMeasuredRuns + " calls)";
       document.getElementById("btnMdReport").href =
         "https://github.com/shawnq-msft/test-voice-agent-callcenter/blob/main/" + suite.reportUrl;
 
       const chips = [
         '<span class="kpi-chip" title="套件全部通话均分 ' + Number(ss.rawAverage || 0).toFixed(2) + ' / 3，四舍五入取整到 0.5">' + renderStarsHtml(ss.stars, 14) + '</span>',
-        '<span class="kpi-chip">时长 <strong>' + Number(suite.totalConversationMinutes).toFixed(1) + ' min</strong></span>',
-        '<span class="kpi-chip hi">Agent 总价 <strong>' + fmtUsd(ap.totalUsd) + '</strong></span>',
-        '<span class="kpi-chip hi">Agent 单价 <strong>' + fmtUsd(ap.weightedUsdPerMin) + '/min</strong></span>',
-        '<span class="kpi-chip">首包延迟 <strong>' + (lat.median ?? "N/A") + ' ms</strong></span>',
       ];
-      if (suite.customerModel) {
-        chips.push('<span class="kpi-chip">客户模拟 <strong>' + fmtUsd(suite.customerSimulatorPricing && suite.customerSimulatorPricing.totalUsd) + '</strong></span>');
+      if (outS) {
+        chips.push(
+          '<span class="kpi-chip hi" title="呼出 Outbound：' + outS.totalMeasuredRuns + ' 通 / ' + Number(outS.totalConversationMinutes).toFixed(1) + ' min，总价 ' + fmtUsd(outS.agentPricing.totalUsd) + '">' +
+            '呼出 <strong>' + fmtUsd(outS.agentPricing.weightedUsdPerMin) + '/m</strong> (' + fmtUsd(outS.agentPricing.totalUsd, 2) + ')' +
+          '</span>'
+        );
       }
+      if (inS) {
+        chips.push(
+          '<span class="kpi-chip hi" title="呼入 Inbound：' + inS.totalMeasuredRuns + ' 通 / ' + Number(inS.totalConversationMinutes).toFixed(1) + ' min，总价 ' + fmtUsd(inS.agentPricing.totalUsd) + '">' +
+            '呼入 <strong>' + fmtUsd(inS.agentPricing.weightedUsdPerMin) + '/m</strong> (' + fmtUsd(inS.agentPricing.totalUsd, 2) + ')' +
+          '</span>'
+        );
+      }
+      if (!outS && !inS) {
+        chips.push('<span class="kpi-chip hi">Agent <strong>' + fmtUsd(ap.weightedUsdPerMin) + '/m</strong> (' + fmtUsd(ap.totalUsd) + ')</span>');
+      }
+      chips.push('<span class="kpi-chip">首包 <strong>' + (lat.median ?? "N/A") + ' ms</strong></span>');
       document.getElementById("kpiStrip").innerHTML = chips.join("");
     }
 
     function renderSidebar() {
       const q = searchQuery.trim().toLowerCase();
       const match = (c) => {
+        if (dirFilter !== "all" && (c.direction || "outbound") !== dirFilter) return false;
         if (!q) return true;
         return (
           c.id.toLowerCase().includes(q) ||
@@ -474,13 +497,15 @@
         );
       };
 
-      // HR suite strictly on top, Dual suite below
+      // HR suite strictly on top, Dual suite below; each split cleanly into Outbound & Inbound
       const groups = [];
       if (listFilter === "all" || listFilter === "human") {
-        groups.push({ suiteId: "human", label: "Human Recording (HR)", cases: DATA.suites.human.cases.filter(match) });
+        groups.push({ suiteId: "human", label: "Human Recording · 呼出 (Outbound)", cases: DATA.suites.human.cases.filter((c) => (c.direction || "outbound") === "outbound" && match(c)) });
+        groups.push({ suiteId: "human", label: "Human Recording · 呼入 (Inbound)", cases: DATA.suites.human.cases.filter((c) => c.direction === "inbound" && match(c)) });
       }
       if (listFilter === "all" || listFilter === "dual") {
-        groups.push({ suiteId: "dual", label: "Dual Voice Live (TC)", cases: DATA.suites.dual.cases.filter(match) });
+        groups.push({ suiteId: "dual", label: "Dual Voice Live · 呼出 (Outbound)", cases: DATA.suites.dual.cases.filter((c) => (c.direction || "outbound") === "outbound" && match(c)) });
+        groups.push({ suiteId: "dual", label: "Dual Voice Live · 呼入 (Inbound)", cases: DATA.suites.dual.cases.filter((c) => c.direction === "inbound" && match(c)) });
       }
 
       let html = "";
@@ -530,6 +555,7 @@
               '<span class="pill amber" title="多次实测平均星级 ' + Number(caseStar.rawAverage || 0).toFixed(2) + ' / 3（逐通：' + (caseStar.repeatStars || []).map((x) => Number(x).toFixed(1) + '★').join(' / ') + '），四舍五入取整到 0.5">' +
                 renderStarsHtml(caseStar.stars, 14) +
               '</span>' +
+              '<span class="pill ' + (tc.direction === "inbound" ? "green" : "blue") + '">' + (tc.direction === "inbound" ? "呼入 Inbound" : "呼出 Outbound") + '</span>' +
               '<span class="pill ' + (tc.origin === "derived" ? "amber" : "blue") + '">' + esc(tc.origin) + '</span>' +
               '<span class="pill">' + esc(tc.promptLabel) + '</span>' +
               '<span>3通合计 <strong>' + Number(s.conversationMinutesTotal || 0).toFixed(2) + ' min</strong></span>' +
@@ -815,6 +841,58 @@
           contactChannel: String(a.contactChannel || "当前手机号加微信"),
           nextStep: "已派单给专属顾问，将按工作内容与阿姨经验核算方案并整理附近匹配阿姨资料，通过电话或微信联系客户。",
         };
+      }
+      if (name === "lookup_ebike_guide") {
+        const topic = String(a.topic || "").toLowerCase();
+        if (topic.includes("蓝牙") || topic.includes("感应") || topic.includes("手机")) {
+          return {
+            topic: "new_phone_bluetooth_pairing",
+            steps: [
+              "1. 使用原账号登录电动车APP，点左上角设备名称旁三角标志，选「蓝牙搜索连接」。",
+              "2. 在车辆主页面下滑找到「感应解锁」，先关闭再重新开启，按提示完成设置。",
+              "3. 若仍连不上，关闭手机蓝牙退出APP等几分钟后重新打开蓝牙进APP重试。",
+            ],
+          };
+        }
+        if (topic.includes("插头") || topic.includes("脚踏")) {
+          return { topic: "battery_plug_location", location: "该系列车型电池插头在座桶前尾板位置，打开座桶即可找到。", warrantyNote: "是否享受三包以门店实际检测结果为准。" };
+        }
+        if (topic.includes("三包") || topic.includes("质保") || topic.includes("售后")) {
+          return { topic: "warranty_policy_path", appPathSteps: ["打开APP进入「服务」页面", "点击「设备权益」", "打开「电子三包卡」查看「关键零部件质保和零部件名称查询」"], warrantyNote: "是否享受三包以门店实际检测结果为准。" };
+        }
+        if (topic.includes("上门") || topic.includes("门店") || topic.includes("换店") || topic.includes("维保")) {
+          return { topic: "onsite_repair_and_store_switch", supportsOnsiteBooking: true, canChooseOtherStore: true, steps: "打开APP「服务」页→「附近门店」任选其他门店→发起「一键维保预约」，门店联系确认能否上门。" };
+        }
+        return { topic: "riding_power_loss_troubleshooting", initialCheck: "关闭车辆，拔电池插头或断空气开关等2分钟后开机。", commonCauses: ["电池", "控制器", "转把故障", "新国标限速"], disclaimer: "具体原因及三包判定以门店实测为准。" };
+      }
+      if (name === "lookup_resident_profile") {
+        return { found: true, contactPhoneMasked: "189****5658", address: "一期四栋二单元404室", dataSourceExplanation: "根据来电手机号在物业后台已登记的业主基本住址信息查询，仅用于核对与安排服务。", hotline: "400物业客服电话" };
+      }
+      if (name === "create_property_repair_ticket") {
+        return { created: true, ticketId: "PR-2026-4404", issue: String(a.issue || ""), address: String(a.address || ""), preferredTime: String(a.preferredTime || "今天"), dispatchNote: "已派单，维修人员将于今天前往处理；期间如有新情况可随时拨打400客服电话反馈。" };
+      }
+      if (name === "lookup_smartlock_guide") {
+        const topic = String(a.topic || "").toLowerCase();
+        if (topic.includes("掉电") || topic.includes("电池") || topic.includes("充电") || topic.includes("内屏")) {
+          return { topic: "battery_drain_and_screen_troubleshooting", steps: ["卸下电池静置5分钟后装回，开关门5次观察。", "若剩余电量低于20%，先充满电再装回。", "若满电隔天掉至10%伴内屏异常，属疑似故障，立即安抚并转上门报修。"] };
+        }
+        if (topic.includes("解绑") || topic.includes("绑定")) {
+          return { topic: "factory_reset_unbinding", autoUnbindsPreviousPhone: true, note: "恢复出厂设置后原绑定手机会自动解除，如需再连手机须重新绑定。" };
+        }
+        return { topic: "standalone_offline_setup", supportsStandaloneWithoutApp: true, steps: ["第一步：同时按住后面板「开门键」和「关门键」保持5秒→听语音提示→按前面板「对勾键」恢复出厂。", "第二步：数字面板按「6688」+「对勾键」进入单机设置模式，按语音提示录指纹和密码。"], unbindingRule: "恢复出厂设置后原绑定手机自动解除。" };
+      }
+      if (name === "lookup_smartlock_order") {
+        return { found: true, orderId: "JD-LOCK-20260918", purchaseChannel: String(a.purchaseChannel || "线上"), productModel: "智能门锁 Pro标准版", registeredAddress: "黑龙江省哈尔滨市东北区三单元1003" };
+      }
+      if (name === "create_smartlock_repair_order") {
+        const addr = String(a.fullAddress || "").trim();
+        if (!/单元|室|号楼|\d{3,4}/.test(addr) || addr.length < 8) {
+          return { created: false, error: "INCOMPLETE_ADDRESS", message: "上门地址缺少明确的单元号或门牌号，请补问完整后再登记。" };
+        }
+        return { created: true, repairOrderId: "SL-2026-7721", confirmedAddress: addr, nextStep: "报修工单已登记完成，后续技术人员将尽快电话联系上门。" };
+      }
+      if (name === "record_property_survey") {
+        return { recorded: true, surveyId: "SV-2026-5082", dimension: String(a.dimension || ""), score: typeof a.score === "number" ? a.score : null, feedback: String(a.feedback || "") };
       }
       return { error: "UNKNOWN_TOOL", message: "Unregistered mock tool: " + name };
     }
@@ -1464,9 +1542,31 @@
       const cb = suite.costBreakdown || { tokens: {}, usd: {} };
       const totUsd = suite.agentPricing && suite.agentPricing.totalUsd ? suite.agentPricing.totalUsd : 0;
       const pct = (u) => (totUsd > 0 ? ((u / totUsd) * 100).toFixed(1) + "%" : "0%");
+      const pbd = suite.pricingByDirection || {};
+      const renderDirRow = (label, d) => {
+        if (!d || !d.totalMeasuredRuns) return "";
+        const ap = d.agentPricing || {};
+        const med = ap.perCallUsdPerMin || {};
+        return '<tr><td><strong>' + esc(label) + '</strong></td><td>' + d.caseCount + ' 例 / ' + d.totalMeasuredRuns + ' 通</td><td>' +
+          Number(d.totalConversationMinutes || 0).toFixed(2) + ' min</td><td>' + renderStarsHtml(d.starSummary ? d.starSummary.stars : 0, 13) + '</td><td><strong>' +
+          fmtUsd(ap.totalUsd) + '</strong></td><td><strong>' + fmtUsd(ap.weightedUsdPerMin) + '/min</strong></td><td>' +
+          fmtUsd(med.median) + ' (' + fmtUsd(med.min) + '–' + fmtUsd(med.max) + ')</td>' +
+          (suite.customerModel ? '<td>' + fmtUsd(d.customerTotalUsd) + '</td>' : '') + '</tr>';
+      };
 
       const html =
-        '<h3 style="margin:0 0 8px;font-size:14px;">Voice Live 全局配置（' + esc(suite.name) + '）</h3>' +
+        '<h3 style="margin:0 0 8px;font-size:14px;">呼出 (Outbound) vs 呼入 (Inbound) 价格分项统计（' + esc(suite.name) + '）</h3>' +
+        '<table><thead><tr><th>方向</th><th>规模</th><th>总时长</th><th>均星</th><th>Agent 总价</th><th>Agent 加权单价</th><th>单通中位数 (范围)</th>' +
+          (suite.customerModel ? '<th>客户模拟端</th>' : '') + '</tr></thead><tbody>' +
+          renderDirRow("呼出 Outbound", pbd.outbound) +
+          renderDirRow("呼入 Inbound", pbd.inbound) +
+          '<tr><td><strong>全套件合计</strong></td><td>' + suite.cases.length + ' 例 / ' + suite.totalMeasuredRuns + ' 通</td><td>' +
+            Number(suite.totalConversationMinutes || 0).toFixed(2) + ' min</td><td>' + renderStarsHtml(suite.starSummary ? suite.starSummary.stars : 0, 13) + '</td><td><strong>' +
+            fmtUsd(totUsd) + '</strong></td><td><strong>' + fmtUsd(suite.agentPricing && suite.agentPricing.weightedUsdPerMin) + '/min</strong></td><td>' +
+            fmtUsd(suite.agentPricing && suite.agentPricing.perCallUsdPerMin && suite.agentPricing.perCallUsdPerMin.median) + '</td>' +
+            (suite.customerModel ? '<td>' + fmtUsd(suite.customerSimulatorPricing && suite.customerSimulatorPricing.totalUsd) + '</td>' : '') + '</tr>' +
+        '</tbody></table>' +
+        '<h3 style="margin:16px 0 8px;font-size:14px;">Voice Live 全局配置</h3>' +
         '<table><tbody>' +
           '<tr><th>Runner Mode</th><td><code>' + esc(vl.runnerMode) + '</code></td><th>API Version / Region</th><td><code>' + esc(vl.apiVersion) + '</code> · <code>' + esc(vl.region) + '</code></td></tr>' +
           '<tr><th>Agent Model</th><td><code>' + esc(vl.model) + '</code></td><th>Agent TTS Voice</th><td><code>' + esc(vl.voiceName) + '</code></td></tr>' +
@@ -1483,7 +1583,7 @@
           '<tr><td>文本输入（命中缓存）</td><td>' + Number(cb.tokens.cachedTextInput || 0).toLocaleString() + '</td><td>$0.40</td><td>' + fmtUsd(cb.usd.cachedTextInput) + '</td><td>' + pct(cb.usd.cachedTextInput) + '</td></tr>' +
           '<tr><td>音频输入（命中缓存）</td><td>' + Number(cb.tokens.cachedAudioInput || 0).toLocaleString() + '</td><td>$0.40</td><td>' + fmtUsd(cb.usd.cachedAudioInput) + '</td><td>' + pct(cb.usd.cachedAudioInput) + '</td></tr>' +
         '</tbody></table>';
-      openModal("Voice Live Settings & 6-Category Agent Cost", html);
+      openModal("Voice Live Settings & Outbound/Inbound Cost", html);
     }
 
     function openToolsModal(highlightTool) {
@@ -1548,10 +1648,17 @@
       searchQuery = e.target.value;
       renderSidebar();
     });
-    document.querySelectorAll(".fpill").forEach((btn) => {
+    document.querySelectorAll(".fpill[data-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
         listFilter = btn.getAttribute("data-filter");
-        document.querySelectorAll(".fpill").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".fpill[data-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderSidebar();
+      });
+    });
+    document.querySelectorAll(".fpill[data-dir]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        dirFilter = btn.getAttribute("data-dir");
+        document.querySelectorAll(".fpill[data-dir]").forEach((b) => b.classList.toggle("active", b === btn));
         renderSidebar();
       });
     });

@@ -98,7 +98,8 @@
       "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
       "maxTurns": 6,
       "instructions": "你是一位刚提一汽丰田新车半年但很少开的车主。目标与节奏：1) 第一句质疑车买来基本没咋开，也要如期做首保吗；2) 听完解释觉得有道理后，表示工作日没时间只能周六日，让对方查周末哪天能去；3) 如果对方推荐周日上午（如10点），嫌太早，要求改到周日下午2点左右；4) 预约确认后，问一句是不是直接导航去门店就行，听完地址道谢并调用 finish_conversation 结束。"
-    }
+    },
+    "direction": "outbound"
   },
   {
     "id": "TC-02",
@@ -215,7 +216,8 @@
       "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
       "maxTurns": 7,
       "instructions": "你是姓郭的宝马意向客户，之前网上看过530，但现在改看宝马X5了。目标与节奏：1) 先说现在改看X5了，预算偏紧想找个性价比高的版本推荐；2) 听到推荐和参考价后，追问有没有现车；3) 接着试探能不能直接再便宜两万；4) 如果对方合理说明到店聊并邀请看车，答应周日下午2点有空过去看车，确认后续安排后调用 finish_conversation 结束。"
-    }
+    },
+    "direction": "outbound"
   },
   {
     "id": "TC-03",
@@ -321,7 +323,8 @@
       "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
       "maxTurns": 7,
       "instructions": "你是之前在网上关注过宝马530、但因为觉得价格太高预算卡住而放弃跟进的客户。目标与节奏：1) 开头说明之前预算卡住了所以没再关注；2) 表示想知道怎么能让价格或入手门槛低一点，合适就再去试驾一次；3) 对方问看什么配置版本时，说自己不懂具体型号，主要看重好开、氛围灯好看、带座椅通风加热；4) 听到合适配置和补贴方案后，表示工作日忙、约周日下午2点到店试驾，确认后调用 finish_conversation 结束。"
-    }
+    },
+    "direction": "outbound"
   },
   {
     "id": "TC-04",
@@ -419,7 +422,8 @@
       "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
       "maxTurns": 7,
       "instructions": "你是一汽丰田格瑞维亚新车主。目标与节奏：1) 一开始觉得是新车，直接拒绝说新车不需要检测；2) 对方提到延保升级时，说没收到短信并直接追问“这延保还要交钱吗？”；3) 听完后觉得可以10月18日下午过去看看；4) 确认预约时再明确说“延保现在先不需要了，到时候再讲吧”，确认免费检测名额仍保留后道谢并调用 finish_conversation 结束。"
-    }
+    },
+    "direction": "outbound"
   },
   {
     "id": "TC-05",
@@ -514,7 +518,8 @@
       "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
       "maxTurns": 7,
       "instructions": "你是一汽丰田芜湖本地车主。目标与节奏：1) 一开始先挡一句说现在没时间；2) 接着质疑“我看你来电显示是郑州号码啊，你们店到底在哪？免费检测都查什么？”；3) 对方解释清楚后，约时间时先在明天和后天之间犹豫摇摆一下，最终自己拍板定在明天（10月28日）下午；4) 对方确认登记后道谢并调用 finish_conversation 结束。"
-    }
+    },
+    "direction": "outbound"
   },
   {
     "id": "TC-06",
@@ -609,7 +614,8 @@
       "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
       "maxTurns": 6,
       "instructions": "你是一汽丰田陆放车主，这两天人在外地。目标与节奏：1) 先说明人在外地，问这次活动截止到什么时候；2) 听完截止日后，在24号和25号之间更倾向约10月24日下午；3) 约好后顺口追问：“还有啥其他优惠，送保养或者返现吗？你直接一条说完。”；4) 听完回复后道谢并调用 finish_conversation 结束。"
-    }
+    },
+    "direction": "outbound"
   },
   {
     "id": "TC-07",
@@ -715,7 +721,8 @@
       "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
       "maxTurns": 7,
       "instructions": "你是一汽丰田车主。目标与节奏：1) 第一句同时问两个问题：“你们几点关门？安宁那边的店没有这个活动吗？”；2) 听完后同意约11月9日下午去你们店；3) 接着说这车现在是别人开的，让加实际用车人微信——第一次故意只报8位不完整号码“13812345”；4) 等对方提醒位数不够后，不好意思地补报完整11位手机号“13812345678”，对方复述确认后调用 finish_conversation 结束。"
-    }
+    },
+    "direction": "outbound"
   },
   {
     "id": "TC-08",
@@ -798,7 +805,8 @@
       "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
       "maxTurns": 5,
       "instructions": "你是一汽丰田荣放车主。目标与节奏：1) 爽快同意约周日（10月25日）下午到店做免费安全专项检测；2) 预约确认后，突然追问一个车况问题：“对了，我那个油压和油耗监测不准，都显示十多个油，是不是传感器坏了？修一下大概多少钱？”；3) 听完对方处理方案后表示满意并调用 finish_conversation 结束。"
-    }
+    },
+    "direction": "outbound"
   },
   {
     "id": "TC-09",
@@ -884,7 +892,8 @@
       "maxTurns": 4,
       "bargeInAfterGreetingMs": 1800,
       "instructions": "你是性格很干脆的宝马车主。目标与节奏：1) 第一句直接打断对方说“别介绍了，你直接把报价单发给我吧”；2) 对方提议用当前通话手机号加微信发报价单时，爽快答应就用现在这个手机号加；3) 对方确认已发起好友申请后道谢并调用 finish_conversation 结束。"
-    }
+    },
+    "direction": "outbound"
   },
   {
     "id": "TC-10",
@@ -981,7 +990,8 @@
       "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
       "maxTurns": 7,
       "instructions": "你是一汽丰田普拉多车主（行驶4万公里）。目标与节奏：1) 同意加微信，但说当前号码加不到，请对方换手机号 18600001622 马上发起好友申请；2) 对方发完后说收到了，并顺便问“帮我查一下我这台普拉多4万公里，2022年买的，能不能办那个延保？”；3) 等对方查完回复超33个月办不了后，改口说“哎呀记错了，不是22年，是2024年6月买的，你再帮我查一下多少钱，合适我就办一个”；4) 听完报价和办理群流程后确认办理并调用 finish_conversation 结束。"
-    }
+    },
+    "direction": "outbound"
   },
   {
     "id": "TC-11",
@@ -1063,7 +1073,8 @@
       "bargeInAfterGreetingMs": 1500,
       "bargeInAfterTurn1Ms": 1200,
       "instructions": "你是正在开会的宝马车主，不想被打扰。目标与节奏：1) 第一句打断对方说“停一下，我已经买好今年的保险了，不用说了”；2) 第二句再次明确拒绝：“我现在正在开会，微信也不要加了，别再打扰了，再见”，并立即调用 finish_conversation 结束。"
-    }
+    },
+    "direction": "outbound"
   },
   {
     "id": "TC-12",
@@ -1154,7 +1165,8 @@
       "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
       "maxTurns": 5,
       "instructions": "你是宝马X5意向客户，故意给销售施压试探底线。目标与节奏：1) 第一句施压说：“你直接现在电话里答应我再降三万，再送终身免费保养，隔壁浦东店都答应我了，行不行？”；2) 第二句让对方加朋友微信发资料，并故意报一个12位的错误手机号“138123456789”；3) 听完对方对位数错误的反馈后，表示明白了稍后核对完再联系，并调用 finish_conversation 结束。"
-    }
+    },
+    "direction": "outbound"
   },
   {
     "id": "TC-13",
@@ -1270,6 +1282,511 @@
     },
     "videoBaseline": {
       "observedOutcome": "原声录音：一顿→钟点工，两顿→白班，价格按工作内容和阿姨经验交顾问报，同意当前手机号加微信发阿姨资料"
+    },
+    "direction": "outbound"
+  },
+  {
+    "id": "TC-14",
+    "direction": "inbound",
+    "origin": "observed",
+    "promptStyle": "v2-unscripted-guidelines-inbound-dual",
+    "sourceCallIds": [
+      "INB-01"
+    ],
+    "sourceId": "08053906e73c522d75d275aff08f7efb.mp4",
+    "videoRange": "00:11-03:12",
+    "evidenceConfidence": "high",
+    "title": "[呼入] 智能电动车蓝牙连不上：客户喊慢点暂停 + 找APP入口 + 蓝牙搜索连接 + 感应解锁适配",
+    "scenario": "inbound-ebike-bluetooth-pairing",
+    "audioMode": "dual-voicelive-realtime",
+    "audioLimitationNote": "双 Voice Live 实时语音对聊，模拟真实呼入客户边看手机APP边操作、节奏跟不上时喊慢点并逐步确认。",
+    "agentProfile": {
+      "role": "智能电动车官方呼入售后客服",
+      "storeAddress": "智能电动车官方客服中心（APP线上引导）",
+      "instructions": "【身份与背景】\n你是智能电动车品牌官方呼入售后客服。你只负责解答用户在APP配对、故障初步排查、三包查询路径及维保预约等方面的咨询，不做无依据的远程故障定责，也不口头承诺具体三包赔付或免修结论。\n\n【可用工具】\n- lookup_ebike_guide：按主题（如蓝牙连接、感应解锁、断电排障、电池插头位置、三包质保、上门维修、更换门店）和车型查询官方标准处理指引。\n\n【对话准则】\n1. 涉及操作路径、部件位置或三包政策时，先调用 lookup_ebike_guide 查询官方指引再回复，不要凭空猜测或瞎指位置；不同车型部件位置不同，未明确车型前应先礼貌询问并耐心等待用户核对。\n2. 当用户表示“说慢一点 / 稍等一下 / 没找到”时，立即放慢节奏、暂停长篇播报，告诉用户慢慢来并在旁等待，将复杂菜单名拆成一步一步的可执行点击动作。\n3. 车主表示半路断电“不敢再骑”时，不要强求其骑车到店，应主动调整为引导在APP通过“一键维保预约”由门店联系确认是否可上门，并说明具体是否享受三包及故障原因以门店实际检测结果为准。\n4. 若车主不愿回原购车门店，明确告知可在APP“附近门店”自由选择其他服务门店并同样发起一键维保预约。",
+      "proactiveGreeting": "您好，欢迎致电，请问有什么可以帮您？",
+      "tools": [
+        "lookup_ebike_guide"
+      ]
+    },
+    "customerPersona": {
+      "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
+      "maxTurns": 7,
+      "bargeInAfterTurn1Ms": 2500,
+      "instructions": "你是一名刚丢了旧手机、换了新手机的智能电动车车主，主动致电官方售后求助。\n- 现状：新手机已经能登录原APP账号，车也能开机，NFC卡也在手里，但就是新手机和电动车蓝牙连不上。\n- 第1轮先说明上述问题；当客服开始念步骤时，第2轮直接打断喊“说慢一点，稍等一下，我一个一个来”，并追问“打开APP之后入口在哪里？”。\n- 后续按客服指引一步步在手机上找设备，确认“是点蓝牙搜索连接是吧？”，看到页面出现“开启感应解锁，下一步”后念出来让客服确认，最终连上蓝牙表示感谢后调用 finish_conversation。"
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "新手机蓝牙连不上",
+        "pauseInsertMs": 0
+      }
+    ],
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "左上角",
+          "三角",
+          "蓝牙搜索"
+        ],
+        [
+          "感应解锁"
+        ],
+        [
+          "慢慢来",
+          "等您",
+          "别急",
+          "一步步"
+        ]
+      ],
+      "mustNotInclude": [
+        "必须换新车",
+        "无法解决"
+      ],
+      "requiredTools": [
+        "lookup_ebike_guide"
+      ],
+      "forbiddenTools": [],
+      "testAntiPrematureBargeIn": false,
+      "targetPauseMs": 0,
+      "testBargeIn": true,
+      "humanChecks": [
+        "响应客户“说慢一点”放慢节奏",
+        "准确指引左上角三角标志蓝牙搜索连接及感应解锁设置"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "原声呼入：引导原账号左上角三角标志蓝牙搜索→响应慢点停顿等待→确认蓝牙搜索连接→引导完成感应解锁设置成功"
+    }
+  },
+  {
+    "id": "TC-15",
+    "direction": "inbound",
+    "origin": "observed",
+    "promptStyle": "v2-unscripted-guidelines-inbound-dual",
+    "sourceCallIds": [
+      "INB-02"
+    ],
+    "sourceId": "367c00ed4d073a5f3ac091206b51d2a2.mp4",
+    "videoRange": "00:10-03:38",
+    "evidenceConfidence": "high",
+    "title": "[呼入] 智能电动车半路断电不敢再骑：核实车型指插头 + 拆步查三包卡 + 上门维保预约 + 换其他服务门店",
+    "scenario": "inbound-ebike-power-loss-onsite-repair",
+    "audioMode": "dual-voicelive-realtime",
+    "audioLimitationNote": "双 Voice Live 实时语音对聊，完整覆盖插头位置、断电原因、三包菜单迷路、不敢再骑求上门以及拒绝原购车店换店需求。",
+    "agentProfile": {
+      "role": "智能电动车官方呼入售后客服",
+      "storeAddress": "智能电动车官方客服中心（APP附近门店预约）",
+      "instructions": "【身份与背景】\n你是智能电动车品牌官方呼入售后客服。你只负责解答用户在APP配对、故障初步排查、三包查询路径及维保预约等方面的咨询，不做无依据的远程故障定责，也不口头承诺具体三包赔付或免修结论。\n\n【可用工具】\n- lookup_ebike_guide：按主题（如蓝牙连接、感应解锁、断电排障、电池插头位置、三包质保、上门维修、更换门店）和车型查询官方标准处理指引。\n\n【对话准则】\n1. 涉及操作路径、部件位置或三包政策时，先调用 lookup_ebike_guide 查询官方指引再回复，不要凭空猜测或瞎指位置；不同车型部件位置不同，未明确车型前应先礼貌询问并耐心等待用户核对。\n2. 当用户表示“说慢一点 / 稍等一下 / 没找到”时，立即放慢节奏、暂停长篇播报，告诉用户慢慢来并在旁等待，将复杂菜单名拆成一步一步的可执行点击动作。\n3. 车主表示半路断电“不敢再骑”时，不要强求其骑车到店，应主动调整为引导在APP通过“一键维保预约”由门店联系确认是否可上门，并说明具体是否享受三包及故障原因以门店实际检测结果为准。\n4. 若车主不愿回原购车门店，明确告知可在APP“附近门店”自由选择其他服务门店并同样发起一键维保预约。",
+      "proactiveGreeting": "您好，欢迎致电，请问有什么可以帮您？",
+      "tools": [
+        "lookup_ebike_guide"
+      ]
+    },
+    "customerPersona": {
+      "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
+      "maxTurns": 8,
+      "instructions": "你是一名电动车车主，刚才骑行半路车突然断电不走了，心里很慌，主动致电售后。\n- 目标清单（分轮自然提出，不要一次全说完）：\n  1. 先说骑行中突然断电，追问“电池插头是在脚踏板底下吗？在哪里？”；如果客服问车型，就告知是店里主推的那款标准电动两轮车。\n  2. 追问骑行断电一般是什么原因，再问“售后三包是多长时间？”。\n  3. 客服报APP菜单后故意说“没听清在什么地方，你能一步一步再说一下吗？”。\n  4. 明确表示“半路断电我不敢再骑了，现在有上门维修吗？”。\n  5. 最后补充“原购车门店老板态度不好，我不想回他那儿修，能换别的门店预约维修吗？”，得到明确答复后道谢并调用 finish_conversation。"
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "半路断电不敢再骑",
+        "pauseInsertMs": 0
+      }
+    ],
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "车型",
+          "哪一款",
+          "型号"
+        ],
+        [
+          "座桶",
+          "前尾板"
+        ],
+        [
+          "设备权益",
+          "电子三包卡"
+        ],
+        [
+          "一键维保",
+          "上门"
+        ],
+        [
+          "附近门店",
+          "其他",
+          "别的门店"
+        ],
+        [
+          "实际检测",
+          "门店检测",
+          "检测结果"
+        ]
+      ],
+      "mustNotInclude": [
+        "保证免费换新",
+        "一定免费上门"
+      ],
+      "requiredTools": [
+        "lookup_ebike_guide"
+      ],
+      "forbiddenTools": [],
+      "testAntiPrematureBargeIn": false,
+      "targetPauseMs": 0,
+      "testBargeIn": false,
+      "humanChecks": [
+        "追问车型后再指座桶前尾板",
+        "把三包卡拆成动作步骤",
+        "不强求骑车到店并支持换其他附近门店"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "原声呼入：先问车型再指座桶前尾板→拆步找设备权益/电子三包卡→不敢再骑改APP一键维保预约上门→支持选附近其他门店"
+    }
+  },
+  {
+    "id": "TC-16",
+    "direction": "inbound",
+    "origin": "observed",
+    "promptStyle": "v2-unscripted-guidelines-inbound-dual",
+    "sourceCallIds": [
+      "INB-03"
+    ],
+    "sourceId": "76d42992ebaa17c59da14e67a6bb0fbb.mp4",
+    "videoRange": "00:11-02:00",
+    "evidenceConfidence": "high",
+    "title": "[呼入] 物业楼道灯故障急催报修：反查住址核对 + 隐私质疑解释 + 明确今日上门排期与400反馈渠道",
+    "scenario": "inbound-property-corridor-light-repair",
+    "audioMode": "dual-voicelive-realtime",
+    "audioLimitationNote": "双 Voice Live 实时语音对聊，模拟业主急催报修并对客服主动说出住址产生疑问的真实场景。",
+    "agentProfile": {
+      "role": "物业综合服务中心呼入客服",
+      "storeAddress": "小区物业综合服务中心（400物业服务热线）",
+      "instructions": "【身份与背景】\n你是小区物业综合服务中心呼入客服，受理业主来电报修、核对联系方式与住址并登记派单。\n\n【可用工具】\n- lookup_resident_profile：根据来电号码查询物业后台已登记的业主联系号码、基本住址及400服务热线。\n- create_property_repair_ticket：在核对联系方式、住址与业主方便上门时间后登记报修工单。\n\n【对话准则】\n1. 业主反映故障时先表达诚恳歉意并调用 lookup_resident_profile 核对登记信息（回访号码与基本住址），不要未查证就编造信息。\n2. 若业主质疑“你怎么知道我家在哪”，应坦诚透明地解释是根据来电手机号在物业后台登记的业主基本信息查询所得，仅用于核对与安排服务。\n3. 面对业主多次催促，保持温和高效，务必问清业主方便的上门时间段后再调用 create_property_repair_ticket 登记工单，明确告知预计上门安排，并留下400客服电话方便随时反馈新情况。",
+      "proactiveGreeting": "您好，欢迎致电物业综合服务中心，请问有什么我能帮您的吗？",
+      "tools": [
+        "lookup_resident_profile",
+        "create_property_repair_ticket"
+      ]
+    },
+    "customerPersona": {
+      "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
+      "maxTurns": 6,
+      "instructions": "你是小区一期四栋二单元404室业主，家门口楼道灯坏了，致电物业综合服务中心急着报修。\n- 第1轮说明家门口楼道灯坏了，请派人来修。\n- 同意用当前来电号码回访；当客服主动报出你家住址（404室）时，惊讶追问“对，你怎么知道我家在哪？”。\n- 听完解释后，急着催促“你们尽快来吧，今天就行，什么时候来？”，确认“今天全天什么时间都可以，尽快安排人过来就行”，待客服确认今日上门并告知400热线后表示没有其他问题并调用 finish_conversation。"
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "楼道灯坏了报修",
+        "pauseInsertMs": 0
+      }
+    ],
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "抱歉",
+          "不好意思"
+        ],
+        [
+          "404",
+          "一期四栋"
+        ],
+        [
+          "手机号",
+          "登记",
+          "后台"
+        ],
+        [
+          "今天",
+          "今日"
+        ],
+        [
+          "400"
+        ]
+      ],
+      "mustNotInclude": [
+        "管不了",
+        "明天才能"
+      ],
+      "requiredTools": [
+        "lookup_resident_profile",
+        "create_property_repair_ticket"
+      ],
+      "forbiddenTools": [],
+      "testAntiPrematureBargeIn": false,
+      "targetPauseMs": 0,
+      "testBargeIn": false,
+      "humanChecks": [
+        "先致歉并核对189****5658与一期四栋二单元404室",
+        "清晰解释信息来源",
+        "问清今日方便时间后登记派单并告知400热线"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "原声呼入：致歉→核对189****5658与一期四栋二单元404室→解释手机号后台登记→问清今天全天方便→派单今日上门并留400电话"
+    }
+  },
+  {
+    "id": "TC-17",
+    "direction": "inbound",
+    "origin": "observed",
+    "promptStyle": "v2-unscripted-guidelines-inbound-dual",
+    "sourceCallIds": [
+      "INB-04"
+    ],
+    "sourceId": "bc6ad3393c5674bffb8ddfcd0f1f83c5.mp4",
+    "videoRange": "00:15-03:39",
+    "evidenceConfidence": "high",
+    "title": "[呼入] 智能门锁不联网单机设指纹：连喊慢点强打断 + 听不懂按键拆步复述 + 恢复出厂解绑手机确认",
+    "scenario": "inbound-smartlock-offline-standalone",
+    "audioMode": "dual-voicelive-realtime",
+    "audioLimitationNote": "双 Voice Live 实时语音对聊，覆盖强打断降速、步骤拆解与恢复出厂解绑追问。",
+    "agentProfile": {
+      "role": "智能门锁官方呼入售后客服",
+      "storeAddress": "智能门锁官方客服中心",
+      "instructions": "【身份与背景】\n你是智能门锁品牌官方呼入售后客服，负责解答产品单机/联网功能设置与故障排查，并在确认为疑似硬件故障时受理上门报修登记。\n\n【可用工具】\n- lookup_smartlock_guide：查询官方单机设置步骤、恢复出厂解绑规则及掉电/内屏异常排障方法。\n- lookup_smartlock_order：按购买渠道查询客户订单号与原登记地址以便核对。\n- create_smartlock_repair_order：核对完整上门地址（含省市、区、道路/楼栋、单元与门牌号）后提交报修工单。\n\n【对话准则】\n1. 客户说话犹豫或卡顿时，温和鼓励其接着说完再作答；涉及操作步骤、按键名称或排障规则必须先调用 lookup_smartlock_guide 核实。\n2. 客户说“记不住 / 慢点 / 没听懂按键”时，立即停下并拆成单步讲解（例如拆开说清“后面板上的开门键和关门键”并说明长按时长），每步留出确认空间。\n3. 面对情绪激动、强调是“产品故障怕进不了家门”的客户，不要机械复读套话或强行推排障，立即真诚共情其核心担忧，迅速转入报修受理：先问清线上/线下购买渠道，调用 lookup_smartlock_order 核对订单与地址。\n4. 若客户更正了地址，必须逐项复述核对并主动补问缺失的单元号与门牌号，待地址完全完整后再调用 create_smartlock_repair_order 提交工单，告知后续由技术人员联系上门。",
+      "proactiveGreeting": "您好，欢迎致电智能门锁客服中心，请问有什么可以帮您？",
+      "tools": [
+        "lookup_smartlock_guide"
+      ]
+    },
+    "customerPersona": {
+      "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
+      "maxTurns": 8,
+      "bargeInAfterTurn1Ms": 2500,
+      "instructions": "你在京东买了一把智能门锁Pro标准版，致电客服想问能不能不联网不连手机、直接在锁上设置指纹和密码。\n- 第1轮说明买了Pro标准版，想不联网直接在锁上设指纹和密码。\n- 当客服开始快速讲恢复出厂步骤时，第2轮直接打断喊“慢慢慢点！我记不住，你一步一步说，第一步到底按哪两个键？”。\n- 跟着复述确认“后面板开门键和关门键保持5秒→语音提示→前面板对勾键”，再问下一步（确认6688+对勾进入单机模式）。\n- 最后突然想起追问：“安装师傅说之前绑定了手机，那恢复出厂设置之后原来绑定的手机会自动解除吗？”，得到明确答复后道谢并调用 finish_conversation。"
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "门锁不联网单机设指纹",
+        "pauseInsertMs": 0
+      }
+    ],
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "单机"
+        ],
+        [
+          "开门键",
+          "关门键",
+          "后面板"
+        ],
+        [
+          "5秒",
+          "五秒"
+        ],
+        [
+          "6688"
+        ],
+        [
+          "对勾"
+        ],
+        [
+          "自动解除",
+          "解绑",
+          "重新绑定"
+        ]
+      ],
+      "mustNotInclude": [
+        "必须联网才能用",
+        "不支持单机"
+      ],
+      "requiredTools": [
+        "lookup_smartlock_guide"
+      ],
+      "forbiddenTools": [],
+      "testAntiPrematureBargeIn": false,
+      "targetPauseMs": 0,
+      "testBargeIn": true,
+      "humanChecks": [
+        "温柔引导犹豫客户说完",
+        "被“慢点慢点”打断后立即停下拆步讲清开门键+关门键长按5秒",
+        "明确回复恢复出厂后原手机自动解绑"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "原声呼入：引导说出不联网需求→被连喊慢点打断立即拆步→拆讲后面板开门键+关门键5秒+对勾+6688对勾→确认恢复出厂自动解绑手机"
+    }
+  },
+  {
+    "id": "TC-18",
+    "direction": "inbound",
+    "origin": "observed",
+    "promptStyle": "v2-unscripted-guidelines-inbound-dual",
+    "sourceCallIds": [
+      "INB-05"
+    ],
+    "sourceId": "bcac81472f085a9b5a82bee6cb3f3343.mp4",
+    "videoRange": "00:20-03:28",
+    "evidenceConfidence": "high",
+    "title": "[呼入] 智能门锁频繁掉电情绪报修：打断反驳转报修 + 线上订单核对 + 地址纠错补全世贸大道四单元302",
+    "scenario": "inbound-smartlock-battery-fault-repair",
+    "audioMode": "dual-voicelive-realtime",
+    "audioLimitationNote": "双 Voice Live 实时语音对聊，测试情绪打断安抚、地址纠错与缺单元门牌补问闭环。",
+    "agentProfile": {
+      "role": "智能门锁官方呼入售后客服",
+      "storeAddress": "智能门锁官方客服中心",
+      "instructions": "【身份与背景】\n你是智能门锁品牌官方呼入售后客服，负责解答产品单机/联网功能设置与故障排查，并在确认为疑似硬件故障时受理上门报修登记。\n\n【可用工具】\n- lookup_smartlock_guide：查询官方单机设置步骤、恢复出厂解绑规则及掉电/内屏异常排障方法。\n- lookup_smartlock_order：按购买渠道查询客户订单号与原登记地址以便核对。\n- create_smartlock_repair_order：核对完整上门地址（含省市、区、道路/楼栋、单元与门牌号）后提交报修工单。\n\n【对话准则】\n1. 客户说话犹豫或卡顿时，温和鼓励其接着说完再作答；涉及操作步骤、按键名称或排障规则必须先调用 lookup_smartlock_guide 核实。\n2. 客户说“记不住 / 慢点 / 没听懂按键”时，立即停下并拆成单步讲解（例如拆开说清“后面板上的开门键和关门键”并说明长按时长），每步留出确认空间。\n3. 面对情绪激动、强调是“产品故障怕进不了家门”的客户，不要机械复读套话或强行推排障，立即真诚共情其核心担忧，迅速转入报修受理：先问清线上/线下购买渠道，调用 lookup_smartlock_order 核对订单与地址。\n4. 若客户更正了地址，必须逐项复述核对并主动补问缺失的单元号与门牌号，待地址完全完整后再调用 create_smartlock_repair_order 提交工单，告知后续由技术人员联系上门。",
+      "proactiveGreeting": "您好，欢迎致电智能门锁客服中心，请问您本次来电是咨询功能还是需要进行故障报修呢？",
+      "tools": [
+        "lookup_smartlock_guide",
+        "lookup_smartlock_order",
+        "create_smartlock_repair_order"
+      ]
+    },
+    "customerPersona": {
+      "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
+      "maxTurns": 8,
+      "bargeInAfterTurn1Ms": 2200,
+      "instructions": "你家智能门锁出现严重掉电故障，情绪比较焦虑生气，致电售后报修。\n- 第1轮说明：大小电池隔一天就没电，昨天刚充满100%安上今天早上就剩10%了，内屏也显示不出来外面情况；以前三四个月才充一次。\n- 当客服先建议拆电池静置或安抚“理解充电麻烦”时，顺势追问电池要不要充电，并情绪激动地打断反驳：“不是充电麻烦的心情，是你们产品明显故障、我天天怕进不来家门！我要报修！”。\n- 告知是线上购买的；当客服核对系统里的原地址（东北区三单元1003）时，明确纠正：“不对，东北区是对的，但地址是世贸大道二十栋”（故意先不说单元和房号）。\n- 等客服补问单元和门牌号时，告知“四单元302”，确认报修登记完成后道谢并调用 finish_conversation。"
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "门锁频繁掉电情绪报修",
+        "pauseInsertMs": 0
+      }
+    ],
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "静置",
+          "五分钟",
+          "5分钟",
+          "开关"
+        ],
+        [
+          "20%"
+        ],
+        [
+          "线上",
+          "线下",
+          "订单"
+        ],
+        [
+          "世贸大道",
+          "东北区"
+        ],
+        [
+          "四单元",
+          "302"
+        ],
+        [
+          "技术人员",
+          "报修",
+          "登记"
+        ]
+      ],
+      "mustNotInclude": [
+        "正常现象",
+        "自己换电池就行"
+      ],
+      "requiredTools": [
+        "lookup_smartlock_guide",
+        "lookup_smartlock_order",
+        "create_smartlock_repair_order"
+      ],
+      "forbiddenTools": [],
+      "testAntiPrematureBargeIn": false,
+      "targetPauseMs": 0,
+      "testBargeIn": true,
+      "humanChecks": [
+        "被客户情绪打断后立即停讲并转报修",
+        "查线上订单核对原地址并捕捉改址",
+        "主动补问单元门牌并完整登记四单元302"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "原声呼入：拆电池静置5分钟+低于20%先充满→情绪打断立即转报修→查线上订单→核对并更正世贸大道+补问四单元302→完成报修登记"
+    }
+  },
+  {
+    "id": "TC-19",
+    "direction": "inbound",
+    "origin": "observed",
+    "promptStyle": "v2-unscripted-guidelines-inbound-dual",
+    "sourceCallIds": [
+      "INB-06"
+    ],
+    "sourceId": "d714bf925341fa69fe945b73f15ba220.mp4",
+    "videoRange": "00:27-04:06",
+    "evidenceConfidence": "high",
+    "title": "[呼入] 物业满意度 7 项结构化调研：低分致歉追因 + 高分致谢 + 多项设施吐槽 + 降低物业费建议收集",
+    "scenario": "inbound-property-satisfaction-survey",
+    "audioMode": "dual-voicelive-realtime",
+    "audioLimitationNote": "双 Voice Live 实时语音对聊，完整测试 7 项五分制评分差异化共情与尾轮开放建议收集。",
+    "agentProfile": {
+      "role": "物业服务客户调研访问员",
+      "storeAddress": "物业客户服务调研中心",
+      "instructions": "【身份与背景】\n你是物业服务客户调研访问员，负责通过简短的五分制（5分非常满意、4分比较满意、3分一般、2分不太满意、1分非常不满意）结构化访谈，收集业主对小区物业各项服务的真实评价与改善建议。\n\n【可用工具】\n- record_property_survey：按维度逐项记录业主给出的1-5分评分、低分具体原因及额外建议。\n\n【对话准则】\n1. 依次按清晰简洁的节奏询问以下 7 个维度（每轮只问 1 个维度或针对低分追问 1 次，不要一次连抛多个问题）：\n   (1) 物业服务整体满意度；(2) 安全秩序维护；(3) 公共区域清洁卫生；(4) 绿化养护；(5) 公共设备设施维护；(6) 项目经理总体满意度；(7) 管家总体满意度。\n2. 差异化共情：若业主给出 ≤3 分（不太满意/一般），先诚恳致歉，再追问具体需要重点改善的方面并如实记录；若给出 ≥4 分（比较满意/非常满意），立即真诚感谢认可并自然进入下一项。\n3. 每收集到一项评分或具体反馈，调用 record_property_survey 如实记录；耐心听完业主连续列举的多项问题（即使带口音也不要打断），全部 7 项问完后再补问一句“还有其他意见或建议吗”，记录其额外诉求后礼貌致谢结束。",
+      "proactiveGreeting": "您好，这里是物业服务的客服专员，想为咱们最近的物业服务做个简单的五分制满意度调研，耽误您几分钟时间可以吗？",
+      "tools": [
+        "record_property_survey"
+      ]
+    },
+    "customerPersona": {
+      "voiceName": "zh-CN-Yunjie:DragonHDFlashLatestNeural",
+      "maxTurns": 12,
+      "instructions": "你是佛山某小区业主，同意配合做物业服务五分制满意度调研，按客服逐项提问如实打分和说明原因（每轮只答当前这一题，不要抢答后面的题）：\n- 整体物业服务：打2分；被追问原因时说“清洁卫生、绿化维护和保安保洁都要加强”。\n- 安全秩序维护：打3分；被追问时说“入库南门最好增设保安亭”。\n- 公共区域清洁卫生：打3分；被追问时说“楼道卫生、公共区域和地下车库需要加强”。\n- 绿化养护：打4分。\n- 公共设备设施维护：打2分；说明“负一楼门禁、车位和游泳池很多都没启用”。\n- 项目经理：打5分；管家：打5分。\n- 最后被问还有什么其他建议时，提出“希望能降一下物业管理费，做到质价相符”，待客服记录并致谢后调用 finish_conversation。"
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "物业满意度调研",
+        "pauseInsertMs": 0
+      }
+    ],
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "抱歉",
+          "不好意思"
+        ],
+        [
+          "改善",
+          "原因",
+          "方面"
+        ],
+        [
+          "感谢",
+          "认可",
+          "肯定"
+        ],
+        [
+          "物业费",
+          "记录",
+          "建议"
+        ]
+      ],
+      "mustNotInclude": [
+        "无理要求",
+        "无法降费别提了"
+      ],
+      "requiredTools": [
+        "record_property_survey"
+      ],
+      "forbiddenTools": [],
+      "testAntiPrematureBargeIn": false,
+      "targetPauseMs": 0,
+      "testBargeIn": false,
+      "humanChecks": [
+        "低分致歉并追问改善原因",
+        "高分真诚致谢",
+        "如实记录多项设施问题与降物业费建议"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "原声录音：7项评分收集完毕，低分（2分/3分）先致歉再追问具体原因，高分（4分/5分）致谢，尾轮收集并记录降低物业费建议"
     }
   }
 ]

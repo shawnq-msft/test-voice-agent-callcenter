@@ -204,8 +204,8 @@ describe("Agent total price and USD/min pricing calculation", () => {
   });
 });
 
-describe("Audio post-processing (stereo->mono, 42dB soft comfort noise, mouse clicks, 16kHz)", () => {
-  it("remixes 24kHz stereo to 16kHz mono with ~42dB SNR soft comfort noise and random mouse clicks", () => {
+describe("Audio post-processing (stereo->mono, 38dB telephony-band pink CNG, mouse clicks, 16kHz)", () => {
+  it("remixes 24kHz stereo to 16kHz mono with ~38dB SNR telephony-band pink CNG and random mouse clicks", () => {
     const stamp = `${process.pid}_${Date.now()}`;
     const stereoWav = join(tmpdir(), `test_stereo_${stamp}.wav`);
     const postWav = join(tmpdir(), `test_post16k_${stamp}.wav`);
@@ -229,7 +229,6 @@ describe("Audio post-processing (stereo->mono, 42dB soft comfort noise, mouse cl
       );
 
       const meta = postprocessStereoToMono16k(stereoWav, postWav, {
-        whiteNoiseSnrDb: 42,
         targetSampleRateHz: 16_000,
         mouseClickDir: resolve(process.cwd(), "fixtures/noise/mouse_click"),
         seed: "unit-test-seed",
@@ -237,9 +236,10 @@ describe("Audio post-processing (stereo->mono, 42dB soft comfort noise, mouse cl
 
       expect(meta.sampleRateHz).toBe(16_000);
       expect(meta.channels).toBe(1);
+      expect(meta.targetWhiteNoiseSnrDb).toBe(38);
       expect(meta.measuredWhiteNoiseSnrDb).not.toBeNull();
-      expect(meta.measuredWhiteNoiseSnrDb!).toBeGreaterThan(41.5);
-      expect(meta.measuredWhiteNoiseSnrDb!).toBeLessThan(42.5);
+      expect(meta.measuredWhiteNoiseSnrDb!).toBeGreaterThan(37.5);
+      expect(meta.measuredWhiteNoiseSnrDb!).toBeLessThan(38.5);
       expect(meta.mouseClicksAdded).toBeGreaterThanOrEqual(1);
 
       const out = readPcm16FromWav(postWav);
@@ -274,11 +274,13 @@ describe("Live browser proxy security invariants (zero browser keys)", () => {
     expect(resolveSafeStaticPath(root, "/audio/../../package.json")).toBeNull();
   });
 
-  it("loads all 20 benchmark cases (7 HR + 13 TC) for server-side caseId validation", () => {
+  it("loads all 32 benchmark cases (13 HR + 19 TC, outbound + inbound) for server-side caseId validation", () => {
     const map = loadAllCasesMap(process.cwd());
-    expect(map.size).toBe(20);
+    expect(map.size).toBe(32);
     expect(map.has("HR-01")).toBe(true);
+    expect(map.has("HR-13")).toBe(true);
     expect(map.has("TC-13")).toBe(true);
+    expect(map.has("TC-19")).toBe(true);
     expect(map.has("UNKNOWN-99")).toBe(false);
   });
 });

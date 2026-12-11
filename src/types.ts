@@ -48,8 +48,11 @@ export interface CustomerPersonaSpec {
   bargeInAfterTurn1Ms?: number;
 }
 
+export type CallDirection = "outbound" | "inbound";
+
 export interface TestCaseSpec {
   id: string;
+  direction?: CallDirection;
   origin: "observed" | "derived";
   promptStyle?: string;
   sourceCallIds: string[];

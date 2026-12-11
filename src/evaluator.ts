@@ -203,13 +203,14 @@ export function computeCallStarRating(
 /** Resolve verified audible premature cut-in turns from the recorded stereo WAV when available. */
 export function resolveVerifiedPrematureTurns(repeat: CaseRepeatResult, workspaceRoot?: string): Set<number> {
   const rel = repeat.artifacts?.stereoWavPath;
+  const nonBargeInTurns = repeat.turns.filter((t) => !t.bargeInInjected);
   if (rel) {
     const abs = isAbsolute(rel) ? rel : join(workspaceRoot ?? process.cwd(), rel);
     if (existsSync(abs)) {
-      return measureAudiblePrematureCutInByTurn(abs, repeat.turns);
+      return measureAudiblePrematureCutInByTurn(abs, nonBargeInTurns);
     }
   }
-  return new Set(repeat.turns.filter((t) => t.prematureBargeInDetected).map((t) => t.turnIndex));
+  return new Set(nonBargeInTurns.filter((t) => t.prematureBargeInDetected).map((t) => t.turnIndex));
 }
 
 /** Recompute star rating for an already-persisted CaseRepeatResult using stereo-verified cut-in truth. */

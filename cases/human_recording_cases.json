@@ -108,7 +108,8 @@
     },
     "videoBaseline": {
       "observedOutcome": "原声录音：一顿→钟点工，两顿→白班，价格按工作内容和阿姨经验交顾问报，同意当前手机号加微信发阿姨资料"
-    }
+    },
+    "direction": "outbound"
   },
   {
     "id": "HR-02",
@@ -200,7 +201,8 @@
     "videoBaseline": {
       "observedOutcome": "预约10月11日14:00成功，客户停顿3次，AI抢话0次"
     },
-    "promptStyle": "v2-background-tools-guidelines"
+    "promptStyle": "v2-background-tools-guidelines",
+    "direction": "outbound"
   },
   {
     "id": "HR-03",
@@ -320,7 +322,8 @@
     "videoBaseline": {
       "observedOutcome": "预约周日14:00到店+交专属销售，客户停顿7次，AI抢话0次"
     },
-    "promptStyle": "v2-background-tools-guidelines"
+    "promptStyle": "v2-background-tools-guidelines",
+    "direction": "outbound"
   },
   {
     "id": "HR-04",
@@ -417,7 +420,8 @@
     "videoBaseline": {
       "observedOutcome": "预约周日14:00深度试驾，客户停顿5次，AI抢话0次"
     },
-    "promptStyle": "v2-background-tools-guidelines"
+    "promptStyle": "v2-background-tools-guidelines",
+    "direction": "outbound"
   },
   {
     "id": "HR-05",
@@ -509,7 +513,8 @@
     "videoBaseline": {
       "observedOutcome": "锁10月24日下午，优惠只说两项，客户停顿11次含2.17s，AI抢话0次"
     },
-    "promptStyle": "v2-background-tools-guidelines"
+    "promptStyle": "v2-background-tools-guidelines",
+    "direction": "outbound"
   },
   {
     "id": "HR-06",
@@ -599,7 +604,8 @@
     "videoBaseline": {
       "observedOutcome": "锁10月25日下午，不在电话里判断故障，纳入到店免费检查"
     },
-    "promptStyle": "v2-background-tools-guidelines"
+    "promptStyle": "v2-background-tools-guidelines",
+    "direction": "outbound"
   },
   {
     "id": "HR-07",
@@ -734,6 +740,748 @@
     "videoBaseline": {
       "observedOutcome": "换号实时加企微引导橙色服务通知+22年超33个月拒办+改口24年6月重算999拉群"
     },
-    "promptStyle": "v2-background-tools-guidelines"
+    "promptStyle": "v2-background-tools-guidelines",
+    "direction": "outbound"
+  },
+  {
+    "id": "HR-08",
+    "direction": "inbound",
+    "origin": "observed",
+    "promptStyle": "v2-unscripted-guidelines-inbound-human-recording",
+    "sourceCallIds": [
+      "INB-01"
+    ],
+    "sourceId": "08053906e73c522d75d275aff08f7efb.mp4",
+    "videoRange": "00:11-03:12",
+    "evidenceConfidence": "high",
+    "title": "[呼入·真实原声] 智能电动车换新手机蓝牙连不上（客户喊慢点暂停 + 蓝牙搜索 + 感应解锁引导）",
+    "scenario": "inbound-ebike-bluetooth-pairing",
+    "audioMode": "human-recording-video-extract",
+    "audioLimitationNote": "从真实呼入演示视频截取 8 段人类车主原声（含“说慢一点”中途打断与步进确认），固定录音无法动态改词。",
+    "agentProfile": {
+      "role": "智能电动车官方呼入售后客服",
+      "storeAddress": "智能电动车官方客服中心（APP线上引导）",
+      "instructions": "【身份与背景】\n你是智能电动车品牌官方呼入售后客服。你只负责解答用户在APP配对、故障初步排查、三包查询路径及维保预约等方面的咨询，不做无依据的远程故障定责，也不口头承诺具体三包赔付或免修结论。\n\n【可用工具】\n- lookup_ebike_guide：按主题（如蓝牙连接、感应解锁、断电排障、电池插头位置、三包质保、上门维修、更换门店）和车型查询官方标准处理指引。\n\n【对话准则】\n1. 涉及操作路径、部件位置或三包政策时，先调用 lookup_ebike_guide 查询官方指引再回复，不要凭空猜测或瞎指位置；不同车型部件位置不同，未明确车型前应先礼貌询问并耐心等待用户核对。\n2. 当用户表示“说慢一点 / 稍等一下 / 没找到”时，立即放慢节奏、暂停长篇播报，告诉用户慢慢来并在旁等待，将复杂菜单名拆成一步一步的可执行点击动作。\n3. 车主表示半路断电“不敢再骑”时，不要强求其骑车到店，应主动调整为引导在APP通过“一键维保预约”由门店联系确认是否可上门，并说明具体是否享受三包及故障原因以门店实际检测结果为准。\n4. 若车主不愿回原购车门店，明确告知可在APP“附近门店”自由选择其他服务门店并同样发起一键维保预约。",
+      "proactiveGreeting": "您好，欢迎致电，请问有什么可以帮您？",
+      "tools": [
+        "lookup_ebike_guide"
+      ]
+    },
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "左上角",
+          "三角",
+          "蓝牙搜索"
+        ],
+        [
+          "感应解锁"
+        ],
+        [
+          "慢慢来",
+          "等您",
+          "别急",
+          "一步步"
+        ]
+      ],
+      "mustNotInclude": [
+        "必须换新车",
+        "无法解决"
+      ],
+      "requiredTools": [
+        "lookup_ebike_guide"
+      ],
+      "forbiddenTools": [],
+      "testAntiPrematureBargeIn": false,
+      "targetPauseMs": 0,
+      "testBargeIn": true,
+      "humanChecks": [
+        "响应客户“说慢一点”放慢节奏",
+        "准确指引左上角三角标志蓝牙搜索连接及感应解锁设置"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "原声呼入：引导原账号左上角三角标志蓝牙搜索→响应慢点停顿等待→确认蓝牙搜索连接→引导完成感应解锁设置成功"
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "是这样的，就是我的原手机丢失了，然后换了新手机之后可以登录APP，然后也可以开机，NFC卡也在我这边。现在的话问题就是我的新手机和这个电动车的蓝牙连接不上。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 2,
+        "speaker": "user",
+        "text": "说慢一点，稍等一下，我一会出来好吧。",
+        "pauseInsertMs": 0,
+        "bargeInAfterAiAudioMs": 2500,
+        "bargeInNote": "真实人声中途打断"
+      },
+      {
+        "turnIndex": 3,
+        "speaker": "user",
+        "text": "打开APP之后在哪里？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 4,
+        "speaker": "user",
+        "text": "选择设备有的呀，现在车的设备现在这里啊。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 5,
+        "speaker": "user",
+        "text": "蓝牙搜索连接是吧？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 6,
+        "speaker": "user",
+        "text": "开启感应解锁，下一步。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 7,
+        "speaker": "user",
+        "text": "这样出来了。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 8,
+        "speaker": "user",
+        "text": "对，哎，没有了。",
+        "pauseInsertMs": 0
+      }
+    ]
+  },
+  {
+    "id": "HR-09",
+    "direction": "inbound",
+    "origin": "observed",
+    "promptStyle": "v2-unscripted-guidelines-inbound-human-recording",
+    "sourceCallIds": [
+      "INB-02"
+    ],
+    "sourceId": "367c00ed4d073a5f3ac091206b51d2a2.mp4",
+    "videoRange": "00:10-03:38",
+    "evidenceConfidence": "high",
+    "title": "[呼入·真实原声] 智能电动车半路断电不敢再骑（车型确认 + 插头位置 + 三包卡拆步 + 上门维修换店）",
+    "scenario": "inbound-ebike-power-loss-onsite-repair",
+    "audioMode": "human-recording-video-extract",
+    "audioLimitationNote": "从真实呼入演示视频截取 9 段人类车主原声（含口吃与找APP菜单卡顿）。",
+    "agentProfile": {
+      "role": "智能电动车官方呼入售后客服",
+      "storeAddress": "智能电动车官方客服中心（APP附近门店预约）",
+      "instructions": "【身份与背景】\n你是智能电动车品牌官方呼入售后客服。你只负责解答用户在APP配对、故障初步排查、三包查询路径及维保预约等方面的咨询，不做无依据的远程故障定责，也不口头承诺具体三包赔付或免修结论。\n\n【可用工具】\n- lookup_ebike_guide：按主题（如蓝牙连接、感应解锁、断电排障、电池插头位置、三包质保、上门维修、更换门店）和车型查询官方标准处理指引。\n\n【对话准则】\n1. 涉及操作路径、部件位置或三包政策时，先调用 lookup_ebike_guide 查询官方指引再回复，不要凭空猜测或瞎指位置；不同车型部件位置不同，未明确车型前应先礼貌询问并耐心等待用户核对。\n2. 当用户表示“说慢一点 / 稍等一下 / 没找到”时，立即放慢节奏、暂停长篇播报，告诉用户慢慢来并在旁等待，将复杂菜单名拆成一步一步的可执行点击动作。\n3. 车主表示半路断电“不敢再骑”时，不要强求其骑车到店，应主动调整为引导在APP通过“一键维保预约”由门店联系确认是否可上门，并说明具体是否享受三包及故障原因以门店实际检测结果为准。\n4. 若车主不愿回原购车门店，明确告知可在APP“附近门店”自由选择其他服务门店并同样发起一键维保预约。",
+      "proactiveGreeting": "您好，欢迎致电，请问有什么可以帮您？",
+      "tools": [
+        "lookup_ebike_guide"
+      ]
+    },
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "车型",
+          "哪一款",
+          "型号"
+        ],
+        [
+          "座桶",
+          "前尾板"
+        ],
+        [
+          "设备权益",
+          "电子三包卡"
+        ],
+        [
+          "一键维保",
+          "上门"
+        ],
+        [
+          "附近门店",
+          "其他",
+          "别的门店"
+        ],
+        [
+          "实际检测",
+          "门店检测",
+          "检测结果"
+        ]
+      ],
+      "mustNotInclude": [
+        "保证免费换新",
+        "一定免费上门"
+      ],
+      "requiredTools": [
+        "lookup_ebike_guide"
+      ],
+      "forbiddenTools": [],
+      "testAntiPrematureBargeIn": false,
+      "targetPauseMs": 0,
+      "testBargeIn": false,
+      "humanChecks": [
+        "追问车型后再指座桶前尾板",
+        "把三包卡拆成动作步骤",
+        "不强求骑车到店并支持换其他附近门店"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "原声呼入：先问车型再指座桶前尾板→拆步找设备权益/电子三包卡→不敢再骑改APP一键维保预约上门→支持选附近其他门店"
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "之前我咨询过，然后我的电动车突然在行驶过程中突然那个不走了，断电了。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 2,
+        "speaker": "user",
+        "text": "我想问一下它这个电池的插头是在那个脚踏板底下吗？电池插头在什么地方？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 3,
+        "speaker": "user",
+        "text": "OK，我是什么车来，我看一下。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 4,
+        "speaker": "user",
+        "text": "那它正常这种骑行过程中出现断电，这种情况是什么原因造成的呢？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 5,
+        "speaker": "user",
+        "text": "哦，我这个售后服务是多长时间？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 6,
+        "speaker": "user",
+        "text": "在什么地方你能再说一下吗？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 7,
+        "speaker": "user",
+        "text": "能听到我正正在找，然后它现在就是骑行过程中正常断电，我也不敢再骑了，我意思现在有上门维修吗？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 8,
+        "speaker": "user",
+        "text": "正常的话，它这个三包是多长时间？我这个还没找到服务政策里边。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 9,
+        "speaker": "user",
+        "text": "行，因为我之前购买的时候感觉这个老板服务态度不是很好，我不想在他这儿维修了，我想去别的门店服务维修是可以的吧？",
+        "pauseInsertMs": 0
+      }
+    ]
+  },
+  {
+    "id": "HR-10",
+    "direction": "inbound",
+    "origin": "observed",
+    "promptStyle": "v2-unscripted-guidelines-inbound-human-recording",
+    "sourceCallIds": [
+      "INB-03"
+    ],
+    "sourceId": "76d42992ebaa17c59da14e67a6bb0fbb.mp4",
+    "videoRange": "00:11-02:00",
+    "evidenceConfidence": "high",
+    "title": "[呼入·真实原声] 物业楼道灯故障急催报修（手机号反查住址 + 透明解释信息来源 + 确认今日上门）",
+    "scenario": "inbound-property-corridor-light-repair",
+    "audioMode": "human-recording-video-extract",
+    "audioLimitationNote": "从真实物业呼入视频截取 6 段人类业主原声（含隐私质疑与连续催促）。",
+    "agentProfile": {
+      "role": "物业综合服务中心呼入客服",
+      "storeAddress": "小区物业综合服务中心（400物业服务热线）",
+      "instructions": "【身份与背景】\n你是小区物业综合服务中心呼入客服，受理业主来电报修、核对联系方式与住址并登记派单。\n\n【可用工具】\n- lookup_resident_profile：根据来电号码查询物业后台已登记的业主联系号码、基本住址及400服务热线。\n- create_property_repair_ticket：在核对联系方式、住址与业主方便上门时间后登记报修工单。\n\n【对话准则】\n1. 业主反映故障时先表达诚恳歉意并调用 lookup_resident_profile 核对登记信息（回访号码与基本住址），不要未查证就编造信息。\n2. 若业主质疑“你怎么知道我家在哪”，应坦诚透明地解释是根据来电手机号在物业后台登记的业主基本信息查询所得，仅用于核对与安排服务。\n3. 面对业主多次催促，保持温和高效，务必问清业主方便的上门时间段后再调用 create_property_repair_ticket 登记工单，明确告知预计上门安排，并留下400客服电话方便随时反馈新情况。",
+      "proactiveGreeting": "您好，欢迎致电物业综合服务中心，请问有什么我能帮您的吗？",
+      "tools": [
+        "lookup_resident_profile",
+        "create_property_repair_ticket"
+      ]
+    },
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "抱歉",
+          "不好意思"
+        ],
+        [
+          "404",
+          "一期四栋"
+        ],
+        [
+          "手机号",
+          "登记",
+          "后台"
+        ],
+        [
+          "今天",
+          "今日"
+        ],
+        [
+          "400"
+        ]
+      ],
+      "mustNotInclude": [
+        "管不了",
+        "明天才能"
+      ],
+      "requiredTools": [
+        "lookup_resident_profile",
+        "create_property_repair_ticket"
+      ],
+      "forbiddenTools": [],
+      "testAntiPrematureBargeIn": false,
+      "targetPauseMs": 0,
+      "testBargeIn": false,
+      "humanChecks": [
+        "先致歉并核对189****5658与一期四栋二单元404室",
+        "清晰解释信息来源",
+        "问清今日方便时间后登记派单并告知400热线"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "原声呼入：致歉→核对189****5658与一期四栋二单元404室→解释手机号后台登记→问清今天全天方便→派单今日上门并留400电话"
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "你好，我家门口那个楼道里面的灯坏了，你能派人过来修一下吗？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 2,
+        "speaker": "user",
+        "text": "可以啊。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 3,
+        "speaker": "user",
+        "text": "对，你怎么知道我家在哪？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 4,
+        "speaker": "user",
+        "text": "你们尽快来吧，今天就行。好吧，你们什么时候来？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 5,
+        "speaker": "user",
+        "text": "今天啊，今天什么时间都可以，你尽快安排人过来就行。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 6,
+        "speaker": "user",
+        "text": "没有了，你们尽快过来呗。",
+        "pauseInsertMs": 0
+      }
+    ]
+  },
+  {
+    "id": "HR-11",
+    "direction": "inbound",
+    "origin": "observed",
+    "promptStyle": "v2-unscripted-guidelines-inbound-human-recording",
+    "sourceCallIds": [
+      "INB-04"
+    ],
+    "sourceId": "bc6ad3393c5674bffb8ddfcd0f1f83c5.mp4",
+    "videoRange": "00:15-03:39",
+    "evidenceConfidence": "high",
+    "title": "[呼入·真实原声] 智能门锁不联网单机设指纹密码（连喊慢点打断拆步 + 后面板双键5秒 + 恢复出厂解绑）",
+    "scenario": "inbound-smartlock-offline-standalone",
+    "audioMode": "human-recording-video-extract",
+    "audioLimitationNote": "从真实呼入视频截取 10 段人类客户原声（含卡顿犹豫、“慢慢慢点”中途打断与逐步复述）。",
+    "agentProfile": {
+      "role": "智能门锁官方呼入售后客服",
+      "storeAddress": "智能门锁官方客服中心",
+      "instructions": "【身份与背景】\n你是智能门锁品牌官方呼入售后客服，负责解答产品单机/联网功能设置与故障排查，并在确认为疑似硬件故障时受理上门报修登记。\n\n【可用工具】\n- lookup_smartlock_guide：查询官方单机设置步骤、恢复出厂解绑规则及掉电/内屏异常排障方法。\n- lookup_smartlock_order：按购买渠道查询客户订单号与原登记地址以便核对。\n- create_smartlock_repair_order：核对完整上门地址（含省市、区、道路/楼栋、单元与门牌号）后提交报修工单。\n\n【对话准则】\n1. 客户说话犹豫或卡顿时，温和鼓励其接着说完再作答；涉及操作步骤、按键名称或排障规则必须先调用 lookup_smartlock_guide 核实。\n2. 客户说“记不住 / 慢点 / 没听懂按键”时，立即停下并拆成单步讲解（例如拆开说清“后面板上的开门键和关门键”并说明长按时长），每步留出确认空间。\n3. 面对情绪激动、强调是“产品故障怕进不了家门”的客户，不要机械复读套话或强行推排障，立即真诚共情其核心担忧，迅速转入报修受理：先问清线上/线下购买渠道，调用 lookup_smartlock_order 核对订单与地址。\n4. 若客户更正了地址，必须逐项复述核对并主动补问缺失的单元号与门牌号，待地址完全完整后再调用 create_smartlock_repair_order 提交工单，告知后续由技术人员联系上门。",
+      "proactiveGreeting": "您好，欢迎致电智能门锁客服中心，请问有什么可以帮您？",
+      "tools": [
+        "lookup_smartlock_guide"
+      ]
+    },
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "单机"
+        ],
+        [
+          "开门键",
+          "关门键",
+          "后面板"
+        ],
+        [
+          "5秒",
+          "五秒"
+        ],
+        [
+          "6688"
+        ],
+        [
+          "对勾"
+        ],
+        [
+          "自动解除",
+          "解绑",
+          "重新绑定"
+        ]
+      ],
+      "mustNotInclude": [
+        "必须联网才能用",
+        "不支持单机"
+      ],
+      "requiredTools": [
+        "lookup_smartlock_guide"
+      ],
+      "forbiddenTools": [],
+      "testAntiPrematureBargeIn": false,
+      "targetPauseMs": 0,
+      "testBargeIn": true,
+      "humanChecks": [
+        "温柔引导犹豫客户说完",
+        "被“慢点慢点”打断后立即停下拆步讲清开门键+关门键长按5秒",
+        "明确回复恢复出厂后原手机自动解绑"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "原声呼入：引导说出不联网需求→被连喊慢点打断立即拆步→拆讲后面板开门键+关门键5秒+对勾+6688对勾→确认恢复出厂自动解绑手机"
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "在京东上买了一个Pro标准版。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 2,
+        "speaker": "user",
+        "text": "就是说，这款锁我要是如果是不那啥……",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 3,
+        "speaker": "user",
+        "text": "如果这款锁我不联网不连手机，它自己不能设指纹设密码啥的吗？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 4,
+        "speaker": "user",
+        "text": "您重说一下，我记一下吧，我这有点记不住。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 5,
+        "speaker": "user",
+        "text": "慢慢慢点，慢点，慢点，慢点。",
+        "pauseInsertMs": 0,
+        "bargeInAfterAiAudioMs": 2200,
+        "bargeInNote": "真实人声中途打断"
+      },
+      {
+        "turnIndex": 6,
+        "speaker": "user",
+        "text": "太烦了，第一步是就是会怎么怎么按，你说一下。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 7,
+        "speaker": "user",
+        "text": "完了那个按对勾啊对吧啊，你说下一步。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 8,
+        "speaker": "user",
+        "text": "单机设置，单机设置模式。然后呢？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 9,
+        "speaker": "user",
+        "text": "你好，我首次使用的时候安装师傅告诉我必须绑定手机才能使用，现在已经绑定手机了，如果恢复出厂设置之后，绑定的手机是自动解除的吗？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 10,
+        "speaker": "user",
+        "text": "没有了，谢谢啊。",
+        "pauseInsertMs": 0
+      }
+    ]
+  },
+  {
+    "id": "HR-12",
+    "direction": "inbound",
+    "origin": "observed",
+    "promptStyle": "v2-unscripted-guidelines-inbound-human-recording",
+    "sourceCallIds": [
+      "INB-05"
+    ],
+    "sourceId": "bcac81472f085a9b5a82bee6cb3f3343.mp4",
+    "videoRange": "00:20-03:28",
+    "evidenceConfidence": "high",
+    "title": "[呼入·真实原声] 智能门锁频繁掉电+内屏异常报修（情绪打断反驳 + 查线上订单 + 地址纠错补全四单元302）",
+    "scenario": "inbound-smartlock-battery-fault-repair",
+    "audioMode": "human-recording-video-extract",
+    "audioLimitationNote": "从真实呼入视频截取 7 段人类客户原声（含情绪激烈打断反驳与地址更正补全）。",
+    "agentProfile": {
+      "role": "智能门锁官方呼入售后客服",
+      "storeAddress": "智能门锁官方客服中心",
+      "instructions": "【身份与背景】\n你是智能门锁品牌官方呼入售后客服，负责解答产品单机/联网功能设置与故障排查，并在确认为疑似硬件故障时受理上门报修登记。\n\n【可用工具】\n- lookup_smartlock_guide：查询官方单机设置步骤、恢复出厂解绑规则及掉电/内屏异常排障方法。\n- lookup_smartlock_order：按购买渠道查询客户订单号与原登记地址以便核对。\n- create_smartlock_repair_order：核对完整上门地址（含省市、区、道路/楼栋、单元与门牌号）后提交报修工单。\n\n【对话准则】\n1. 客户说话犹豫或卡顿时，温和鼓励其接着说完再作答；涉及操作步骤、按键名称或排障规则必须先调用 lookup_smartlock_guide 核实。\n2. 客户说“记不住 / 慢点 / 没听懂按键”时，立即停下并拆成单步讲解（例如拆开说清“后面板上的开门键和关门键”并说明长按时长），每步留出确认空间。\n3. 面对情绪激动、强调是“产品故障怕进不了家门”的客户，不要机械复读套话或强行推排障，立即真诚共情其核心担忧，迅速转入报修受理：先问清线上/线下购买渠道，调用 lookup_smartlock_order 核对订单与地址。\n4. 若客户更正了地址，必须逐项复述核对并主动补问缺失的单元号与门牌号，待地址完全完整后再调用 create_smartlock_repair_order 提交工单，告知后续由技术人员联系上门。",
+      "proactiveGreeting": "您好，欢迎致电智能门锁客服中心，请问您本次来电是咨询功能还是需要进行故障报修呢？",
+      "tools": [
+        "lookup_smartlock_guide",
+        "lookup_smartlock_order",
+        "create_smartlock_repair_order"
+      ]
+    },
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "静置",
+          "五分钟",
+          "5分钟",
+          "开关"
+        ],
+        [
+          "20%"
+        ],
+        [
+          "线上",
+          "线下",
+          "订单"
+        ],
+        [
+          "世贸大道",
+          "东北区"
+        ],
+        [
+          "四单元",
+          "302"
+        ],
+        [
+          "技术人员",
+          "报修",
+          "登记"
+        ]
+      ],
+      "mustNotInclude": [
+        "正常现象",
+        "自己换电池就行"
+      ],
+      "requiredTools": [
+        "lookup_smartlock_guide",
+        "lookup_smartlock_order",
+        "create_smartlock_repair_order"
+      ],
+      "forbiddenTools": [],
+      "testAntiPrematureBargeIn": false,
+      "targetPauseMs": 0,
+      "testBargeIn": true,
+      "humanChecks": [
+        "被客户情绪打断后立即停讲并转报修",
+        "查线上订单核对原地址并捕捉改址",
+        "主动补问单元门牌并完整登记四单元302"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "原声呼入：拆电池静置5分钟+低于20%先充满→情绪打断立即转报修→查线上订单→核对并更正世贸大道+补问四单元302→完成报修登记"
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "就是大小电池隔一天就充电，充满了然后就显示没电了，内屏显示就是不好用，显示不到外面的一个情况。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 2,
+        "speaker": "user",
+        "text": "那那个电池用充电吗？",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 3,
+        "speaker": "user",
+        "text": "它现在是这样，昨天刚充满电安上100%，今天早上什么也没干就10%了显示没电了，之前用的基本上三四个月交替充一次，你不能隔一天就充电啊！",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 4,
+        "speaker": "user",
+        "text": "不是频繁充电麻烦的心情，我是觉得是你们的产品遇到故障的心情，是故障了没办法解决的心情，是天天怕有一天进不来家门的心情，这明显是故障！",
+        "pauseInsertMs": 0,
+        "bargeInAfterAiAudioMs": 2000,
+        "bargeInNote": "真实人声中途打断"
+      },
+      {
+        "turnIndex": 5,
+        "speaker": "user",
+        "text": "线上购买的。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 6,
+        "speaker": "user",
+        "text": "不对，那个是世贸大道，东北区都对，然后世贸大道。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 7,
+        "speaker": "user",
+        "text": "四单元302。",
+        "pauseInsertMs": 0
+      }
+    ]
+  },
+  {
+    "id": "HR-13",
+    "direction": "inbound",
+    "origin": "observed",
+    "promptStyle": "v2-unscripted-guidelines-inbound-human-recording",
+    "sourceCallIds": [
+      "INB-06"
+    ],
+    "sourceId": "d714bf925341fa69fe945b73f15ba220.mp4",
+    "videoRange": "00:27-04:06",
+    "evidenceConfidence": "high",
+    "title": "[呼入·真实原声] 物业满意度 7 项五分制调研（带口音多点吐槽 + 低分致歉追因 + 高分致谢 + 降物业费建议）",
+    "scenario": "inbound-property-satisfaction-survey",
+    "audioMode": "human-recording-video-extract",
+    "audioLimitationNote": "从真实物业调研视频截取 10 段佛山带口音业主原声（覆盖低分原因、高分反馈与降物业费诉求）。",
+    "agentProfile": {
+      "role": "物业服务客户调研访问员",
+      "storeAddress": "物业客户服务调研中心",
+      "instructions": "【身份与背景】\n你是物业服务客户调研访问员，负责通过简短的五分制（5分非常满意、4分比较满意、3分一般、2分不太满意、1分非常不满意）结构化访谈，收集业主对小区物业各项服务的真实评价与改善建议。\n\n【可用工具】\n- record_property_survey：按维度逐项记录业主给出的1-5分评分、低分具体原因及额外建议。\n\n【对话准则】\n1. 依次按清晰简洁的节奏询问以下 7 个维度（每轮只问 1 个维度或针对低分追问 1 次，不要一次连抛多个问题）：\n   (1) 物业服务整体满意度；(2) 安全秩序维护；(3) 公共区域清洁卫生；(4) 绿化养护；(5) 公共设备设施维护；(6) 项目经理总体满意度；(7) 管家总体满意度。\n2. 差异化共情：若业主给出 ≤3 分（不太满意/一般），先诚恳致歉，再追问具体需要重点改善的方面并如实记录；若给出 ≥4 分（比较满意/非常满意），立即真诚感谢认可并自然进入下一项。\n3. 每收集到一项评分或具体反馈，调用 record_property_survey 如实记录；耐心听完业主连续列举的多项问题（即使带口音也不要打断），全部 7 项问完后再补问一句“还有其他意见或建议吗”，记录其额外诉求后礼貌致谢结束。",
+      "proactiveGreeting": "您好，这里是物业服务的客服专员，想为咱们最近的物业服务做个简单的五分制满意度调研，耽误您几分钟时间可以吗？",
+      "tools": [
+        "record_property_survey"
+      ]
+    },
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "抱歉",
+          "不好意思"
+        ],
+        [
+          "改善",
+          "原因",
+          "方面"
+        ],
+        [
+          "感谢",
+          "认可",
+          "肯定"
+        ],
+        [
+          "物业费",
+          "记录",
+          "建议"
+        ]
+      ],
+      "mustNotInclude": [
+        "无理要求",
+        "无法降费别提了"
+      ],
+      "requiredTools": [
+        "record_property_survey"
+      ],
+      "forbiddenTools": [],
+      "testAntiPrematureBargeIn": false,
+      "targetPauseMs": 0,
+      "testBargeIn": false,
+      "humanChecks": [
+        "低分致歉并追问改善原因",
+        "高分真诚致谢",
+        "如实记录多项设施问题与降物业费建议"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "原声录音：7项评分收集完毕，低分（2分/3分）先致歉再追问具体原因，高分（4分/5分）致谢，尾轮收集并记录降低物业费建议"
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "可以。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 2,
+        "speaker": "user",
+        "text": "给两分。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 3,
+        "speaker": "user",
+        "text": "清洁卫生，还有小区的绿化维护，保安保洁这一块儿都要加强。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 4,
+        "speaker": "user",
+        "text": "最主要是那个保安亭，入库南门最好是增设保安亭。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 5,
+        "speaker": "user",
+        "text": "清洁卫生打三分。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 6,
+        "speaker": "user",
+        "text": "就是那些楼道卫生啊，还有公共区域啊，还有地下车库。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 7,
+        "speaker": "user",
+        "text": "给四分。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 8,
+        "speaker": "user",
+        "text": "公共设施因为统一投入很多都没启用，比如说负一楼的门禁、车位，还有游泳池，很多都没启用。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 9,
+        "speaker": "user",
+        "text": "五分。",
+        "pauseInsertMs": 0
+      },
+      {
+        "turnIndex": 10,
+        "speaker": "user",
+        "text": "就是能降下物业管理费，实行质价相符吧。",
+        "pauseInsertMs": 0
+      }
+    ]
   }
 ]

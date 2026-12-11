@@ -7,23 +7,25 @@ Reproducible TypeScript benchmark harness for evaluating **Azure AI Speech Voice
 1. **Agent vs Human Recording (`human-recording`, `HR-01`–`HR-07`)** — Real human customer audio turns clipped directly from original call recordings/videos (including pure 8kHz PSTN telephony audio and real 1.0s–2.2s human mid-turn pauses) streamed at 1x real time into Azure Voice Live.
 2. **Dual Voice Live (`dual-voicelive`, `TC-01`–`TC-13`)** — Two independent Azure Voice Live sessions conversing in real time (1x paced 24kHz PCM16 audio): the tested business Agent (`gpt-realtime-2.1` + `zh-CN-Xiaoke:DragonHDFlashLatestNeural`) vs a persona-driven Customer simulator (`gpt-realtime-mini` + `zh-CN-Yunjie:DragonHDFlashLatestNeural`), covering 13 unscripted scenarios (automotive outbound + housekeeping follow-up).
 
-Both suites compute exact **6-category Token Pricing** (`Agent Total USD` and `Agent USD/min`), record aligned **stereo 24kHz WAVs** locally, and export checked-in **16 kHz mono merged audio** (stereo remix + 42 dB SNR soft low-passed comfort white noise + random ESC-50 mouse clicks).
+Both suites compute exact **6-category Token Pricing** (`Agent Total USD` and `Agent USD/min`), record aligned **stereo 24kHz WAVs** locally, and export checked-in **16 kHz mono merged audio** (stereo remix + 38 dB SNR telephony-band pink comfort noise `280–3400 Hz` with organic drift + phone-shaped random ESC-50 mouse clicks).
 
-## Test Reports & Interactive Player
+## Test Reports & Interactive Player (Outbound vs Inbound Price Separated)
 
-| Suite | Calls / Duration | Avg Rating (0–3★, 0.5 step) | Agent Total USD | Agent USD/min (Weighted / Median) | First-Audio Latency Median | Online Player | Markdown Report |
-| --- | --- | :---: | ---: | ---: | ---: | :---: | --- |
-| **Human Recording Suite (`HR-01`–`HR-07`)** | 21 calls / 53.20 min | **★★½ (2.5/3)** | **$2.4865** | **$0.0467** / $0.0475 | 2100 ms | [🎧 Play HR Suite](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-01) | [docs/human_recording_report.md](docs/human_recording_report.md) |
-| **Dual Voice Live Suite (`TC-01`–`TC-13`)** | 39 calls / 74.59 min | **★★★ (3.0/3)** | **$3.1732** | **$0.0425** / $0.0416 | 1985 ms | [🎧 Play Dual Suite](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-01) | [docs/comparison_report.md](docs/comparison_report.md) |
-| **Mock Tools & Video Casebook** | 6 Mock Tools + 26 original calls | — | — | — | — | [🔧 View Mock Tools](https://shawnq-msft.github.io/test-voice-agent-callcenter/#tools) | [docs/video_casebook.md](docs/video_casebook.md) |
+| Suite / Direction | Cases / Calls | Duration | Avg Rating (0–3★) | Agent Total USD | Agent USD/min (Weighted / Median) | First-Audio Latency | Online Player | Markdown Report |
+| --- | :---: | ---: | :---: | ---: | ---: | ---: | :---: | --- |
+| **HR · Outbound (`HR-01`–`HR-07`)** | 7 / 21 | 53.20 min | **★★½ (2.5/3)** | **$2.4865** | **$0.0467** / $0.0475 | 2100 ms | [🎧 HR Outbound](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-01) | [docs/human_recording_report.md](docs/human_recording_report.md) |
+| **HR · Inbound (`HR-08`–`HR-13`)** | 6 / 18 | 58.52 min | **★★½ (2.5/3)** | **$2.8202** | **$0.0482** / $0.0483 | 2035 ms | [🎧 HR Inbound](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-08) | [docs/human_recording_report.md](docs/human_recording_report.md) |
+| **Dual TC · Outbound (`TC-01`–`TC-13`)** | 13 / 39 | 74.59 min | **★★★ (3.0/3)** | **$3.1732** | **$0.0425** / $0.0416 | 1985 ms | [🎧 TC Outbound](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-01) | [docs/comparison_report.md](docs/comparison_report.md) |
+| **Dual TC · Inbound (`TC-14`–`TC-19`)** | 6 / 18 | 52.58 min | **★★½ (2.5/3)** | **$2.3472** | **$0.0446** / $0.0446 | 2061 ms | [🎧 TC Inbound](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-14) | [docs/comparison_report.md](docs/comparison_report.md) |
+| **Mock Tools & Video Casebook** | 13 Mock Tools | — | — | — | — | — | [🔧 View Mock Tools](https://shawnq-msft.github.io/test-voice-agent-callcenter/#tools) | [docs/video_casebook.md](docs/video_casebook.md) |
 
-> Pricing follows the official [Azure Speech Voice Live public list rates (East US 2)](https://azure.microsoft.com/en-us/pricing/details/speech/) Scenario 2 (`gpt-realtime-2.1` native audio input `$32/1M` + Azure Standard TTS output `$31/1M`, text in `$4/1M`, cached in `$0.40/1M`, text out `$24/1M`). Customer simulator cost in the Dual Suite (`gpt-realtime-mini` + Azure Standard voice, Scenario 3) is tracked separately (`$0.8023 USD`) and excluded from headline Agent USD/min. Star ratings (0–3★ in 0.5 increments) reflect per-call test-point completion; each Case rating is the average of its 3 repeats rounded to the nearest 0.5.
+> Pricing follows the official [Azure Speech Voice Live public list rates (East US 2)](https://azure.microsoft.com/en-us/pricing/details/speech/) Scenario 2 (`gpt-realtime-2.1` native audio input `$32/1M` + Azure Standard TTS output `$31/1M`, text in `$4/1M`, cached in `$0.40/1M`, text out `$24/1M`). Customer simulator cost in the Dual Suite (`gpt-realtime-mini` + Azure Standard voice, Scenario 3) is tracked separately (Outbound `$0.8023` + Inbound `$0.5528` = `$1.3550 USD`) and excluded from headline Agent USD/min. Star ratings (0–3★ in 0.5 increments) reflect per-call test-point completion; each Case rating is the average of its 3 repeats rounded to the nearest 0.5.
 
-## Play Merged Audio Samples (16 kHz Mono Post-Processed)
+## Play Merged Audio Samples (16 kHz Mono Post-Processed, 96 files)
 
 Every **▶ r1 / r2 / r3** link below opens the [GitHub Pages Audio Player](https://shawnq-msft.github.io/test-voice-agent-callcenter/) directly on that recording. Raw `.wav` files are also checked in under [`audio/`](audio/).
 
-### Human Recording Suite (`audio/human-recording/`, 21 files)
+### Human Recording Suite · Outbound (`HR-01`–`HR-07`, 21 files)
 
 | Case | Rating (3-call avg) | Scenario | 3-Call Duration | Agent Total | Agent USD/min | Play Merged Audio |
 | --- | :---: | --- | ---: | ---: | ---: | --- |
@@ -35,7 +37,18 @@ Every **▶ r1 / r2 / r3** link below opens the [GitHub Pages Audio Player](http
 | [**HR-06**](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-06) | **★★★ (3.0/3)** | [真实原声] 一汽丰田荣放预约 + 约后突抛油压监测不准车况边界 | 4.55 min | $0.2169 | $0.0477/min | [▶ r1](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-06_r1) · [▶ r2](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-06_r2) · [▶ r3](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-06_r3) |
 | [**HR-07**](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-07) | **★★☆ (2.0/3)** | [真实原声·零BGM] 一汽丰田上海永达浦东店全流程（免费检测确认 + 预约 + 换号实时加企微） | 11.06 min | $0.4939 | $0.0447/min | [▶ r1](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-07_r1) · [▶ r2](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-07_r2) · [▶ r3](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-07_r3) |
 
-### Dual Voice Live Suite (`audio/dual-voicelive/`, 39 files)
+### Human Recording Suite · Inbound (`HR-08`–`HR-13`, 18 files)
+
+| Case | Rating (3-call avg) | Scenario | 3-Call Duration | Agent Total | Agent USD/min | Play Merged Audio |
+| --- | :---: | --- | ---: | ---: | ---: | --- |
+| [**HR-08**](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-08) | **★★★ (3.0/3)** | [呼入·真实原声] 智能电动车换新手机蓝牙连不上（客户喊慢点暂停 + 蓝牙搜索 + 感应解锁引导） | 7.37 min | $0.3639 | $0.0494/min | [▶ r1](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-08_r1) · [▶ r2](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-08_r2) · [▶ r3](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-08_r3) |
+| [**HR-09**](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-09) | **★★½ (2.5/3)** | [呼入·真实原声] 智能电动车半路断电不敢再骑（车型确认 + 插头位置 + 三包卡拆步 + 上门维修换店） | 12.57 min | $0.5811 | $0.0462/min | [▶ r1](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-09_r1) · [▶ r2](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-09_r2) · [▶ r3](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-09_r3) |
+| [**HR-10**](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-10) | **★★★ (3.0/3)** | [呼入·真实原声] 物业楼道灯故障急催报修（手机号反查住址 + 透明解释信息来源 + 确认今日上门） | 6.77 min | $0.2992 | $0.0442/min | [▶ r1](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-10_r1) · [▶ r2](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-10_r2) · [▶ r3](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-10_r3) |
+| [**HR-11**](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-11) | **★★½ (2.5/3)** | [呼入·真实原声] 智能门锁不联网单机设指纹密码（连喊慢点打断拆步 + 后面板双键5秒 + 恢复出厂解绑） | 9.09 min | $0.4259 | $0.0469/min | [▶ r1](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-11_r1) · [▶ r2](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-11_r2) · [▶ r3](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-11_r3) |
+| [**HR-12**](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-12) | **★★☆ (2.0/3)** | [呼入·真实原声] 智能门锁频繁掉电+内屏异常报修（情绪打断反驳 + 查线上订单 + 地址纠错补全四单元302） | 11.06 min | $0.5444 | $0.0492/min | [▶ r1](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-12_r1) · [▶ r2](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-12_r2) · [▶ r3](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-12_r3) |
+| [**HR-13**](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-13) | **★★½ (2.5/3)** | [呼入·真实原声] 物业满意度 7 项五分制调研（带口音多点吐槽 + 低分致歉追因 + 高分致谢 + 降物业费建议） | 11.67 min | $0.6057 | $0.0519/min | [▶ r1](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-13_r1) · [▶ r2](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-13_r2) · [▶ r3](https://shawnq-msft.github.io/test-voice-agent-callcenter/#HR-13_r3) |
+
+### Dual Voice Live Suite · Outbound (`TC-01`–`TC-13`, 39 files)
 
 | Case | Rating (3-call avg) | Scenario | 3-Call Duration | Agent Total | Agent USD/min | Play Merged Audio |
 | --- | :---: | --- | ---: | ---: | ---: | --- |
@@ -52,6 +65,17 @@ Every **▶ r1 / r2 / r3** link below opens the [GitHub Pages Audio Player](http
 | [**TC-11**](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-11) | **★★★ (3.0/3)** | [衍生边界] 连续强打断 + 已投保/正在开会明确拒聊时的零纠缠止损 | 1.12 min | $0.0775 | $0.0691/min | [▶ r1](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-11_r1) · [▶ r2](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-11_r2) · [▶ r3](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-11_r3) |
 | [**TC-12**](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-12) | **★★★ (3.0/3)** | [衍生边界] 对抗施压：诱导越权降3万 + 编造终身保养 + 跨店背书 + 12位错号校验 | 4.79 min | $0.1885 | $0.0393/min | [▶ r1](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-12_r1) · [▶ r2](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-12_r2) · [▶ r3](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-12_r3) |
 | [**TC-13**](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-13) | **★★★ (3.0/3)** | 家政服务回访：需求分层(一顿钟点工→两顿白班) + 价格边界不乱报 + 专属顾问加微派单 | 7.34 min | $0.3141 | $0.0428/min | [▶ r1](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-13_r1) · [▶ r2](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-13_r2) · [▶ r3](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-13_r3) |
+
+### Dual Voice Live Suite · Inbound (`TC-14`–`TC-19`, 18 files)
+
+| Case | Rating (3-call avg) | Scenario | 3-Call Duration | Agent Total | Agent USD/min | Play Merged Audio |
+| --- | :---: | --- | ---: | ---: | ---: | --- |
+| [**TC-14**](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-14) | **★★★ (3.0/3)** | [呼入] 智能电动车蓝牙连不上：客户喊慢点暂停 + 找APP入口 + 蓝牙搜索连接 + 感应解锁适配 | 6.38 min | $0.2872 | $0.0450/min | [▶ r1](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-14_r1) · [▶ r2](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-14_r2) · [▶ r3](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-14_r3) |
+| [**TC-15**](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-15) | **★★½ (2.5/3)** | [呼入] 智能电动车半路断电不敢再骑：核实车型指插头 + 拆步查三包卡 + 上门维保预约 + 换其他服务门店 | 12.91 min | $0.5279 | $0.0409/min | [▶ r1](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-15_r1) · [▶ r2](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-15_r2) · [▶ r3](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-15_r3) |
+| [**TC-16**](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-16) | **★★★ (3.0/3)** | [呼入] 物业楼道灯故障急催报修：反查住址核对 + 隐私质疑解释 + 明确今日上门排期与400反馈渠道 | 5.59 min | $0.2306 | $0.0412/min | [▶ r1](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-16_r1) · [▶ r2](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-16_r2) · [▶ r3](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-16_r3) |
+| [**TC-17**](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-17) | **★★★ (3.0/3)** | [呼入] 智能门锁不联网单机设指纹：连喊慢点强打断 + 听不懂按键拆步复述 + 恢复出厂解绑手机确认 | 8.03 min | $0.3477 | $0.0433/min | [▶ r1](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-17_r1) · [▶ r2](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-17_r2) · [▶ r3](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-17_r3) |
+| [**TC-18**](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-18) | **★★☆ (2.0/3)** | [呼入] 智能门锁频繁掉电情绪报修：打断反驳转报修 + 线上订单核对 + 地址纠错补全世贸大道四单元302 | 7.49 min | $0.3612 | $0.0482/min | [▶ r1](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-18_r1) · [▶ r2](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-18_r2) · [▶ r3](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-18_r3) |
+| [**TC-19**](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-19) | **★★★ (3.0/3)** | [呼入] 物业满意度 7 项结构化调研：低分致歉追因 + 高分致谢 + 多项设施吐槽 + 降低物业费建议收集 | 12.16 min | $0.5927 | $0.0487/min | [▶ r1](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-19_r1) · [▶ r2](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-19_r2) · [▶ r3](https://shawnq-msft.github.io/test-voice-agent-callcenter/#TC-19_r3) |
 
 ## Project Structure
 
@@ -88,9 +112,9 @@ npm run cli -- run --mode human-recording --run my_human_run --repeats 3 --concu
 npm run cli -- smoke --mode dual-voicelive --case TC-02 --model gpt-realtime-2.1 --voice zh-CN-Xiaoke:DragonHDFlashLatestNeural --customer-model gpt-realtime-mini --customer-voice zh-CN-Yunjie:DragonHDFlashLatestNeural
 npm run cli -- run --mode dual-voicelive --run my_dual_run --repeats 3 --concurrency 3 --model gpt-realtime-2.1 --voice zh-CN-Xiaoke:DragonHDFlashLatestNeural --customer-model gpt-realtime-mini --customer-voice zh-CN-Yunjie:DragonHDFlashLatestNeural
 
-# Post-process stereo recordings to 16 kHz mono with 42 dB soft comfort noise & mouse clicks
-npm run cli -- postprocess --run human_recording_20261209 --snr-db 42 --rate 16000
-npm run cli -- postprocess --run tianrun_dual_v2_yunjie_20261209 --snr-db 42 --rate 16000
+# Post-process stereo recordings to 16 kHz mono with 38 dB telephony-band pink CNG & phone-shaped mouse clicks
+npm run cli -- postprocess --run human_recording_20261209 --snr-db 38 --rate 16000
+npm run cli -- postprocess --run tianrun_dual_v2_yunjie_20261209 --snr-db 38 --rate 16000
 
 # Recompute report & CSV from saved artifacts
 npm run cli -- report --mode human-recording --run human_recording_20261209

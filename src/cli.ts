@@ -198,7 +198,7 @@ async function main() {
   if (command === "postprocess") {
     if (!flags.run) throw new Error("Provide --run <runId>");
     const runDir = resolve(workspaceRoot, "runs", flags.run);
-    const snrDb = Number(flags["snr-db"] ?? 42);
+    const snrDb = Number(flags["snr-db"] ?? 38);
     const rate = Number(flags.rate ?? 16_000);
     const clickDir = resolve(workspaceRoot, flags["click-dir"] ?? "fixtures/noise/mouse_click");
     const subdirs = readdirSync(runDir, { withFileTypes: true }).filter((d) => d.isDirectory()).sort((a, b) => a.name.localeCompare(b.name));

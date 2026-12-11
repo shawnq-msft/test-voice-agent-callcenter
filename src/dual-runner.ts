@@ -845,7 +845,7 @@ export async function runDualVoiceLiveCaseRepeat(
     savedWavPath = wavPath;
     const postPath = join(caseRunDir, "recording_16k_mono_post.wav");
     postMeta = postprocessStereoToMono16k(wavPath, postPath, {
-      whiteNoiseSnrDb: 42,
+      whiteNoiseSnrDb: 38,
       targetSampleRateHz: 16_000,
       mouseClickDir: join(options.workspaceRoot, "fixtures", "noise", "mouse_click"),
       seed: `${options.runId}:${testCase.id}:r${repeatIndex}`,
