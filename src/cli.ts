@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { runDualVoiceLiveCaseRepeat } from "./dual-runner.js";
 import { postprocessStereoToMono16k } from "./postprocess.js";
+import { resolvePromptStyle } from "./prompt-styles.js";
 import { generateComparisonArtifacts, loadRunResults } from "./report.js";
 import type { CaseRepeatResult, TestCaseSpec, TurnFixtureMeta } from "./types.js";
 import { runSingleCaseRepeat, type RunnerOptions } from "./voicelive-runner.js";
@@ -83,6 +84,8 @@ async function main() {
       ? (rawEou as "microsoft-decision-1" | "semantic_detection_v1_multilingual" | "semantic_detection_v1")
       : null;
 
+  const promptStyle = resolvePromptStyle(flags["prompt-style"]).id;
+
   const baseOptions: RunnerOptions = {
     workspaceRoot,
     runId,
@@ -98,6 +101,7 @@ async function main() {
     eouModel,
     silenceDurationInMs: Number(flags["silence-ms"] ?? 500),
     eouTimeoutInMs: eouModel ? Number(flags["eou-timeout-ms"] ?? 1000) : null,
+    promptStyle,
     isSmoke: command === "smoke",
   };
   const customerModel = flags["customer-model"] ?? DEFAULT_CUSTOMER_MODEL;

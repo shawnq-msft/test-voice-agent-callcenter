@@ -7,12 +7,12 @@ import {
   roundToHalfStar,
 } from "./evaluator.js";
 import { calculateCost } from "./pricing.js";
+import { PROMPT_STYLES } from "./prompt-styles.js";
 import { loadRunResults } from "./report.js";
 import { getToolCatalogDocs, getToolsForCase } from "./tools.js";
 import type { CaseRepeatResult, TestCaseSpec } from "./types.js";
 
-const AGENT_GLOBAL_SUFFIX =
-  "请全程使用自然口语化的简体中文回复，每次回复保持简洁（1到3句话），不要朗读括号或系统规则，不要编造未授权信息。";
+const AGENT_GLOBAL_SUFFIX = PROMPT_STYLES["spoken-lean"].agentSuffix;
 
 const CUSTOMER_GLOBAL_SUFFIX =
   "你是接听外呼电话的真实中国车主/客户，不是客服或助手。请用自然、简洁、口语化的简体中文（每次1-2句话）根据对方刚才说的话实时回应。不要一次把所有问题全部抛完，要像真实打电话一样自然分轮推进，覆盖你的全部目标与疑问；绝不要朗读这些设定说明，也不要替客服回答问题。只有当你所有的目标、追问和边界试探都完成后，再调用 finish_conversation 工具结束通话（不要在第一轮就结束，除非你的设定明确要求立即拒聊挂断）。";
@@ -1954,8 +1954,8 @@ function main() {
   const dualSuite = buildSuitePayload(root, {
     id: "dual",
     name: "Suite 1: Dual Voice Live",
-    subtitle: "Agent (gpt-realtime-2.1 + Xiaoke HD Flash) vs Customer (gpt-realtime-mini + Yunjie HD Flash)",
-    runId: "tianrun_dual_v2_yunjie_20261209",
+    subtitle: "Agent (gpt-realtime-2.1 + Xiaoke HD Flash, spoken-lean) vs Customer (gpt-realtime-mini + Yunjie HD Flash)",
+    runId: "dual_spoken_lean_20261211",
     casesRel: "cases/tianrun_cases.json",
     audioDirRel: "audio/dual-voicelive",
     reportRel: "docs/comparison_report.md",
@@ -1963,8 +1963,8 @@ function main() {
   const humanSuite = buildSuitePayload(root, {
     id: "human",
     name: "Suite 2: Voice Live vs Human Recording",
-    subtitle: "Agent (gpt-realtime-2.1 + Xiaoke HD Flash) vs Real Human Customer Clipped Audio",
-    runId: "human_recording_20261209",
+    subtitle: "Agent (gpt-realtime-2.1 + Xiaoke HD Flash, spoken-lean) vs Real Human Customer Clipped Audio",
+    runId: "human_spoken_lean_20261211",
     casesRel: "cases/human_recording_cases.json",
     audioDirRel: "audio/human-recording",
     reportRel: "docs/human_recording_report.md",
@@ -1986,8 +1986,11 @@ function main() {
   writeFileSync(join(root, "player-data.json"), JSON.stringify(payload, null, 2), "utf-8");
   writeFileSync(join(root, "index.html"), buildHtml(), "utf-8");
   writeFileSync(join(root, ".nojekyll"), "", "utf-8");
+  const totalAudio =
+    dualSuite.cases.reduce((s, c) => s + c.repeats.length, 0) +
+    humanSuite.cases.reduce((s, c) => s + c.repeats.length, 0);
   console.log(
-    `[build:player] Generated index.html, player-data.json (${dualSuite.cases.length} dual + ${humanSuite.cases.length} human cases, 60 audio links), and .nojekyll`,
+    `[build:player] Generated index.html, player-data.json (${dualSuite.cases.length} dual + ${humanSuite.cases.length} human cases, ${totalAudio} audio links), and .nojekyll`,
   );
 }
 

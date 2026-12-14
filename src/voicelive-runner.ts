@@ -15,6 +15,7 @@ import {
 import { evaluateCaseRun } from "./evaluator.js";
 import { postprocessStereoToMono16k, type PostProcessMetadata } from "./postprocess.js";
 import { addResponseUsage, calculateCost, createEmptyUsage } from "./pricing.js";
+import { resolvePromptStyle, type PromptStyleId } from "./prompt-styles.js";
 import { executeLocalTool, getToolsForCase } from "./tools.js";
 import type {
   CaseRepeatResult,
@@ -51,6 +52,7 @@ export interface RunnerOptions {
   eouModel: EouModelOption;
   silenceDurationInMs: number;
   eouTimeoutInMs: number | null;
+  promptStyle?: PromptStyleId;
   isSmoke: boolean;
 }
 
@@ -115,7 +117,8 @@ export async function runSingleCaseRepeat(
   const wavPath = join(caseRunDir, "recording_stereo.wav");
   const resultPath = join(caseRunDir, "result.json");
 
-  const fullInstructions = `${testCase.agentProfile.instructions}\n请全程使用自然口语化的简体中文回复，每次回复保持简洁（1到3句话），不要朗读括号或系统规则，不要编造未授权信息。`;
+  const promptProfile = resolvePromptStyle(options.promptStyle);
+  const fullInstructions = `${testCase.agentProfile.instructions}\n${promptProfile.agentSuffix}`;
   const configSnapshot: RunConfigSnapshot = {
     runnerMode: options.runnerMode ?? "scripted-tts",
     pinnedSampleRepo: PINNED_SAMPLE_REPO,
@@ -134,6 +137,7 @@ export async function runSingleCaseRepeat(
     silenceDurationInMs: options.silenceDurationInMs,
     eouTimeoutInMs: options.eouTimeoutInMs,
     sampleRateHz: SAMPLE_RATE_HZ,
+    promptStyle: promptProfile.id,
     instructionsSha256: createHash("sha256").update(fullInstructions).digest("hex"),
   };
 

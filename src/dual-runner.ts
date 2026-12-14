@@ -19,6 +19,7 @@ import {
 import { evaluateCaseRun } from "./evaluator.js";
 import { postprocessStereoToMono16k, type PostProcessMetadata } from "./postprocess.js";
 import { addResponseUsage, calculateCost, createEmptyUsage } from "./pricing.js";
+import { resolvePromptStyle } from "./prompt-styles.js";
 import { executeLocalTool, getToolsForCase } from "./tools.js";
 import type {
   CaseRepeatResult,
@@ -99,7 +100,8 @@ export async function runDualVoiceLiveCaseRepeat(
   const wavPath = join(caseRunDir, "recording_stereo.wav");
   const resultPath = join(caseRunDir, "result.json");
 
-  const fullAgentInstructions = `${testCase.agentProfile.instructions}\n请全程使用自然口语化的简体中文回复，每次回复保持简洁（1到3句话），不要朗读括号或系统规则，不要编造未授权信息。`;
+  const promptProfile = resolvePromptStyle(options.promptStyle);
+  const fullAgentInstructions = `${testCase.agentProfile.instructions}\n${promptProfile.agentSuffix}`;
   const fullCustomerInstructions =
     `${persona.instructions}\n` +
     `你是接听外呼电话的真实中国车主/客户，不是客服或助手。请用自然、简洁、口语化的简体中文（每次1-2句话）根据对方刚才说的话实时回应。\n` +
@@ -126,6 +128,7 @@ export async function runDualVoiceLiveCaseRepeat(
     silenceDurationInMs: options.silenceDurationInMs,
     eouTimeoutInMs: options.eouTimeoutInMs,
     sampleRateHz: SAMPLE_RATE_HZ,
+    promptStyle: promptProfile.id,
     instructionsSha256: createHash("sha256").update(fullAgentInstructions).digest("hex"),
   };
 

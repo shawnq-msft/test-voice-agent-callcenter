@@ -202,6 +202,7 @@ export interface RunConfigSnapshot {
   silenceDurationInMs: number;
   eouTimeoutInMs: number | null;
   sampleRateHz: number;
+  promptStyle?: "legacy" | "spoken-full" | "spoken-lean";
   instructionsSha256: string;
 }
 

@@ -8,6 +8,7 @@ import type { FunctionCallOutputItem, RequestSession } from "@azure/ai-voicelive
 import { WebSocketServer, type WebSocket } from "ws";
 import { SAMPLE_RATE_HZ } from "./audio.js";
 import { addResponseUsage, calculateCost, createEmptyUsage } from "./pricing.js";
+import { PROMPT_STYLES } from "./prompt-styles.js";
 import { executeLocalTool, getToolsForCase } from "./tools.js";
 import type { TestCaseSpec } from "./types.js";
 import { sanitizeError, sendRawSessionUpdate } from "./voicelive-runner.js";
@@ -23,8 +24,7 @@ const DEFAULT_VOICE = process.env.AZURE_VOICELIVE_VOICE ?? "zh-CN-Xiaoke:DragonH
 const DEFAULT_SILENCE_MS = Number(process.env.AZURE_VOICELIVE_SILENCE_MS ?? 500);
 const MAX_SESSION_MS = 5 * 60 * 1000;
 
-const AGENT_GLOBAL_SUFFIX =
-  "请全程使用自然口语化的简体中文回复，每次回复保持简洁（1到3句话），不要朗读括号或系统规则，不要编造未授权信息。";
+const AGENT_GLOBAL_SUFFIX = PROMPT_STYLES["spoken-lean"].agentSuffix;
 
 const MIME_TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
