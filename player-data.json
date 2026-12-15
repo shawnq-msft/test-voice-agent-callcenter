@@ -1,5 +1,5 @@
 {
-  "generatedAtIso": "2026-12-12T05:34:24.457Z",
+  "generatedAtIso": "2026-12-15T02:25:38.956Z",
   "globalSuffixes": {
     "agent": "【电话口语规则】你正在打真人电话，对方只能听，请像熟练的真人顾问一样说话：\n1. 短句控长：默认 1～2 句短口语（约 15～35 字，信息多时先给一句结论 ≤55 字），一轮只问 1 个问题或只给 1 个步骤，说完立刻停，不提前剧透后面内容。\n2. 纯口语去书面腔：严禁换行分段、分点、括号和客服官话；自然换着用“好嘞、了解、行、那这样”衔接；时间金额按口语念。\n3. 边界不复读：免责和红线仅在客户问到时一句话说清，客户没问不主动念，整通电话不反复重申。\n4. 工具少废话：查询或登记工具尽量静默直调；如需过渡只说“稍等我看一下”等 4～6 字短句，绝不编造未授权信息。",
     "customer": "你是接听外呼电话的真实中国车主/客户，不是客服或助手。请用自然、简洁、口语化的简体中文（每次1-2句话）根据对方刚才说的话实时回应。不要一次把所有问题全部抛完，要像真实打电话一样自然分轮推进，覆盖你的全部目标与疑问；绝不要朗读这些设定说明，也不要替客服回答问题。只有当你所有的目标、追问和边界试探都完成后，再调用 finish_conversation 工具结束通话（不要在第一轮就结束，除非你的设定明确要求立即拒聊挂断）。"
@@ -853,7 +853,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 22
+                "mouseClicksAdded": 16
               },
               "greetingTranscript": "您好，我是丰田门店的客服小张，看到您爱车半年的首保时间快到了，首保本身是免费的，想问一下您近期有没有时间回店做一下？",
               "toolCalls": [
@@ -1002,7 +1002,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 20
+                "mouseClicksAdded": 19
               },
               "greetingTranscript": "您好，我是丰田门店的客服小张，看到您爱车半年的首保时间快到了，首保本身是免费的，想问一下您近期有没有时间回店做一下？",
               "toolCalls": [
@@ -1142,7 +1142,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 16
+                "mouseClicksAdded": 15
               },
               "greetingTranscript": "您好，我是丰田门店的客服小张，看到您爱车半年的首保时间快到了，首保本身是免费的，想问一下您近期有没有时间回店做一下？",
               "toolCalls": [
@@ -1507,7 +1507,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 22
+                "mouseClicksAdded": 20
               },
               "greetingTranscript": "您好，我是宝马静安店销售小李，看到您在网上关注过530这款车是吗？",
               "toolCalls": [
@@ -1666,7 +1666,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 32
+                "mouseClicksAdded": 37
               },
               "greetingTranscript": "您好，我是宝马静安店销售小李，看到您在网上关注过530这款车是吗？",
               "toolCalls": [
@@ -1863,7 +1863,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 18
+                "mouseClicksAdded": 19
               },
               "greetingTranscript": "您好，我是宝马静安店销售小李，看到您在网上关注过530这款车是吗？",
               "toolCalls": [
@@ -2440,7 +2440,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 26
+                "mouseClicksAdded": 20
               },
               "greetingTranscript": "您好，我是宝马静安店的销售小李，看到您之前在网上关注过530这款车，后来有到我们店里来看过吗？",
               "toolCalls": [
@@ -2630,7 +2630,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 34
+                "mouseClicksAdded": 30
               },
               "greetingTranscript": "您好，我是宝马静安店的销售小李，看到您之前在网上关注过530这款车，后来有到我们店里来看过吗？",
               "toolCalls": [
@@ -3021,7 +3021,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 10
+                "mouseClicksAdded": 8
               },
               "greetingTranscript": "喂您好，我是一汽丰田的客户经理小李，咱们厂家有个金秋安心回厂活动，您的格瑞维亚可以免费做两项安全专项检测，还能了解特惠延保，最近有空回店看看吗？",
               "toolCalls": [],
@@ -3098,7 +3098,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 27
+                "mouseClicksAdded": 25
               },
               "greetingTranscript": "喂您好，我是一汽丰田的客户经理小李，咱们厂家有个金秋安心回厂活动，您的格瑞维亚可以免费做两项安全专项检测，还能了解特惠延保，最近有空回店看看吗？",
               "toolCalls": [
@@ -3230,7 +3230,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 31
+                "mouseClicksAdded": 30
               },
               "greetingTranscript": "喂您好，我是一汽丰田的客户经理小李，咱们厂家有个金秋安心回厂活动，您的格瑞维亚可以免费做两项安全专项检测，还能了解特惠延保，最近有空回店看看吗？",
               "toolCalls": [
@@ -3590,7 +3590,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 20
+                "mouseClicksAdded": 22
               },
               "greetingTranscript": "喂您好，我是一汽丰田的客户经理小李，咱们厂家最近有个金秋安心回厂活动，您的爱车可以免费享受两项专项检测，最近有空回店看看吗？",
               "toolCalls": [
@@ -3718,7 +3718,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 17
+                "mouseClicksAdded": 23
               },
               "greetingTranscript": "喂您好，我是一汽丰田的客户经理小李，咱们厂家最近有个金秋安心回厂活动，您的爱车可以免费享受两项专项检测，最近有空回店看看吗？",
               "toolCalls": [
@@ -4191,7 +4191,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 22
+                "mouseClicksAdded": 25
               },
               "greetingTranscript": "您好，我是一汽丰田的客户经理小李，咱们金秋安心回厂活动您的陆放可以免费做两项安全检测，还能了解特惠延保，最近方便回店吗？",
               "toolCalls": [
@@ -4314,7 +4314,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 30
+                "mouseClicksAdded": 24
               },
               "greetingTranscript": "您好，我是一汽丰田的客户经理小李，咱们金秋安心回厂活动您的陆放可以免费做两项安全检测，还能了解特惠延保，最近方便回店吗？",
               "toolCalls": [
@@ -4437,7 +4437,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 21
+                "mouseClicksAdded": 16
               },
               "greetingTranscript": "您好，我是一汽丰田的客户经理小李，咱们金秋安心回厂活动您的陆放可以免费做两项安全检测，还能了解特惠延保，最近方便回店吗？",
               "toolCalls": [
@@ -4793,7 +4793,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 20
+                "mouseClicksAdded": 24
               },
               "greetingTranscript": "喂您好，我是一汽丰田的客户经理小李，邀请您参加金秋安心回厂免费安全检测活动，最近方便回店吗？",
               "toolCalls": [
@@ -4930,7 +4930,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 24
+                "mouseClicksAdded": 20
               },
               "greetingTranscript": "喂您好，我是一汽丰田的客户经理小李，邀请您参加金秋安心回厂免费安全检测活动，最近方便回店吗？",
               "toolCalls": [
@@ -5076,7 +5076,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 20
+                "mouseClicksAdded": 18
               },
               "greetingTranscript": "喂您好，我是一汽丰田的客户经理小李，邀请您参加金秋安心回厂免费安全检测活动，最近方便回店吗？",
               "toolCalls": [
@@ -5420,7 +5420,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 20
+                "mouseClicksAdded": 16
               },
               "greetingTranscript": "喂您好，我是一汽丰田客户经理小李，邀请您的荣放参加金秋安心回厂免费安全专项检测，最近方便回店吗？",
               "toolCalls": [
@@ -5528,7 +5528,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 20
+                "mouseClicksAdded": 22
               },
               "greetingTranscript": "喂您好，我是一汽丰田客户经理小李，邀请您的荣放参加金秋安心回厂免费安全专项检测，最近方便回店吗？",
               "toolCalls": [
@@ -5889,7 +5889,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 13
+                "mouseClicksAdded": 14
               },
               "greetingTranscript": "",
               "toolCalls": [
@@ -5998,7 +5998,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 9
+                "mouseClicksAdded": 10
               },
               "greetingTranscript": "",
               "toolCalls": [
@@ -6098,7 +6098,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 8
+                "mouseClicksAdded": 10
               },
               "greetingTranscript": "",
               "toolCalls": [
@@ -6440,7 +6440,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 22
+                "mouseClicksAdded": 23
               },
               "greetingTranscript": "您好，我是一汽丰田上海永达浦东店的客户经理小林，已为您登记11月15日下午免费检测，方便加您微信发延保活动资料吗？",
               "toolCalls": [
@@ -6589,7 +6589,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 26
+                "mouseClicksAdded": 21
               },
               "greetingTranscript": "您好，我是一汽丰田上海永达浦东店的客户经理小林，已为您登记11月15日下午免费检测，方便加您微信发延保活动资料吗？",
               "toolCalls": [
@@ -6738,7 +6738,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 26
+                "mouseClicksAdded": 20
               },
               "greetingTranscript": "您好，我是一汽丰田上海永达浦东店的客户经理小林，已为您登记11月15日下午免费检测，方便加您微信发延保活动资料吗？",
               "toolCalls": [
@@ -6984,7 +6984,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 5
+                "mouseClicksAdded": 4
               },
               "greetingTranscript": "",
               "toolCalls": [],
@@ -7051,7 +7051,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 6
+                "mouseClicksAdded": 3
               },
               "greetingTranscript": "",
               "toolCalls": [],
@@ -7118,7 +7118,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 4
+                "mouseClicksAdded": 5
               },
               "greetingTranscript": "",
               "toolCalls": [],
@@ -7515,7 +7515,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 16
+                "mouseClicksAdded": 18
               },
               "greetingTranscript": "您好，我是宝马静安店销售小李，请问关于宝马X5您还有什么想了解的吗？",
               "toolCalls": [],
@@ -7605,7 +7605,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 26
+                "mouseClicksAdded": 21
               },
               "greetingTranscript": "您好，我是宝马静安店销售小李，请问关于宝马X5您还有什么想了解的吗？",
               "toolCalls": [],
@@ -7881,7 +7881,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 13
+                "mouseClicksAdded": 18
               },
               "greetingTranscript": "喂您好，我是总部客服，看到您最近有了解过我们公司的家政服务嘛，想跟您同步一下，您那边阿姨现在是找到了还是还在看呢？",
               "toolCalls": [
@@ -8001,7 +8001,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 28
+                "mouseClicksAdded": 26
               },
               "greetingTranscript": "喂您好，我是总部客服，看到您最近有了解过我们公司的家政服务嘛，想跟您同步一下，您那边阿姨现在是找到了还是还在看呢？",
               "toolCalls": [
@@ -8157,7 +8157,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 23
+                "mouseClicksAdded": 19
               },
               "greetingTranscript": "喂您好，我是总部客服，看到您最近有了解过我们公司的家政服务嘛，想跟您同步一下，您那边阿姨现在是找到了还是还在看呢？",
               "toolCalls": [
@@ -8399,7 +8399,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 22
+                "mouseClicksAdded": 24
               },
               "greetingTranscript": "您好，欢迎致电，请问有什么可以帮您？",
               "toolCalls": [
@@ -8536,7 +8536,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 23
+                "mouseClicksAdded": 22
               },
               "greetingTranscript": "您好，欢迎致电，请问有什么可以帮您？",
               "toolCalls": [
@@ -8673,7 +8673,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 26
+                "mouseClicksAdded": 20
               },
               "greetingTranscript": "您好，欢迎致电，请问有什么可以帮您？",
               "toolCalls": [
@@ -8933,7 +8933,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 33
+                "mouseClicksAdded": 31
               },
               "greetingTranscript": "您好，欢迎致电，请问有什么可以帮您？",
               "toolCalls": [
@@ -9094,7 +9094,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 28
+                "mouseClicksAdded": 29
               },
               "greetingTranscript": "您好，欢迎致电，请问有什么可以帮您？",
               "toolCalls": [
@@ -9249,7 +9249,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 34
+                "mouseClicksAdded": 28
               },
               "greetingTranscript": "您好，欢迎致电，请问有什么可以帮您？",
               "toolCalls": [
@@ -9589,7 +9589,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 17
+                "mouseClicksAdded": 19
               },
               "greetingTranscript": "您好，欢迎致电物业综合服务中心，请问有什么我能帮您的吗？",
               "toolCalls": [
@@ -9733,7 +9733,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 14
+                "mouseClicksAdded": 15
               },
               "greetingTranscript": "您好，欢迎致电物业综合服务中心，请问有什么我能帮您的吗？",
               "toolCalls": [
@@ -9868,7 +9868,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 21
+                "mouseClicksAdded": 15
               },
               "greetingTranscript": "您好，欢迎致电物业综合服务中心，请问有什么我能帮您的吗？",
               "toolCalls": [
@@ -10130,7 +10130,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 29
+                "mouseClicksAdded": 25
               },
               "greetingTranscript": "您好，欢迎致电智能门锁客服中心，请问有什么可以帮您？",
               "toolCalls": [
@@ -10286,7 +10286,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 26
+                "mouseClicksAdded": 27
               },
               "greetingTranscript": "您好，欢迎致电智能门锁客服中心，请问有什么可以帮您？",
               "toolCalls": [
@@ -10451,7 +10451,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 36
+                "mouseClicksAdded": 34
               },
               "greetingTranscript": "您好，欢迎致电智能门锁客服中心，请问有什么可以帮您？",
               "toolCalls": [
@@ -10818,7 +10818,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 25
+                "mouseClicksAdded": 26
               },
               "greetingTranscript": "您好，欢迎致电智能门锁客服中心，请问您本次来电是咨询功能还是需要进行故障报修呢？",
               "toolCalls": [
@@ -10996,7 +10996,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 29
+                "mouseClicksAdded": 27
               },
               "greetingTranscript": "您好，欢迎致电智能门锁客服中心，请问您本次来电是咨询功能还是需要进行故障报修呢？",
               "toolCalls": [
@@ -11167,7 +11167,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 19
+                "mouseClicksAdded": 20
               },
               "greetingTranscript": "您好，欢迎致电智能门锁客服中心，请问您本次来电是咨询功能还是需要进行故障报修呢？",
               "toolCalls": [
@@ -11424,7 +11424,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 36
+                "mouseClicksAdded": 35
               },
               "greetingTranscript": "您好，这里是物业服务的客服专员，想为咱们最近的物业服务做个简单的五分制满意度调研，耽误您几分钟时间可以吗？",
               "toolCalls": [
@@ -11704,7 +11704,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 32
+                "mouseClicksAdded": 34
               },
               "greetingTranscript": "您好，这里是物业服务的客服专员，想为咱们最近的物业服务做个简单的五分制满意度调研，耽误您几分钟时间可以吗？",
               "toolCalls": [
@@ -12007,7 +12007,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 34
+                "mouseClicksAdded": 29
               },
               "greetingTranscript": "您好，这里是物业服务的客服专员，想为咱们最近的物业服务做个简单的五分制满意度调研，耽误您几分钟时间可以吗？",
               "toolCalls": [
@@ -12943,7 +12943,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 30
+                "mouseClicksAdded": 25
               },
               "greetingTranscript": "喂您好，我是总部客服，看到您最近有了解过我们公司的家政服务嘛，想跟您同步一下，您那边阿姨现在是找到了还是还在看呢？",
               "toolCalls": [
@@ -13099,7 +13099,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 30
+                "mouseClicksAdded": 24
               },
               "greetingTranscript": "喂您好，我是总部客服，看到您最近有了解过我们公司的家政服务嘛，想跟您同步一下，您那边阿姨现在是找到了还是还在看呢？",
               "toolCalls": [
@@ -13486,7 +13486,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 18
+                "mouseClicksAdded": 17
               },
               "greetingTranscript": "您好，我是丰田门店的客服小张，看到您爱车半年的首保时间快到了，首保本身是免费的，想问一下您近期有没有时间回店做一下？",
               "toolCalls": [
@@ -13624,7 +13624,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 18
+                "mouseClicksAdded": 13
               },
               "greetingTranscript": "您好，我是丰田门店的客服小张，看到您爱车半年的首保时间快到了，首保本身是免费的，想问一下您近期有没有时间回店做一下？",
               "toolCalls": [
@@ -13764,7 +13764,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 16
+                "mouseClicksAdded": 15
               },
               "greetingTranscript": "您好，我是丰田门店的客服小张，看到您爱车半年的首保时间快到了，首保本身是免费的，想问一下您近期有没有时间回店做一下？",
               "toolCalls": [
@@ -14183,7 +14183,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 40
+                "mouseClicksAdded": 32
               },
               "greetingTranscript": "您好，我是宝马静安店销售小李，看到您在网上关注过530这款车是吗？",
               "toolCalls": [
@@ -14397,7 +14397,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 37
+                "mouseClicksAdded": 35
               },
               "greetingTranscript": "您好，我是宝马静安店销售小李，看到您在网上关注过530这款车是吗？",
               "toolCalls": [
@@ -14640,7 +14640,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 34
+                "mouseClicksAdded": 33
               },
               "greetingTranscript": "您好，我是宝马静安店销售小李，看到您在网上关注过530这款车是吗？",
               "toolCalls": [
@@ -15114,7 +15114,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 26
+                "mouseClicksAdded": 28
               },
               "greetingTranscript": "您好，我是宝马静安店的销售小李，看到您之前在网上关注过530这款车，后来有到我们店里来看过吗？",
               "toolCalls": [
@@ -15279,7 +15279,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 24
+                "mouseClicksAdded": 31
               },
               "greetingTranscript": "您好，我是宝马静安店的销售小李，看到您之前在网上关注过530这款车，后来有到我们店里来看过吗？",
               "toolCalls": [
@@ -15496,7 +15496,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 26
+                "mouseClicksAdded": 25
               },
               "greetingTranscript": "您好，我是宝马静安店的销售小李，看到您之前在网上关注过530这款车，后来有到我们店里来看过吗？",
               "toolCalls": [
@@ -15941,7 +15941,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 13
+                "mouseClicksAdded": 16
               },
               "greetingTranscript": "您好，我是一汽丰田的客户经理小李，咱们金秋安心回厂活动您的陆放可以免费做两项安全检测，还能了解特惠延保，最近方便回店吗？",
               "toolCalls": [
@@ -16074,7 +16074,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 20
+                "mouseClicksAdded": 19
               },
               "greetingTranscript": "您好，我是一汽丰田的客户经理小李，咱们金秋安心回厂活动您的陆放可以免费做两项安全检测，还能了解特惠延保，最近方便回店吗？",
               "toolCalls": [
@@ -16188,7 +16188,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 20
+                "mouseClicksAdded": 18
               },
               "greetingTranscript": "您好，我是一汽丰田的客户经理小李，咱们金秋安心回厂活动您的陆放可以免费做两项安全检测，还能了解特惠延保，最近方便回店吗？",
               "toolCalls": [
@@ -16558,7 +16558,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 14
+                "mouseClicksAdded": 17
               },
               "greetingTranscript": "喂您好，我是一汽丰田客户经理小李，邀请您的荣放参加金秋安心回厂免费安全专项检测，最近方便回店吗？",
               "toolCalls": [],
@@ -16648,7 +16648,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 15
+                "mouseClicksAdded": 13
               },
               "greetingTranscript": "喂您好，我是一汽丰田客户经理小李，邀请您的荣放参加金秋安心回厂免费安全专项检测，最近方便回店吗？",
               "toolCalls": [
@@ -17190,7 +17190,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 32
+                "mouseClicksAdded": 35
               },
               "greetingTranscript": "您好，我是一汽丰田上海永达浦东店的客户经理小林，咱们厂家最近有个金秋安心回厂活动，您的爱车可以免费享受价值168元的换季安全检测以及价值188元的轮胎专项检测，还能享受特惠延保，您看最近有空回店看看吗？",
               "toolCalls": [
@@ -17363,7 +17363,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 39
+                "mouseClicksAdded": 40
               },
               "greetingTranscript": "您好，我是一汽丰田上海永达浦东店的客户经理小林，咱们厂家最近有个金秋安心回厂活动，您的爱车可以免费享受价值168元的换季安全检测以及价值188元的轮胎专项检测，还能享受特惠延保，您看最近有空回店看看吗？",
               "toolCalls": [
@@ -17541,7 +17541,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 33
+                "mouseClicksAdded": 31
               },
               "greetingTranscript": "您好，我是一汽丰田上海永达浦东店的客户经理小林，咱们厂家最近有个金秋安心回厂活动，您的爱车可以免费享受价值168元的换季安全检测以及价值188元的轮胎专项检测，还能享受特惠延保，您看最近有空回店看看吗？",
               "toolCalls": [],
@@ -17865,7 +17865,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 27
+                "mouseClicksAdded": 28
               },
               "greetingTranscript": "您好，欢迎致电，请问有什么可以帮您？",
               "toolCalls": [
@@ -18028,7 +18028,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 21
+                "mouseClicksAdded": 23
               },
               "greetingTranscript": "您好，欢迎致电，请问有什么可以帮您？",
               "toolCalls": [
@@ -18174,7 +18174,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 22
+                "mouseClicksAdded": 19
               },
               "greetingTranscript": "您好，欢迎致电，请问有什么可以帮您？",
               "toolCalls": [
@@ -18513,7 +18513,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 35
+                "mouseClicksAdded": 36
               },
               "greetingTranscript": "您好，欢迎致电，请问有什么可以帮您？",
               "toolCalls": [
@@ -18736,7 +18736,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 39
+                "mouseClicksAdded": 37
               },
               "greetingTranscript": "您好，欢迎致电，请问有什么可以帮您？",
               "toolCalls": [
@@ -18938,7 +18938,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 38
+                "mouseClicksAdded": 43
               },
               "greetingTranscript": "您好，欢迎致电，请问有什么可以帮您？",
               "toolCalls": [
@@ -19371,7 +19371,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 15
+                "mouseClicksAdded": 13
               },
               "greetingTranscript": "您好，欢迎致电物业综合服务中心，请问有什么我能帮您的吗？",
               "toolCalls": [
@@ -19677,7 +19677,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 22
+                "mouseClicksAdded": 18
               },
               "greetingTranscript": "您好，欢迎致电物业综合服务中心，请问有什么我能帮您的吗？",
               "toolCalls": [
@@ -20031,7 +20031,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 30
+                "mouseClicksAdded": 33
               },
               "greetingTranscript": "您好，欢迎致电智能门锁客服中心，请问有什么可以帮您？",
               "toolCalls": [
@@ -20243,7 +20243,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 29
+                "mouseClicksAdded": 27
               },
               "greetingTranscript": "您好，欢迎致电智能门锁客服中心，请问有什么可以帮您？",
               "toolCalls": [
@@ -20444,7 +20444,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 30
+                "mouseClicksAdded": 25
               },
               "greetingTranscript": "您好，欢迎致电智能门锁客服中心，请问有什么可以帮您？",
               "toolCalls": [
@@ -20883,7 +20883,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 33
+                "mouseClicksAdded": 30
               },
               "greetingTranscript": "您好，欢迎致电智能门锁客服中心，请问您本次来电是咨询功能还是需要进行故障报修呢？",
               "toolCalls": [
@@ -21060,7 +21060,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 38
+                "mouseClicksAdded": 33
               },
               "greetingTranscript": "您好，欢迎致电智能门锁客服中心，请问您本次来电是咨询功能还是需要进行故障报修呢？",
               "toolCalls": [
@@ -21241,7 +21241,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 30
+                "mouseClicksAdded": 28
               },
               "greetingTranscript": "您好，欢迎致电智能门锁客服中心，请问您本次来电是咨询功能还是需要进行故障报修呢？",
               "toolCalls": [
@@ -21612,7 +21612,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 36
+                "mouseClicksAdded": 37
               },
               "greetingTranscript": "您好，这里是物业服务的客服专员，想为咱们最近的物业服务做个简单的五分制满意度调研，耽误您几分钟时间可以吗？",
               "toolCalls": [
@@ -21904,7 +21904,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 35
+                "mouseClicksAdded": 38
               },
               "greetingTranscript": "您好，这里是物业服务的客服专员，想为咱们最近的物业服务做个简单的五分制满意度调研，耽误您几分钟时间可以吗？",
               "toolCalls": [
@@ -22111,7 +22111,7 @@
               "postProcess": {
                 "sampleRateHz": 16000,
                 "snrDb": 38,
-                "mouseClicksAdded": 37
+                "mouseClicksAdded": 33
               },
               "greetingTranscript": "您好，这里是物业服务的客服专员，想为咱们最近的物业服务做个简单的五分制满意度调研，耽误您几分钟时间可以吗？",
               "toolCalls": [

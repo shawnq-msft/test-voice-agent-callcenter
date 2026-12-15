@@ -481,6 +481,8 @@ export async function runSingleCaseRepeat(
   });
 
   const turns: TurnMeasurement[] = [];
+  let conversationStartMs = 0;
+  let conversationEndMs = 0;
 
   try {
     await session.connect();
@@ -546,6 +548,7 @@ export async function runSingleCaseRepeat(
     if (infraError) throw new Error(infraError);
 
     // 1. Trigger deterministic proactive greeting matching the outbound call opening
+    conversationStartMs = nowMs();
     currentPhase = "greeting";
     keepSendingSilence = true;
     await session.sendEvent({
@@ -694,9 +697,11 @@ export async function runSingleCaseRepeat(
       turns.push(turnRecord);
       activeTurn = null;
     }
+    conversationEndMs = nowMs();
   } catch (err) {
     infraError = infraError ?? sanitizeError(err);
     logEvent("runner", "fatal_error", { message: infraError });
+    conversationEndMs = nowMs();
   } finally {
     currentPhase = "done";
     keepSendingSilence = false;
@@ -721,6 +726,10 @@ export async function runSingleCaseRepeat(
   }
 
   const totalDurationMs = nowMs();
+  const conversationDurationMs = Math.max(
+    1,
+    conversationStartMs > 0 ? conversationEndMs - conversationStartMs : totalDurationMs,
+  );
   const playedAgentSegments = playbackQueue.finalizePlayedSegments();
   let savedWavPath: string | null = null;
   let savedPostWavPath: string | null = null;
@@ -748,7 +757,7 @@ export async function runSingleCaseRepeat(
     infraError,
     options.runnerMode === "human-recording" ? "human-recording" : "scripted-tts",
   );
-  const agentCost = calculateCost(usage, options.model, totalDurationMs);
+  const agentCost = calculateCost(usage, options.model, conversationDurationMs);
 
   const result: CaseRepeatResult = {
     runId: options.runId,
@@ -759,7 +768,7 @@ export async function runSingleCaseRepeat(
     startedAtIso: startedAt.toISOString(),
     completedAtIso: new Date().toISOString(),
     durationMs: totalDurationMs,
-    conversationDurationMs: totalDurationMs,
+    conversationDurationMs,
     sessionId,
     config: configSnapshot,
     status: evaluation.status,

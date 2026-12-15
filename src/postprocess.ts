@@ -14,15 +14,21 @@ export interface PostProcessOptions {
   targetSampleRateHz?: number;
   /** Deterministic seed string for reproducible noise and click placement. */
   seed?: string;
+  /** Trim long pre-call connection/auth silence before the first spoken word (default: true). */
+  trimLeadingSilence?: boolean;
+  /** Natural silence pad kept before the first active speech frame when trimming (default: 300 ms). */
+  leadingPadMs?: number;
 }
 
 export const DEFAULT_COMFORT_NOISE_SNR_DB = 38;
+export const DEFAULT_LEADING_PAD_MS = 300;
 
 export interface PostProcessMetadata {
   outputPath: string;
   sampleRateHz: number;
   channels: 1;
   durationSec: number;
+  trimmedLeadingSilenceMs: number;
   targetWhiteNoiseSnrDb: number;
   activeSpeechRms: number;
   whiteNoiseRms: number;
@@ -358,10 +364,45 @@ function loadMouseClicks(clickDir: string, targetRate: number): Float64Array[] {
   return clips;
 }
 
+export function trimLeadingSilenceFloat(
+  samples: Float64Array,
+  sampleRateHz: number,
+  leadingPadMs = DEFAULT_LEADING_PAD_MS,
+  frameThreshold = 250,
+): { samples: Float64Array; trimmedMs: number } {
+  const frameLen = Math.max(1, Math.floor(sampleRateHz * 0.02));
+  const frameCount = Math.floor(samples.length / frameLen);
+  let firstActiveSample = -1;
+  for (let f = 0; f < frameCount; f++) {
+    const base = f * frameLen;
+    let e = 0;
+    for (let j = 0; j < frameLen; j++) {
+      const v = samples[base + j]!;
+      e += v * v;
+    }
+    if (Math.sqrt(e / frameLen) >= frameThreshold) {
+      firstActiveSample = base;
+      break;
+    }
+  }
+  if (firstActiveSample <= 0) {
+    return { samples, trimmedMs: 0 };
+  }
+  const padSamples = Math.max(0, Math.floor((leadingPadMs / 1000) * sampleRateHz));
+  const trimStart = Math.max(0, firstActiveSample - padSamples);
+  if (trimStart <= 0) {
+    return { samples, trimmedMs: 0 };
+  }
+  return {
+    samples: samples.subarray(trimStart),
+    trimmedMs: Math.round((trimStart / sampleRateHz) * 1000),
+  };
+}
+
 /**
  * Full audio post-processing pipeline:
  * 1) Stereo remix into single channel (mono)
- * 2) Anti-aliased downsample to 16 kHz
+ * 2) Anti-aliased downsample to 16 kHz & trim pre-call connect/auth silence (keep 300ms pad)
  * 3) Add telephony-band (280-3400 Hz) pink comfort noise with subtle non-periodic CNG drift
  *    calibrated to target SNR (default 38 dB) vs active speech
  * 4) Overlay sparse telephony-shaped real mouse-click impulses from the noise set
@@ -375,14 +416,19 @@ export function postprocessStereoToMono16k(
   const targetRate = options.targetSampleRateHz ?? 16_000;
   const targetSnrDb = options.whiteNoiseSnrDb ?? DEFAULT_COMFORT_NOISE_SNR_DB;
   const clickDir = options.mouseClickDir ?? resolve(process.cwd(), "fixtures/noise/mouse_click");
+  const shouldTrim = options.trimLeadingSilence ?? true;
+  const leadingPadMs = options.leadingPadMs ?? DEFAULT_LEADING_PAD_MS;
   const rng = createPrng(options.seed ?? inputStereoWavPath);
 
   // 1. Read & remix stereo to single mono channel
   const { pcm, sampleRate, channels } = readPcm16FromWav(inputStereoWavPath);
   const monoSrc = remixStereoToMonoFloat(pcm, channels);
 
-  // 2. Downsample to 16 kHz mono with anti-aliasing
-  const speech16k = resampleMono(monoSrc, sampleRate, targetRate);
+  // 2. Downsample to 16 kHz mono with anti-aliasing & trim pre-call leading silence
+  const raw16k = resampleMono(monoSrc, sampleRate, targetRate);
+  const { samples: speech16k, trimmedMs: trimmedLeadingSilenceMs } = shouldTrim
+    ? trimLeadingSilenceFloat(raw16k, targetRate, leadingPadMs)
+    : { samples: raw16k, trimmedMs: 0 };
 
   // 3. Calibrate & add telephony-band (280-3400 Hz) pink comfort noise with non-periodic slow drift
   const activeSpeechRms = computeActiveSpeechRms(speech16k, targetRate);
@@ -444,6 +490,7 @@ export function postprocessStereoToMono16k(
     sampleRateHz: targetRate,
     channels: 1,
     durationSec: Math.round((outInt16.length / targetRate) * 100) / 100,
+    trimmedLeadingSilenceMs,
     targetWhiteNoiseSnrDb: targetSnrDb,
     activeSpeechRms: Math.round(activeSpeechRms * 10) / 10,
     whiteNoiseRms: Math.round(actualNoiseRms * 10) / 10,

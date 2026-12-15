@@ -251,6 +251,36 @@ describe("Audio post-processing (stereo->mono, 38dB telephony-band pink CNG, mou
       if (existsSync(postWav)) unlinkSync(postWav);
     }
   });
+
+  it("trims long pre-call leading silence down to ~300ms pad before first spoken audio", () => {
+    const stamp = `${process.pid}_${Date.now()}_trim`;
+    const stereoWav = join(tmpdir(), `test_stereo_${stamp}.wav`);
+    const postWav = join(tmpdir(), `test_post16k_${stamp}.wav`);
+    try {
+      const sr = 24_000;
+      const toneSamples = sr * 2;
+      const leftPcm = Buffer.alloc(toneSamples * 2);
+      for (let i = 0; i < toneSamples; i++) {
+        leftPcm.writeInt16LE(Math.round(8000 * Math.sin((2 * Math.PI * 440 * i) / sr)), i * 2);
+      }
+      // 6 seconds of leading silence before speech starts at 6000ms
+      writeStereoTimelineWav(stereoWav, [{ channel: "agent", startMs: 6000, pcm: leftPcm }], 8200);
+
+      const meta = postprocessStereoToMono16k(stereoWav, postWav, {
+        targetSampleRateHz: 16_000,
+        mouseClickDir: resolve(process.cwd(), "fixtures/noise/mouse_click"),
+        seed: "unit-test-trim-seed",
+      });
+
+      expect(meta.trimmedLeadingSilenceMs).toBeGreaterThanOrEqual(5500);
+      expect(meta.trimmedLeadingSilenceMs).toBeLessThanOrEqual(5900);
+      expect(meta.durationSec).toBeGreaterThan(2.3);
+      expect(meta.durationSec).toBeLessThan(2.8);
+    } finally {
+      if (existsSync(stereoWav)) unlinkSync(stereoWav);
+      if (existsSync(postWav)) unlinkSync(postWav);
+    }
+  });
 });
 
 describe("Live browser proxy security invariants (zero browser keys)", () => {
