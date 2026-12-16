@@ -340,17 +340,26 @@ async function handleLiveVoiceSession(ws: WebSocket, testCase: TestCaseSpec): Pr
     sendJson(ws, { type: "connecting", caseId: testCase.id });
     await session.connect();
 
+    const effectiveVoice = testCase.agentProfile.voiceName ?? DEFAULT_VOICE;
+    const effectiveTranscriptionLang = testCase.agentProfile.transcriptionLanguage ?? "zh-CN";
+    const effectiveFullInstructions =
+      testCase.agentProfile.globalSuffixOverride !== undefined
+        ? testCase.agentProfile.globalSuffixOverride
+          ? `${testCase.agentProfile.instructions}\n${testCase.agentProfile.globalSuffixOverride}`
+          : testCase.agentProfile.instructions
+        : fullInstructions;
+
     await sendRawSessionUpdate(session, {
       model: DEFAULT_MODEL,
       modalities: ["text", "audio"],
-      instructions: fullInstructions,
-      voice: { type: "azure-standard", name: DEFAULT_VOICE },
+      instructions: effectiveFullInstructions,
+      voice: { type: "azure-standard", name: effectiveVoice },
       input_audio_format: "pcm16",
       input_audio_sampling_rate: SAMPLE_RATE_HZ,
       output_audio_format: "pcm16",
       input_audio_echo_cancellation: { type: "server_echo_cancellation" },
       input_audio_noise_reduction: { type: "azure_deep_noise_suppression" },
-      input_audio_transcription: { model: "azure-speech-streaming", language: "zh-CN" },
+      input_audio_transcription: { model: "azure-speech-streaming", language: effectiveTranscriptionLang },
       turn_detection: {
         type: "azure_semantic_vad",
         threshold: 0.3,
@@ -360,7 +369,7 @@ async function handleLiveVoiceSession(ws: WebSocket, testCase: TestCaseSpec): Pr
         create_response: true,
         interrupt_response: true,
         end_of_utterance_detection: {
-          model: "microsoft-decision-1",
+          model: "microsoft-decision-1.1",
           threshold_level: "default",
           timeout_ms: 1000,
         },

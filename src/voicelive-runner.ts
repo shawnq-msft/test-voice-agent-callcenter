@@ -31,6 +31,7 @@ export const PINNED_SAMPLE_COMMIT = "7c2c97702d4e9aa28ed229d5330d8a2f661ef896";
 export const SDK_PACKAGE = "@azure/ai-voicelive@1.0.0-beta.4";
 
 export type EouModelOption =
+  | "microsoft-decision-1.1"
   | "microsoft-decision-1"
   | "semantic_detection_v1_multilingual"
   | "semantic_detection_v1"
@@ -118,7 +119,15 @@ export async function runSingleCaseRepeat(
   const resultPath = join(caseRunDir, "result.json");
 
   const promptProfile = resolvePromptStyle(options.promptStyle);
-  const fullInstructions = `${testCase.agentProfile.instructions}\n${promptProfile.agentSuffix}`;
+  const effectiveSuffix =
+    testCase.agentProfile.globalSuffixOverride !== undefined
+      ? testCase.agentProfile.globalSuffixOverride
+      : promptProfile.agentSuffix;
+  const fullInstructions = effectiveSuffix
+    ? `${testCase.agentProfile.instructions}\n${effectiveSuffix}`
+    : testCase.agentProfile.instructions;
+  const effectiveVoiceName = testCase.agentProfile.voiceName ?? options.voiceName;
+  const effectiveTranscriptionLang = testCase.agentProfile.transcriptionLanguage ?? "zh-CN";
   const configSnapshot: RunConfigSnapshot = {
     runnerMode: options.runnerMode ?? "scripted-tts",
     pinnedSampleRepo: PINNED_SAMPLE_REPO,
@@ -131,7 +140,7 @@ export async function runSingleCaseRepeat(
     region: options.region,
     apiVersion: options.apiVersion,
     model: options.model,
-    voiceName: options.voiceName,
+    voiceName: effectiveVoiceName,
     vadType: options.vadType,
     eouModel: options.eouModel,
     silenceDurationInMs: options.silenceDurationInMs,
@@ -523,7 +532,7 @@ export async function runSingleCaseRepeat(
       instructions: fullInstructions,
       voice: {
         type: "azure-standard",
-        name: options.voiceName,
+        name: effectiveVoiceName,
       },
       input_audio_format: "pcm16",
       input_audio_sampling_rate: SAMPLE_RATE_HZ,
@@ -532,7 +541,7 @@ export async function runSingleCaseRepeat(
       input_audio_noise_reduction: { type: "azure_deep_noise_suppression" },
       input_audio_transcription: {
         model: "azure-speech-streaming",
-        language: "zh-CN",
+        language: effectiveTranscriptionLang,
       },
       turn_detection: rawTurnDetection,
       tools: getToolsForCase(testCase.agentProfile.tools),
@@ -547,15 +556,18 @@ export async function runSingleCaseRepeat(
 
     if (infraError) throw new Error(infraError);
 
-    // 1. Trigger deterministic proactive greeting matching the outbound call opening
+    // 1. Trigger deterministic proactive greeting matching the call opening
     conversationStartMs = nowMs();
     currentPhase = "greeting";
     keepSendingSilence = true;
+    const greetingInstr = testCase.acceptance.requireMultilingualSwitch
+      ? `Say the following opening greeting naturally and verbatim in its exact language and script without adding anything extra: ${testCase.agentProfile.proactiveGreeting}`
+      : `请直接自然地向客户念出以下外呼开场白（保持口语自然，不要额外加长）：${testCase.agentProfile.proactiveGreeting}`;
     await session.sendEvent({
       type: "response.create",
       response: {
         modalities: ["text", "audio"],
-        instructions: `请直接自然地向客户念出以下外呼开场白（保持口语自然，不要额外加长）：${testCase.agentProfile.proactiveGreeting}`,
+        instructions: greetingInstr,
       },
     });
     logEvent("client", "greeting.requested", { text: testCase.agentProfile.proactiveGreeting });

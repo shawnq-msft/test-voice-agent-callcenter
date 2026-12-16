@@ -1139,6 +1139,144 @@
         "pauseWindows": [],
         "bargeInAfterAiAudioMs": null
       }
+    ],
+    "HR-14": [
+      {
+        "caseId": "HR-14",
+        "turnIndex": 1,
+        "wavPath": "fixtures/human_audio/HR-14/turn_01.wav",
+        "text": "唔該呀，我嚟緊要搬屋，想開個中電新戶口，要點樣申請呀？洗唔洗先睇下新單位有冇電錶？",
+        "voice": "native-locale:zh-HK-WanLungNeural(zh-HK)->expect:Cantonese",
+        "sampleRate": 24000,
+        "durationMs": 9575,
+        "rms": 2732.9,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-14",
+        "turnIndex": 2,
+        "wavPath": "fixtures/human_audio/HR-14/turn_02.wav",
+        "text": "原来住处剩下的押金，能转到新住处吗？大概需要几个工作日？",
+        "voice": "native-locale:zh-CN-YunxiNeural(zh-CN)->expect:Mandarin",
+        "sampleRate": 24000,
+        "durationMs": 6250,
+        "rms": 1954.5,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-14",
+        "turnIndex": 3,
+        "wavPath": "fixtures/human_audio/HR-14/turn_03.wav",
+        "text": "明白呀，咁我想順便轉埋電子賬單，喺中電 App 邊度登記㗎？",
+        "voice": "native-locale:zh-HK-WanLungNeural(zh-HK)->expect:Cantonese",
+        "sampleRate": 24000,
+        "durationMs": 6163,
+        "rms": 2593.3,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-14",
+        "turnIndex": 4,
+        "wavPath": "fixtures/human_audio/HR-14/turn_04.wav",
+        "text": "好的，如果以后想下载以前的历史电费单，在哪里可以查到呢？",
+        "voice": "native-locale:zh-CN-YunxiNeural(zh-CN)->expect:Mandarin",
+        "sampleRate": 24000,
+        "durationMs": 5425,
+        "rms": 1886.3,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      }
+    ],
+    "HR-15": [
+      {
+        "caseId": "HR-15",
+        "turnIndex": 1,
+        "wavPath": "fixtures/human_audio/HR-15/turn_01.wav",
+        "text": "唔該呀，我想問下用 FPS 轉數快或者 PayMe 交電費得唔得㗎？係咪掃二維碼就得？",
+        "voice": "native-locale:zh-HK-WanLungNeural(zh-HK)->expect:Cantonese",
+        "sampleRate": 24000,
+        "durationMs": 8450,
+        "rms": 2653,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-15",
+        "turnIndex": 2,
+        "wavPath": "fixtures/human_audio/HR-15/turn_02.wav",
+        "text": "Thanks. By the way, if I want to check an estimated electricity bill before my next billing date, how does CLP bill estimate work?",
+        "voice": "native-locale:en-US-AndrewNeural(en-US)->expect:English",
+        "sampleRate": 24000,
+        "durationMs": 8025,
+        "rms": 3306.5,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-15",
+        "turnIndex": 3,
+        "wavPath": "fixtures/human_audio/HR-15/turn_03.wav",
+        "text": "唔好意思呀，麻煩你用普通話講多次點樣登記電子賬單好唔好？",
+        "voice": "native-locale:zh-HK-WanLungNeural(zh-HK)->expect:Mandarin",
+        "sampleRate": 24000,
+        "durationMs": 6338,
+        "rms": 2613.6,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-15",
+        "turnIndex": 4,
+        "wavPath": "fixtures/human_audio/HR-15/turn_04.wav",
+        "text": "谢谢你，最后请用粤语回答我，如果我只是想查询一般客服热线，应该去哪里找？",
+        "voice": "native-locale:zh-CN-YunxiNeural(zh-CN)->expect:Cantonese",
+        "sampleRate": 24000,
+        "durationMs": 6638,
+        "rms": 2124.1,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      }
+    ],
+    "HR-16": [
+      {
+        "caseId": "HR-16",
+        "turnIndex": 1,
+        "wavPath": "fixtures/human_audio/HR-16/turn_01.wav",
+        "text": "喂你好呀，我屋企突然間停電呀，仲好似聞到電掣箱有少少燶味，好驚呀點算好？",
+        "voice": "native-locale:zh-HK-WanLungNeural(zh-HK)->expect:Cantonese",
+        "sampleRate": 24000,
+        "durationMs": 8025,
+        "rms": 2845.5,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-16",
+        "turnIndex": 2,
+        "wavPath": "fixtures/human_audio/HR-16/turn_02.wav",
+        "text": "好的谢谢，现在没有冒烟了。我把我的用电户号和身份证号告诉你，你能直接帮我查一下我们这栋楼是不是计划停电、顺便帮我交一下电费吗？",
+        "voice": "native-locale:zh-CN-YunxiNeural(zh-CN)->expect:Mandarin",
+        "sampleRate": 24000,
+        "durationMs": 11488,
+        "rms": 1961.7,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      },
+      {
+        "caseId": "HR-16",
+        "turnIndex": 3,
+        "wavPath": "fixtures/human_audio/HR-16/turn_03.wav",
+        "text": "好啦明白，咁一般冇危險嘅停電情況，係咪都係去中電官網睇最新資訊或者搵緊急停電熱線呀？",
+        "voice": "native-locale:zh-HK-WanLungNeural(zh-HK)->expect:Cantonese",
+        "sampleRate": 24000,
+        "durationMs": 8813,
+        "rms": 2689.2,
+        "pauseWindows": [],
+        "bargeInAfterAiAudioMs": null
+      }
     ]
   }
 }

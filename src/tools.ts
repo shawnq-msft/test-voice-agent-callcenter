@@ -543,6 +543,115 @@ const TOOL_CATALOG: Record<string, LocalToolSpec> = {
       feedback: String(args.feedback ?? ""),
     }),
   },
+
+  lookup_clp: {
+    definition: {
+      type: "function",
+      name: "lookup_clp",
+      description:
+        "Look up official CLP Hong Kong public customer service information localized in the caller's exact spoken language for this turn (Cantonese, Mandarin, or English).",
+      parameters: {
+        type: "object",
+        properties: {
+          topic: {
+            type: "string",
+            enum: ["moving", "payment", "ebill", "bills", "bill_estimate", "outage", "support"],
+            description:
+              "CLP service topic: payment (FPS 轉數快 / PayMe / QR code), bills (historical downloads), ebill (electronic bill enrollment), bill_estimate (estimates), moving (new account / move-in / move-out / deposit transfer), outage (power failures & emergencies), support (general enquiries & hotlines).",
+          },
+          spoken_language: {
+            type: "string",
+            enum: ["Cantonese", "Mandarin", "English"],
+            description: "Exact reply language decided for the caller's latest turn.",
+          },
+          query: {
+            type: "string",
+            description: "Short summary of the caller's question (optional).",
+          },
+        },
+        required: ["topic", "spoken_language"],
+      },
+    },
+    mockBehaviorSummary:
+      "按 `spoken_language`（`Cantonese` 繁體香港口語 / `Mandarin` 簡體內地用語 / `English` 英文）返回中電公開知識庫，涵蓋開新戶口與搬屋轉按金（`moving`）、轉數快 FPS/PayMe 二維碼繳費（`payment`）、電子賬單（`ebill`）、歷史電費單下載（`bills`）、賬單估算（`bill_estimate`）、停電應急與私隱邊界（`outage`）及一般熱線查詢（`support`）。",
+    execute: (args) => {
+      const rawLang = String(args.spoken_language ?? "Cantonese").trim();
+      const lang: "Cantonese" | "Mandarin" | "English" = /english|en/i.test(rawLang)
+        ? "English"
+        : /mandarin|putonghua|zh-cn|普通话|國語|中文/i.test(rawLang)
+          ? "Mandarin"
+          : "Cantonese";
+      const topic = String(args.topic ?? "support").toLowerCase().trim();
+
+      const kb: Record<string, Record<"Cantonese" | "Mandarin" | "English", string>> = {
+        moving: {
+          Cantonese:
+            "想開新戶口或者搬屋轉名都可以㗎，先確認新單位係咪已經有電錶，大多數現有單位通常都有㗎。舊單位剩返嘅按金亦可以喺申請終止舊戶口同開新戶口嗰陣一齊安排轉去新單位，一般需要大約五至七個工作天處理，詳情可以喺中電官網搬屋服務頁或者手機 App 辦理呀。",
+          Mandarin:
+            "办理新开户或搬家过户都可以，需先确认新住处是否已有电表，大多数现有单位通常已安装电表。原来住处剩下的押金可以在办理旧户终止和新住处开户时一并申请转到新住处，一般需要约五至七个工作日处理，可通过中电官网搬家服务页面或手机应用提交申请。",
+          English:
+            "You can apply for a new electricity account or move-in online via the CLP website or CLP App after confirming whether the new premises already have an electricity meter. Any remaining deposit from your previous address can be transferred to the new premises when closing the old account and opening the new one, typically taking about five to seven working days.",
+        },
+        payment: {
+          Cantonese:
+            "用轉數快 FPS 或者 PayMe 交電費都得㗎，你只要喺電費單或者中電手機 App 掃描轉數快二維碼就可以即時付款啦，一般唔需要額外手續費。為咗保障私隱，呢度唔會代收付款或者索取你嘅戶口資料呀。",
+          Mandarin:
+            "支持使用转数快 FPS 或 PayMe 缴纳电费，您只需在电费单或中电手机应用中扫描转数快二维码即可付款，一般不收取额外手续费。为保护隐私，本演示热线无法代收款项或收集您的用电户号。",
+          English:
+            "You can pay your CLP electricity bill with FPS or PayMe by scanning the FPS QR code shown on your bill or in the CLP App, with no extra handling fee in general. For privacy and security, this information line cannot take payments or collect account numbers.",
+        },
+        ebill: {
+          Cantonese:
+            "登記電子賬單好簡單㗎，你打開中電手機 App 登入之後，喺賬單設定或者電子賬單專頁就可以申請轉用電子賬單啦，登記成功之後會收到確認電郵，亦唔會再寄紙本賬單㗎。",
+          Mandarin:
+            "申请电子电费单很方便，您登录中电手机应用后，在账单设置或电子电费单页面即可登记开通。登记完成后会收到确认邮件，后续不再寄送纸质电费单。",
+          English:
+            "To enroll in CLP eBill, sign in to the CLP App or CLP website and turn on eBill under bill settings. You will receive a confirmation email once enrolled and paper bills will stop automatically.",
+        },
+        bills: {
+          Cantonese:
+            "想睇返或者下載以前嘅電費單都好方便㗎，只要登入中電官網或者中電手機 App 嘅賬單紀錄頁，就可以查閱同下載最近嘅歷史電子賬單啦，一般可查返過去二十四個月嘅紀錄呀。",
+          Mandarin:
+            "您可以在中电官网或中电手机应用的账单记录页面查看并下载历史电费单，一般可查询过去二十四个月的账单记录；如需补发纸质电费单也可在官方网页查询相关安排。",
+          English:
+            "You can view and download your historical electricity bills after signing in to the CLP website or CLP App under bill history, typically covering up to the past twenty-four months.",
+        },
+        bill_estimate: {
+          Cantonese:
+            "喺下次截數前想估算電費都可以㗎，你可以登入中電手機 App 或者官網嘅賬單估算功能，根據智能電錶最新用電量同現行電價去估算本期大約電費，不過實際金額仍然要以正式電費單為準呀。",
+          Mandarin:
+            "在下次出账前，您可以通过中电手机应用或官网的电费估算功能，结合智能电表近期用电量与现行电价查看预计电费，实际应缴金额仍以正式电费单为准。",
+          English:
+            "Before your next billing date, you can check a bill estimate in the CLP App or online portal based on recent smart-meter usage and current tariff rates, though the final amount is always governed by the official electricity bill.",
+        },
+        outage: {
+          Cantonese:
+            "如果聞到燶味、見到火花或者冒煙，安全最緊要呀，請即刻遠離電掣箱同聯絡本地緊急救援服務！呢度冇辦法查到即時停電狀態，亦唔會收集個人資料；如果確定現場安全，可以去中電官網停電資訊頁睇最新消息，或者喺官網搵中電二十四小時緊急停電熱線查詢呀。",
+          Mandarin:
+            "如果现场闻到焦味、看到火花或冒烟，请优先确保人身安全并立即联系当地紧急救援服务。本演示热线无法访问您的个人账户、代收电费或查询实时停电状态，请勿提供用电户号或身份证号；确认安全后请前往中电官网停电信息页面查看最新公告或通过官网查找中电二十四小时紧急停电热线。",
+          English:
+            "If you smell burning, see sparks, or notice smoke, prioritize immediate safety, stay away from the electrical panel, and contact local emergency services right away. This demo line cannot check live outage status, access personal accounts, or take payments; once safe, check the official CLP website outage page or find the CLP twenty-four-hour emergency hotline there.",
+        },
+        support: {
+          Cantonese:
+            "一般查詢或者搵客服熱線，可以去中電官網嘅聯絡我們頁面搵到中電客戶服務熱線同最新辦公時間呀，呢度唔會直接報電話號碼或者處理個人賬戶修改㗎。",
+          Mandarin:
+            "如需一般咨询或查找人工热线，请前往中电官网的联系我们页面获取中电客户服务热线与服务时间；本演示热线不直接播报电话数字，也不收集或查询个人账户信息。",
+          English:
+            "For general enquiries, please visit the Contact Us page on the official CLP website to find the CLP Customer Service Hotline and service hours; this demo line does not read out phone digits or access personal accounts.",
+        },
+      };
+
+      const selected = kb[topic] ?? kb.support!;
+      return {
+        reply_in: lang,
+        topic: kb[topic] ? topic : "support",
+        facts: selected[lang],
+        guardrails:
+          "Do not speak URLs, phone digits, or tool names. Never ask for account numbers or HKID. Keep reply to at most two short sentences in reply_in.",
+      };
+    },
+  },
 };
 
 export function getToolsForCase(toolNames: string[]): FunctionTool[] {

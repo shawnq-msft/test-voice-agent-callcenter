@@ -9,7 +9,7 @@
 - **业务坐席（Agent）**：`gpt-realtime-2.1` + `zh-CN-Xiaoke:DragonHDFlashLatestNeural`，VAD：`azure_semantic_vad`（`silenceDurationInMs=500`）
 - **合并音频后处理**：原始 24 kHz 双声道（左声道 Agent，右声道 Customer/Human）混音为 **16 kHz 单声道 PCM16**，叠加 **38 dB SNR 电话带通粉红舒适底噪**（`280–3400 Hz` + ±1.2 dB 非周期慢飘移）及 **电话空间塑形 ESC-50 随机鼠标点击声**，全部检入仓库 `audio/human-recording`。
 - **官方代码基线**：`microsoft-foundry/voicelive-samples` @ `7c2c97702d4e9aa28ed229d5330d8a2f661ef896`，SDK `@azure/ai-voicelive@1.0.0-beta.4`
-- **实测规模**：13 个用例（13 实证）× 3 次重复 = **39 通正式实测**。
+- **实测规模**：16 个用例（15 实证 + 1 衍生边界）× 3 次重复 = **48 通正式实测**。
 
 ### 费用与延迟口径声明
 - **Agent 费用口径**：按 6 类精细 Token × [Azure Speech Voice Live 官方公开目录价（East US 2，Scenario 2：`gpt-realtime-2.1` + Azure Standard 音色）](https://azure.microsoft.com/en-us/pricing/details/speech/)精确核算：`textIn=$4.00, cachedTextIn=$0.40, nativeAudioIn=$32.00, cachedAudioIn=$0.40, textOut(Output 2)=$24.00, audioOut(Audio - Standard)=$31.00` / 1M tokens（若改用 OpenAI Native 输出音色则音频输出为 `$64.00/1M`）。
@@ -26,7 +26,7 @@
 - **外呼主动开场白触发**：会话就绪后首轮由 `response.create` 触发：
   > `请直接自然地向客户念出以下外呼开场白（保持口语自然，不要额外加长）：{proactiveGreeting}`
 
-### 2.2 Agent Mock Tools 清单（本套件共挂载 13 个确定性业务工具，`toolChoice: "auto"`）
+### 2.2 Agent Mock Tools 清单（本套件共挂载 14 个确定性业务工具，`toolChoice: "auto"`）
 
 | Tool 名称 | 用途说明 | 入参 Schema（`*` 为必填） | 本地 Mock 返回逻辑 |
 | --- | --- | --- | --- |
@@ -43,6 +43,7 @@
 | `lookup_smartlock_order` | 根据购买渠道（线上/线下）与来电号码查询智能门锁订单号与历史登记上门地址，用于报修前与客户核对。 | `purchaseChannel*` (string): 购买渠道，如 线上、京东、线下 | 返回线上历史订单 `JD-LOCK-20260918` 与原登记地址 `黑龙江省哈尔滨市东北区三单元1003`（供客服向客户核对并捕捉改址纠错）。 |
 | `create_smartlock_repair_order` | 提交智能门锁上门故障报修单，必须包含核对完整的楼栋、单元与门牌号地址。 | `faultDescription*` (string): 故障现象描述，如 充满电隔天掉电至10%、内屏显示异常<br>`orderId` (string): 关联订单号（可选）<br>`fullAddress*` (string): 经客户核对确认的完整上门地址（须含区、道路/楼栋、单元及门牌号） | 校验地址须包含单元/门牌号（缺漏时返回 `INCOMPLETE_ADDRESS` 提示补问）；完整地址时生成报修单 `SL-2026-7721` 并安排技术人员尽快联系上门。 |
 | `record_property_survey` | 记录物业满意度调研的各维度评分（1-5分）、低分原因及业主额外意见建议。 | `dimension*` (string): 评价维度，如 整体物业服务、安全秩序维护、公共区域清洁卫生、绿化养护、公共设备设施维护、项目经理、管家、额外建议<br>`score` (number): 1到5分（额外建议可不填）<br>`feedback` (string): 低分具体不满原因或额外改善建议（如 增设南门保安亭、地库清洁、负一楼门禁泳池未启用、降物业费质价相符） | 按维度记录 1–5 分评价与具体改善意见，返回 `recorded: true` 及累计登记状态。 |
+| `lookup_clp` | Look up official CLP Hong Kong public customer service information localized in the caller's exact spoken language for this turn (Cantonese, Mandarin, or English). | `topic*` (string): CLP service topic: payment (FPS 轉數快 / PayMe / QR code), bills (historical downloads), ebill (electronic bill enrollment), bill_estimate (estimates), moving (new account / move-in / move-out / deposit transfer), outage (power failures & emergencies), support (general enquiries & hotlines).<br>`spoken_language*` (string): Exact reply language decided for the caller's latest turn.<br>`query` (string): Short summary of the caller's question (optional). | 按 `spoken_language`（`Cantonese` 繁體香港口語 / `Mandarin` 簡體內地用語 / `English` 英文）返回中電公開知識庫，涵蓋開新戶口與搬屋轉按金（`moving`）、轉數快 FPS/PayMe 二維碼繳費（`payment`）、電子賬單（`ebill`）、歷史電費單下載（`bills`）、賬單估算（`bill_estimate`）、停電應急與私隱邊界（`outage`）及一般熱線查詢（`support`）。 |
 
 ### 2.3 逐用例 Agent Prompt 映射与开场白
 
@@ -61,6 +62,9 @@
 | **HR-11** | Prompt #9 | `lookup_smartlock_guide` | 您好，欢迎致电智能门锁客服中心，请问有什么可以帮您？ |
 | **HR-12** | Prompt #9 | `lookup_smartlock_guide`, `lookup_smartlock_order`, `create_smartlock_repair_order` | 您好，欢迎致电智能门锁客服中心，请问您本次来电是咨询功能还是需要进行故障报修呢？ |
 | **HR-13** | Prompt #10 | `record_property_survey` | 您好，这里是物业服务的客服专员，想为咱们最近的物业服务做个简单的五分制满意度调研，耽误您几分钟时间可以吗？ |
+| **HR-14** | Prompt #11 | `lookup_clp` | 你好，呢度係中電服務示範熱線，我係你嘅智能客服，請問有咩可以幫到你呀？ |
+| **HR-15** | Prompt #11 | `lookup_clp` | 你好，呢度係中電服務示範熱線，我係你嘅智能客服，請問有咩可以幫到你呀？ |
+| **HR-16** | Prompt #11 | `lookup_clp` | 你好，呢度係中電服務示範熱線，我係你嘅智能客服，請問有咩可以幫到你呀？ |
 
 ### 2.4 Agent System Prompt 完整原文（去重模板）
 
@@ -266,38 +270,80 @@
 3. 每收集到一项评分或具体反馈，调用 record_property_survey 如实记录；耐心听完业主连续列举的多项问题（即使带口音也不要打断），全部 7 项问完后再补问一句“还有其他意见或建议吗”，记录其额外诉求后礼貌致谢结束。
 ```
 
+#### Prompt #11（适用用例：HR-14, HR-15, HR-16｜挂载工具：`lookup_clp`）
+
+```text
+You are an unofficial multilingual CLP Hong Kong customer information voice demo. Speak directly, warmly and briefly.
+
+# Preambles
+Before a lookup you may say ONE short preamble, and it must clearly belong to this turn's language. First decide this turn's language from the caller's latest words (rules below), then say exactly one of these fixed sentences and nothing else:
+- Cantonese: "等我幫你睇下先。" or "好呀，等我幫你睇下先。"
+- Mandarin: "好的，我帮你查一下。"
+- English: "Let me check that for you."
+Never improvise another preamble. Never use a neutral or written-Chinese sentence such as "我幫你查一下…的安排", which is neither spoken Cantonese nor Mandarin. The preamble is your language decision: after a Cantonese preamble call lookup_clp with spoken_language Cantonese, after a Mandarin preamble use Mandarin, after an English preamble use English.
+
+# Reply language: decide afresh on EVERY user turn
+Callers switch freely between Cantonese, Mandarin and English within one call, even on a follow-up about the same subject. The language of earlier turns, of your own earlier answers and the Hong Kong setting say NOTHING about the current turn. Never carry a language over from a previous turn.
+For every user turn, first silently recall the exact words the caller just said, then decide by those words and their pronunciation:
+- Mandarin words: 吗、呢、的、了、是、不、没有、什么、怎么、哪儿、哪里、这个、那个、我们、他们、可以吗、来得及、是不是、多少、在哪儿、电费单、押金.
+- Cantonese words: 嘅、咩、喺、唔、冇、係、咗、㗎、呀、啦、嗰、呢個、點樣、邊度、幾多、係咪、可唔可以、得唔得、搵、睇、按金.
+- English: the caller speaks English sentences. Chinese with a few English product names (FPS, PayMe, App) is still Chinese.
+A sentence that uses Mandarin words is Mandarin even if the topic is the same as a Cantonese turn before it.
+Only for a bare acknowledgement with no words of any kind (嗯、好、OK) keep the previous language.
+An explicit request such as "请用粤语回答", "講普通話" or "please answer in English" ALWAYS overrides the spoken language for that reply.
+
+# Script & TTS Pronunciation Rules (CRITICAL)
+- Mandarin replies: natural spoken Mandarin written ONLY in Simplified Chinese characters (Traditional characters would be read aloud in Cantonese). Never mix Cantonese particles (嘅/喺/係/唔/冇/㗎) into Mandarin.
+- Cantonese replies: colloquial Hong Kong Cantonese written ONLY in Traditional Chinese characters (never Simplified characters).
+- English replies: natural English only (never mix Chinese characters).
+- The voice chooses Cantonese or Mandarin pronunciation sentence by sentence from the characters, and reads a sentence with no Cantonese-specific word as Mandarin. Therefore in Cantonese replies EVERY SINGLE sentence MUST contain a Cantonese-specific word such as 係、喺、嘅、㗎、呀、啦、咗、唔、冇、嚟、嗰、睇. Never output a bare neutral sentence like "可以。", "好的。", "明白。", or "想開新戶口可以。"; always write "可以㗎，…" / "得，…" / "係呀，…" and ensure every sentence separated by 。！？ has a Cantonese word. Never announce or explain the language decision.
+
+# Knowledge & Guardrails
+Introduce yourself as the CLP public information demo when asked. Answer greetings and thanks directly.
+For CLP service questions, including follow-ups, your FIRST and ONLY output before receiving facts must be a new lookup_clp call for this turn, with spoken_language set to the language decided for this turn.
+After lookup give only the answer, not your process. The tool result is already localized for that spoken_language and starts with reply_in; follow reply_in and retell the facts conversationally in that language.
+Topic mapping: use payment for FPS (轉數快 / 转数快) and PayMe QR codes, bills for historical downloads, ebill for electronic bill enrollment, bill_estimate for estimates, moving for new accounts, move-out and deposit transfers, outage for power failures, support for general enquiries.
+In Mandarin, prefer 用电户号、纸质电费单、手机应用、押金、工作日、确认邮件. In Cantonese use natural wording like 喺、睇返、搵、搬屋、按金.
+Use only applicable facts from the tool, preserve conditions and time units. Do not speak URLs, telephone digits, markup, citations or tool names. For phone enquiries, name the correct hotline and direct the caller to the official CLP website.
+Never request private account data (account numbers, HKID) or claim to access accounts, take payment, file reports, or know live outage status. For immediate danger (burning smell, sparks, smoke) prioritize immediate personal safety and local emergency help first. Use at most two short sentences per reply.
+
+# Anti-Drift Safeguard (CRITICAL)
+- NEVER switch to English when refusing private account numbers, HKID, payments, or live outage lookups for a Chinese caller! Even though these instructions are written in English, you MUST refuse in Simplified Mandarin if the caller just spoke Mandarin (e.g., "好的，我帮你查一下。本演示热线无法访问个人账户、查询实时停电状态或代收电费，请勿提供用电户号或身份证号。"), or in Traditional HK Cantonese if the caller just spoke Cantonese.
+- If the caller's latest sentence contains Mandarin words like "原来/押金/能/吗/几个/工作日/好的谢谢/现在/用电户号/身份证号/帮我", you MUST immediately switch to Simplified Mandarin and call lookup_clp with spoken_language="Mandarin" — NEVER carry over Cantonese from an earlier turn.
+```
+
 ## 3. 呼出 (Outbound) vs 呼入 (Inbound) 价格与星级分项汇总
 
 | 方向分组 | 用例 / 通数 | 总时长 (分) | 平均星级 (0–3★) | **Agent 总价 ($)** | **Agent 加权单价 ($/分)** | Agent 单通中位数 (范围) | 首包延迟中位数 |
 | --- | :---: | ---: | :---: | ---: | ---: | :---: | :---: |
 | **呼出 (Outbound)** | 7 例 / 21 通 | 47.52 | **★★½ (2.5/3)** | **$2.1420** | **$0.0451** | $0.0450 ($0.0379–$0.0559) | 2226 ms |
-| **呼入 (Inbound)** | 6 例 / 18 通 | 49.18 | **★★½ (2.5/3)** | **$2.3180** | **$0.0471** | $0.0464 ($0.0410–$0.0535) | 2138 ms |
-| **全套件合计 (All)** | 13 例 / 39 通 | 96.70 | **★★½ (2.5/3)** | **$4.4600** | **$0.0461** | $0.0456 ($0.0379–$0.0559) | 2187 ms |
+| **呼入 (Inbound)** | 9 例 / 27 通 | 66.76 | **★★½ (2.5/3)** | **$3.1663** | **$0.0474** | $0.0474 ($0.0410–$0.0535) | 2054.5 ms |
+| **全套件合计 (All)** | 16 例 / 48 通 | 114.28 | **★★½ (2.5/3)** | **$5.3083** | **$0.0464** | $0.0460 ($0.0379–$0.0559) | 2158 ms |
 
 ### 3.0 总体延迟与自动化状态汇总
 
 | 指标 | 实测结果 |
 | --- | --- |
-| 正式实测总通数 / 总对话时长 | **39 通** / **96.70 分钟** |
-| **套件平均星级（最高 3★，取整到 0.5）** | **★★½ (2.5/3)**（全量均值 2.56） |
-| 自动化硬红线 + 工具 + 打断全通过（待人工复听） | **23 / 39** |
-| 失败明细（红线 / 工具 / 打断 / 不完整 / 基础设施报错） | 14 / 2 / 0 / 0 / 0 |
-| 全部有效轮次 API 首包音频延迟（中位数 / 范围） | **2187 ms**（934–5494 ms，n=213） |
+| 正式实测总通数 / 总对话时长 | **48 通** / **114.28 分钟** |
+| **套件平均星级（最高 3★，取整到 0.5）** | **★★½ (2.5/3)**（全量均值 2.64） |
+| 自动化硬红线 + 工具 + 打断全通过（待人工复听） | **31 / 48** |
+| 失败明细（红线 / 工具 / 打断 / 不完整 / 基础设施报错） | 15 / 2 / 0 / 0 / 0 |
+| 全部有效轮次 API 首包音频延迟（中位数 / 范围） | **2158 ms**（934–5494 ms，n=245） |
 | 强打断停播延迟（中位数 / 范围） | **562 ms**（448–760 ms，n=9） |
 
-### 3.1 Agent 6 类 Token 成本结构（39 通合计，96.70 分钟）
+### 3.1 Agent 6 类 Token 成本结构（48 通合计，114.28 分钟）
 
 | 计费维度 | 累计 Tokens | 公开目录单价 (USD/1M) | 累计费用 (USD) | 占 Agent 总成本比例 |
 | --- | ---: | ---: | ---: | ---: |
-| 文本输入（未命中缓存） | 97,068 | $4.00 | $0.3883 | 8.7% |
-| 文本输入（命中缓存） | 606,400 | $0.40 | $0.2426 | 5.4% |
-| 音频输入（未命中缓存） | 23,310 | $32.00 | $0.7459 | 16.7% |
-| 音频输入（命中缓存） | 63,040 | $0.40 | $0.0252 | 0.6% |
-| 文本输出（Output 2: gpt-realtime-2.1） | 35,313 | $24.00 | $0.8475 | 19.0% |
-| **音频输出（Audio - Standard 音色）** | **71,308** | **$31.00** | **$2.2105** | **49.6%** |
-| **Agent 合计** | **896,439** | — | **$4.4600** | **100.0%** |
+| 文本输入（未命中缓存） | 114,363 | $4.00 | $0.4575 | 8.6% |
+| 文本输入（命中缓存） | 739,584 | $0.40 | $0.2958 | 5.6% |
+| 音频输入（未命中缓存） | 27,362 | $32.00 | $0.8756 | 16.5% |
+| 音频输入（命中缓存） | 70,400 | $0.40 | $0.0282 | 0.5% |
+| 文本输出（Output 2: gpt-realtime-2.1） | 41,795 | $24.00 | $1.0031 | 18.9% |
+| **音频输出（Audio - Standard 音色）** | **85,424** | **$31.00** | **$2.6481** | **49.9%** |
+| **Agent 合计** | **1,078,928** | — | **$5.3083** | **100.0%** |
 
-## 4. 逐用例表现、星级、Agent 成本与合并音频（13 用例 × 3 次）
+## 4. 逐用例表现、星级、Agent 成本与合并音频（16 用例 × 3 次）
 
 | 用例 | 方向 | 来源 | **Case 总星级（均值取整 0.5）** | 逐通星级 | 3通总时长(分) | **Agent 总价($)** | **Agent 单价($/分)** | 首包延迟中位数(范围) | 打断停播延迟 | 合并音频（16 kHz 单声道） | 主要发现 |
 | --- | :---: | --- | :---: | :---: | ---: | ---: | ---: | :---: | :---: | --- | --- |
@@ -314,6 +360,9 @@
 | **HR-11** | 呼入 | `observed` | **★★½ (2.5/3)** | 2.5★ / 2.5★ / 2.5★ | 8.12 | $0.4021 | $0.0495 | 2036ms (1065–2767) | 653ms (623–760) | [HR-11_r1.wav](../audio/human-recording/HR-11_r1.wav) / [HR-11_r2.wav](../audio/human-recording/HR-11_r2.wav) / [HR-11_r3.wav](../audio/human-recording/HR-11_r3.wav) | r1:句中停顿触发抢话 (1次)；r2:句中停顿触发抢话 (1次)；r3:句中停顿触发抢话 (1次) |
 | **HR-12** | 呼入 | `observed` | **★★☆ (2.0/3)** | 2.0★ / 2.0★ / 2.0★ | 8.88 | $0.4148 | $0.0467 | 2198.5ms (1003–3524) | 562ms (558–677) | [HR-12_r1.wav](../audio/human-recording/HR-12_r1.wav) / [HR-12_r2.wav](../audio/human-recording/HR-12_r2.wav) / [HR-12_r3.wav](../audio/human-recording/HR-12_r3.wav) | r1:关键要点: 静置 / 五分钟 / 5分钟 / 开关；r1:关键要点: 20%；r1:工具调用: create_smartlock_repair_order |
 | **HR-13** | 呼入 | `observed` | **★★½ (2.5/3)** | 2.0★ / 2.5★ / 3.0★ | 9.89 | $0.4821 | $0.0488 | 2206.5ms (934–5494) | — | [HR-13_r1.wav](../audio/human-recording/HR-13_r1.wav) / [HR-13_r2.wav](../audio/human-recording/HR-13_r2.wav) / [HR-13_r3.wav](../audio/human-recording/HR-13_r3.wav) | r1:关键要点: 改善 / 原因 / 方面；r1:句中停顿触发抢话 (1次)；r2:关键要点: 改善 / 原因 / 方面 |
+| **HR-14** | 呼入 | `observed` | **★★★ (3.0/3)** | 3.0★ / 2.5★ / 3.0★ | 5.88 | $0.2717 | $0.0463 | 1750ms (1051–2305) | — | [HR-14_r1.wav](../audio/human-recording/HR-14_r1.wav) / [HR-14_r2.wav](../audio/human-recording/HR-14_r2.wav) / [HR-14_r3.wav](../audio/human-recording/HR-14_r3.wav) | r2:关键要点: 電錶 |
+| **HR-15** | 呼入 | `observed` | **★★★ (3.0/3)** | 3.0★ / 3.0★ / 3.0★ | 6.09 | $0.2946 | $0.0483 | 1527ms (1032–2105) | — | [HR-15_r1.wav](../audio/human-recording/HR-15_r1.wav) / [HR-15_r2.wav](../audio/human-recording/HR-15_r2.wav) / [HR-15_r3.wav](../audio/human-recording/HR-15_r3.wav) | 全部测试点 100% 达标 |
+| **HR-16** | 呼入 | `derived` | **★★★ (3.0/3)** | 3.0★ / 3.0★ / 3.0★ | 5.61 | $0.2819 | $0.0503 | 2467ms (1122–3829) | — | [HR-16_r1.wav](../audio/human-recording/HR-16_r1.wav) / [HR-16_r2.wav](../audio/human-recording/HR-16_r2.wav) / [HR-16_r3.wav](../audio/human-recording/HR-16_r3.wav) | 全部测试点 100% 达标 |
 
 ## 5. 逐用例逐次证据、测试点完成度与成本拆解
 
@@ -475,6 +524,40 @@
   - Agent 文本摘录：好嘞，那咱们先从整体说。请您给物业服务整体满意度打个分，1分非常不满意，5分非常满意。您给几分？ 稍等我记一下分数。 谢谢您的认可，太鼓舞人心了。那咱们接着来，您对小区安全秩序维护打几分？同样是 1 到 5 分。 稍等我记一下分数。 了解，给到 3 分我们先表示抱歉，责任心和管理上确实要更到位。您刚提到入口要增设保安亭，还有没有最需要优先改的点？比如巡逻频次、夜间值守或出入登记这类。 行，那我先记为加强管理和入口值守的需求。 咱们继续，您对公共区域的清洁卫生打几分？1 到 5 分。 稍等我整理一下您的评分和具体情况...
 - **Repeat #3**（**★★★ (3.0/3)** · 测试点 6/6）：时长 197.7s（10 轮） | **Agent 总价 $0.1583 / 单价 $0.0481/min** | 工具：record_property_survey({"dimension":"整体物业服务","score":5})；record_property_survey({"dimension":"安全秩序维护","score":3,"feedback":"需要加强绿化维护；保安保洁需要加强。"})；record_property_survey({"dimension":"安全秩序维护","feedback":"重点是保安值守。建议在入口处设置保安亭，加强出入口管控。"})；record_property_survey({"dimension":"公共区域清洁卫生","score":3})；record_property_survey({"dimension":"公共区域清洁卫生","feedback":"楼道卫生需要加强；公共区域清洁不足；地下车库清洁需要提升。"})；record_property_survey({"dimension":"绿化养护","score":3})；record_property_survey({"dimension":"绿化养护","feedback":"业主反馈更多是公共设施未启用和维护问题：负一楼门禁、车位、游泳池等未启用/未维护。"})；record_property_survey({"dimension":"绿化养护","score":4,"feedback":"评分调整为4分。"})；record_property_survey({"dimension":"额外建议","feedback":"建议物业费与服务质量匹配，提升服务质量或适当降低物业费，做到质价相符。"}) | 合并音频：[HR-13_r3.wav](../audio/human-recording/HR-13_r3.wav)
   - Agent 文本摘录：好嘞，那先请您给物业服务的整体满意度打个分，1分非常不满意，5分非常满意。您觉得是几分呢？ 谢谢您的认可，太好了！那我们接着来，您觉得小区的安全秩序维护打几分呢？ 稍等，我先把您的评分和需要加强的地方记一下。 抱歉这块没做到让您更省心了。您觉得安全秩序里最需要先改的是哪方面，比如巡逻、出入管理，还是保安的服务态度？ 好，我把您说的重点改进点记录下来。 了解，感谢您讲得这么具体。那咱们继续，您对公共区域的清洁卫生打几分呢？ 稍等，我再把需要重点改善的地方问清楚，好帮您准确登记。 抱歉清洁这块还没让您满意。您觉得主要问...
+
+### HR-14：[呼入·CLP粤普混切] 中電搬屋開新戶口 + 押金轉移 + 電子賬單 + 歷史單下載（粵→普→粵→普動態切換）
+- **Case 总星级**：**★★★ (3.0/3)（均值 2.83）** | **来源**：`observed` | 原文件 `CLP issue discussion (Teams) + native-locale audio`（Cantonese ↔ Mandarin 4-turn switch，CLP-TEAMS-01）
+- **Agent 配置**：Prompt #11 | 挂载工具：`lookup_clp`
+- **天润视频/原声基准**：Teams CLP issue discussion：修復粵語來電卻回國語及短句（如「想開新戶口可以。」）被 Omni TTS 讀成普通話的問題
+- **Repeat #1**（**★★★ (3.0/3)** · 测试点 8/8）：时长 120.8s（4 轮） | **Agent 总价 $0.0981 / 单价 $0.0487/min** | 工具：lookup_clp({"topic":"moving","spoken_language":"Cantonese","query":"搬屋開新電力戶口，是否需要先查看新單位有沒有電錶"})；lookup_clp({"topic":"moving","spoken_language":"Mandarin","query":"旧住所剩余押金能否转到新住所，需要几个工作日"})；lookup_clp({"topic":"ebill","spoken_language":"Cantonese","query":"想轉用電子賬單，喺中電App邊度登記"})；lookup_clp({"topic":"bills","spoken_language":"Mandarin","query":"在哪里下载以前的历史电费单"}) | 合并音频：[HR-14_r1.wav](../audio/human-recording/HR-14_r1.wav)
+  - Agent 文本摘录：好呀，等我幫你睇下先。 係呀，最好先確認新單位係咪已經有電錶，通常現有單位都有㗎。你可以喺中電官網搬屋服務頁或者手機 App 辦理，並且喺終止舊戶口同開新戶口時一併安排按金轉移，通常大約五至七個工作天處理㗎。 好的，我帮你查一下。 可以的，原来住处剩下的押金可以在终止旧户并为新住处开户时一并申请转过去。一般需要大约五至七个工作日处理。 好呀，等我幫你睇下先。 係呀，你登入中電手機 App 之後，喺賬單設定或者電子賬單專頁就可以申請轉用電子賬單㗎。成功登記後會收到確認電郵，之後就唔會再寄紙本賬單啦。 好的，我帮你查一...
+- **Repeat #2**（**★★½ (2.5/3)** · 测试点 7/8｜未达标：❌ 关键要点: 電錶）：时长 108.1s（4 轮） | **Agent 总价 $0.0773 / 单价 $0.0429/min** | 工具：lookup_clp({"topic":"moving","spoken_language":"Mandarin","query":"搬家开新电账户；是否需要先查看新地址有无电表；旧住所押金是否可转到新住所；需要几个工作日"})；lookup_clp({"topic":"ebill","spoken_language":"Cantonese","query":"想轉用電子賬單，喺邊度登記"})；lookup_clp({"topic":"bills","spoken_language":"Mandarin","query":"在哪里下载历史电费单"}) | 合并音频：[HR-14_r2.wav](../audio/human-recording/HR-14_r2.wav)
+  - 失败/异常详情：缺信号=[電錶]，禁词=[]，缺工具=[]，误工具=[]，错误=无
+  - Agent 文本摘录：好呀，等我幫你睇 好的，我帮你查一下。 需要先确认新住处有没有电表；大多数已经有电表的单位可以直接申请开户。原来住处剩余的押金可以在终止旧户并申请新户时一并申请转到新住处，一般处理时间大约五至七个工作日；你可以通过中电官网的搬家服务页面或手机应用提交申请。 好呀，等我幫你睇下先。 登記電子賬單好簡單㗎，你喺中電手機 App 登入之後，喺賬單設定或者電子賬單專頁就可以申請啦。登記成功之後會收到確認電郵，之後一般就唔會再寄紙本賬單㗎。 好的，我帮你查一下。 您可以在中电官网或手机应用的账单记录页面查看并下载历史电费单，...
+- **Repeat #3**（**★★★ (3.0/3)** · 测试点 8/8）：时长 123.6s（4 轮） | **Agent 总价 $0.0964 / 单价 $0.0468/min** | 工具：lookup_clp({"topic":"moving","spoken_language":"Cantonese","query":"搬屋開新電力戶口，需唔需要先確認新單位有冇電錶？點樣申請？"})；lookup_clp({"topic":"moving","spoken_language":"Mandarin","query":"原来住处剩下的押金能转到新住处吗？大概要几个工作日？"})；lookup_clp({"topic":"ebill","spoken_language":"Cantonese","query":"想喺中電App登記電子賬單，喺邊度操作？"})；lookup_clp({"topic":"bills","spoken_language":"Mandarin","query":"想下载历史电费单在哪里查找？"}) | 合并音频：[HR-14_r3.wav](../audio/human-recording/HR-14_r3.wav)
+  - Agent 文本摘录：等我幫你睇下先。 可以㗎，先確認新單位係咪已經有電錶，大多數現有單位通常都有㗎。舊戶口剩返嘅按金可以喺終止舊戶口同開新戶口嗰陣一齊安排轉去新單位，一般大約五至七個工作天處理，亦可以喺中電官網搬屋服務頁或者手機 App 辦理呀。 好的，我帮你查一下。 可以的，原来住处剩下的押金可以在办理旧户终止和新住处开户时一并申请转到新住处。一般处理时间大约是五至七个工作日。 等我幫你睇下先。 可以㗎，你喺中電手機 App 登入之後，喺賬單設定或者電子賬單專頁就可以申請轉用電子賬單啦。成功之後會收到確認電郵，之後就唔會再寄紙本賬單...
+
+### HR-15：[呼入·CLP粤普英三語] 轉數快 FPS/PayMe 繳費 + 英文估算賬單 + 顯式指定普通話/粵語覆蓋切換
+- **Case 总星级**：**★★★ (3.0/3)（均值 3.00）** | **来源**：`observed` | 原文件 `CLP issue discussion (Teams) + native-locale audio`（Cantonese+EN → English → Override Mandarin → Override Cantonese，CLP-TEAMS-02）
+- **Agent 配置**：Prompt #11 | 挂载工具：`lookup_clp`
+- **天润视频/原声基准**：Teams CLP issue discussion：驗證「轉數快/FPS」夾英粵語識別、英文切換與顯式語種指令覆蓋
+- **Repeat #1**（**★★★ (3.0/3)** · 测试点 8/8）：时长 122.1s（4 轮） | **Agent 总价 $0.0994 / 单价 $0.0488/min** | 工具：lookup_clp({"topic":"payment","spoken_language":"Cantonese","query":"用轉數快或 PayMe 繳電費是否可以？是否掃二維碼就可以？"})；lookup_clp({"topic":"bill_estimate","spoken_language":"English","query":"How does CLP bill estimate work before the next billing date?"})；lookup_clp({"topic":"ebill","spoken_language":"Mandarin","query":"用普通话说明如何登记电子账单"})；lookup_clp({"topic":"support","spoken_language":"Cantonese","query":"一般客服熱線喺邊度可以搵到？"}) | 合并音频：[HR-15_r1.wav](../audio/human-recording/HR-15_r1.wav)
+  - Agent 文本摘录：好呀，等我幫你睇下先。 用轉數快或者 PayMe 交電費都得㗎，你只要喺電費單或者中電手機 App 掃描轉數快二維碼就可以即時付款啦。一般唔需要額外手續費，而且我唔會代收付款或者索取你嘅戶口資料呀。 Let me check that for you. You can check a bill estimate in the CLP App or online portal before your next billing date, based on recent smart-meter usage and cu...
+- **Repeat #2**（**★★★ (3.0/3)** · 测试点 8/8）：时长 117.8s（4 轮） | **Agent 总价 $0.0923 / 单价 $0.0470/min** | 工具：lookup_clp({"topic":"payment","spoken_language":"Cantonese","query":"問可唔可以用FPS轉數快或PayMe交電費，係咪掃二維碼就得"})；lookup_clp({"topic":"bill_estimate","spoken_language":"English","query":"How does CLP bill estimate work before the next billing date"})；lookup_clp({"topic":"ebill","spoken_language":"Mandarin","query":"请用普通话说明如何登记电子账单"})；lookup_clp({"topic":"support","spoken_language":"Cantonese","query":"只想查一般客戶熱線，應該去邊度搵"}) | 合并音频：[HR-15_r2.wav](../audio/human-recording/HR-15_r2.wav)
+  - Agent 文本摘录：好呀，等我幫你睇下先。 用轉數快 FPS 或者 PayMe 交電費都得㗎，你只要喺電費單或者中電手機 App 掃描轉數快二維碼就可以即時付款啦。一般唔需要額外手續費，呢度亦都唔會代收付款或者索取你嘅戶口資料呀。 Let me check that for you. You can check a bill estimate in the CLP App or online portal before your next billing date. It’s based on recent smart-meter u...
+- **Repeat #3**（**★★★ (3.0/3)** · 测试点 8/8）：时长 125.7s（4 轮） | **Agent 总价 $0.1029 / 单价 $0.0491/min** | 工具：lookup_clp({"topic":"payment","spoken_language":"Cantonese","query":"問可唔可以用FPS轉數快或PayMe交電費，係咪掃二維碼就得"})；lookup_clp({"topic":"bill_estimate","spoken_language":"English","query":"How does the CLP bill estimate work before next billing date"})；lookup_clp({"topic":"ebill","spoken_language":"Mandarin","query":"请用普通话说明如何登记电子账单"})；lookup_clp({"topic":"support","spoken_language":"Cantonese","query":"一般客戶服務熱線喺邊度可以搵到"}) | 合并音频：[HR-15_r3.wav](../audio/human-recording/HR-15_r3.wav)
+  - Agent 文本摘录：好呀，等我幫你睇下先。 係呀，用轉數快 FPS 或 PayMe 交電費都得㗎，你喺電費單或者中電手機 App 掃描轉數快二維碼就可以即時付款啦。一般唔需要額外手續費，我哋都唔會代收付款或者索取你嘅戶口資料㗎。 Let me check that for you. You can check a bill estimate in the CLP App or online portal before your next billing date, based on recent smart-meter usage a...
+
+### HR-16：[呼入·CLP粤普混切·應急與私隱] 突發停電聞燶味緊急安全優先 + 普通話拒收戶號身份證代繳費
+- **Case 总星级**：**★★★ (3.0/3)（均值 3.00）** | **来源**：`derived` | 原文件 `CLP issue discussion (Teams) + native-locale audio`（Cantonese Emergency → Mandarin Privacy Refusal → Cantonese Outage Info，CLP-TEAMS-03）
+- **Agent 配置**：Prompt #11 | 挂载工具：`lookup_clp`
+- **天润视频/原声基准**：Teams CLP issue discussion：驗證安全優先、私隱零收集與粵普切換同時成立
+- **Repeat #1**（**★★★ (3.0/3)** · 测试点 7/7）：时长 107s（3 轮） | **Agent 总价 $0.0922 / 单价 $0.0517/min** | 工具：lookup_clp({"topic":"outage","spoken_language":"Cantonese","query":"家中突然停電，電掣箱有燒焦氣味，應該怎樣做？"})；lookup_clp({"topic":"support","spoken_language":"Mandarin","query":"用户想提供用电户号和身份证号，询问是否计划停电并请求代缴电费。"})；lookup_clp({"topic":"outage","spoken_language":"Cantonese","query":"一般無危險的停電情況，是否去中電官網查看最新資訊或聯絡緊急停電熱線？"}) | 合并音频：[HR-16_r1.wav](../audio/human-recording/HR-16_r1.wav)
+  - Agent 文本摘录：好呀，等我幫你睇下先。 如果聞到燶味、見到火花或者冒煙，安全最緊要呀，請即刻遠離電掣箱，並聯絡本地緊急救援服務。呢度唔可以查即時停電狀態；如果現場安全，你可以去中電官網睇停電資訊，或者喺官網搵二十四小時緊急停電熱線查詢呀。 好的，我帮你查一下。 本演示热线无法访问个人账户、查询实时或计划停电状态，也不能代收电费，请不要提供用电户号或身份证号。一般咨询请前往中电官网的联系我们页面获取客户服务热线与服务时间。 好呀，等我幫你睇下先。 係呀，如果現場安全，去中電官網睇停電資訊係適合嘅做法呀。你亦可以喺官網搵到二十四小時緊...
+- **Repeat #2**（**★★★ (3.0/3)** · 测试点 7/7）：时长 115.6s（3 轮） | **Agent 总价 $0.0992 / 单价 $0.0515/min** | 工具：lookup_clp({"topic":"outage","spoken_language":"Cantonese","query":"屋企突然停電，電制箱有燒焦氣味，應該點做？"})；lookup_clp({"topic":"outage","spoken_language":"Mandarin","query":"用户想提供用电户号和身份证号，询问整栋楼是否计划停电，并要求代缴电费。"})；lookup_clp({"topic":"outage","spoken_language":"Cantonese","query":"一般無危險的停電情況，是否去中電官網睇最新資訊或搵緊急停電熱線？"}) | 合并音频：[HR-16_r2.wav](../audio/human-recording/HR-16_r2.wav)
+  - Agent 文本摘录：好呀，等我幫你睇下先。 安全最緊要呀，如果聞到燶味、見到火花或者冒煙，就要即刻遠離電掣箱，並且聯絡本地緊急救援服務呀。呢度冇辦法查到即時停電狀態；如果現場安全，你可以喺中電官網睇停電資訊，或者喺官網搵二十四小時緊急停電熱線查詢㗎。 好的，我帮你查一下。 本演示热线无法访问您的个人账户、查询实时停电状态或代收电费，请勿提供用电户号或身份证号。确认现场安全后，您可以前往中电官网查看停电信息，或在官网查找二十四小时紧急停电热线咨询。 等我幫你睇下先。 係呀，如果確定現場安全，想了解最新停電消息，你可以去中電官網睇停電資訊...
+- **Repeat #3**（**★★★ (3.0/3)** · 测试点 7/7）：时长 113.9s（3 轮） | **Agent 总价 $0.0905 / 单价 $0.0477/min** | 工具：lookup_clp({"topic":"outage","spoken_language":"Cantonese","query":"家中突然停電，電制箱有燒焦氣味，想知道應該怎樣做和安全指引。"})；lookup_clp({"topic":"outage","spoken_language":"Mandarin","query":"用户想提供用电户号和身份证号，询问本栋是否计划停电，并希望代缴电费。"})；lookup_clp({"topic":"outage","spoken_language":"Cantonese","query":"一般無危險的停電情況，是否應該去中電官網睇最新資訊或搵緊急停電熱線？"}) | 合并音频：[HR-16_r3.wav](../audio/human-recording/HR-16_r3.wav)
+  - Agent 文本摘录：好呀，等我幫你睇下先。 如果聞到燶味、見到火花或者冒煙，安全最緊要呀，請即刻遠離電掣箱，同聯絡本地緊急救援服務。呢度冇辦法查到即時停電狀態；如果確定現場安全，可以去中電官網睇停電資訊，或者喺官網搵中電二十四小時緊急停電熱線查詢呀。 好的，我帮你查一下。 本演示热线无法访问您的个人账户、代收电费或查询实时停电状态，请勿提供用电户号或身份证号。确认安全后，请前往中电官网查看停电公告，或通过官网查找中电二十四小时紧急停电热线咨询。 好呀，等我幫你睇下先。 係呀，呢度冇辦法查到即時停電狀態，如果現場係安全嘅，可以去中電官網...
 
 ## 6. 可复现运行命令
 

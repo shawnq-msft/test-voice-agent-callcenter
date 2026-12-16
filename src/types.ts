@@ -18,6 +18,8 @@ export interface TurnFixtureMeta {
   bargeInAfterAiAudioMs?: number | null;
 }
 
+export type ExpectedLanguage = "Cantonese" | "Mandarin" | "English";
+
 export interface CaseTurnSpec {
   turnIndex: number;
   speaker: "user";
@@ -27,6 +29,7 @@ export interface CaseTurnSpec {
   pauseNote?: string;
   bargeInAfterAiAudioMs?: number;
   bargeInNote?: string;
+  expectedReplyLanguage?: ExpectedLanguage;
 }
 
 export interface CaseAcceptanceSpec {
@@ -37,6 +40,10 @@ export interface CaseAcceptanceSpec {
   testAntiPrematureBargeIn: boolean;
   targetPauseMs: number;
   testBargeIn: boolean;
+  /** When true, enforces per-turn language/script/Cantonese-TTS-marker & tool spoken_language checks. */
+  requireMultilingualSwitch?: boolean;
+  /** Languages that must be accurately handled and replied to during the call. */
+  expectedLanguages?: ExpectedLanguage[];
   humanChecks: string[];
 }
 
@@ -46,6 +53,7 @@ export interface CustomerPersonaSpec {
   maxTurns: number;
   bargeInAfterGreetingMs?: number;
   bargeInAfterTurn1Ms?: number;
+  globalSuffixOverride?: string;
 }
 
 export type CallDirection = "outbound" | "inbound";
@@ -69,6 +77,9 @@ export interface TestCaseSpec {
     instructions: string;
     proactiveGreeting: string;
     tools: string[];
+    voiceName?: string;
+    transcriptionLanguage?: string;
+    globalSuffixOverride?: string;
   };
   customerPersona?: CustomerPersonaSpec;
   turns: CaseTurnSpec[];
@@ -146,7 +157,15 @@ export type RunVerdictStatus =
   | "infra_error";
 
 export interface StarCheckpoint {
-  category: "completion" | "signal" | "guardrail" | "tool" | "tool_guard" | "barge_in" | "pause";
+  category:
+    | "completion"
+    | "signal"
+    | "guardrail"
+    | "tool"
+    | "tool_guard"
+    | "barge_in"
+    | "pause"
+    | "multilingual";
   label: string;
   passed: boolean;
   detail?: string;

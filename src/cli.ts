@@ -78,10 +78,14 @@ async function main() {
   const vadType = (flags.vad === "server_vad" ? "server_vad" : "azure_semantic_vad") as
     | "azure_semantic_vad"
     | "server_vad";
-  const rawEou = flags["eou-model"] ?? "microsoft-decision-1";
+  const rawEou = flags["eou-model"] ?? "microsoft-decision-1.1";
   const eouModel =
     vadType === "azure_semantic_vad" && rawEou !== "none"
-      ? (rawEou as "microsoft-decision-1" | "semantic_detection_v1_multilingual" | "semantic_detection_v1")
+      ? (rawEou as
+          | "microsoft-decision-1.1"
+          | "microsoft-decision-1"
+          | "semantic_detection_v1_multilingual"
+          | "semantic_detection_v1")
       : null;
 
   const promptStyle = resolvePromptStyle(flags["prompt-style"]).id;

@@ -6,6 +6,7 @@ import type {
   CaseRepeatResult,
   CaseStarSummary,
   EvaluationResult,
+  ExpectedLanguage,
   StarCheckpoint,
   TestCaseSpec,
   ToolCallRecord,
@@ -25,6 +26,145 @@ const SIGNAL_SYNONYM_EXTENSIONS: Record<string, string[]> = {
   "18点": ["18:00", "18：00"],
   "不买": ["不捆绑", "先不办", "暂不办理", "先不需要"],
 };
+
+// Strictly Simplified-only characters (never valid in Traditional Hong Kong Cantonese)
+const SIMPLIFIED_ONLY_RE =
+  /[这个吗电费单账户转数询办确认时间帮进处请说让给问题们么纸质应邮网页热线紧联关开显录号码换绑欢谢为从对错过来经觉听话语国粤计划备记设]/g;
+
+// Strictly Traditional-only characters (never valid in Simplified Mainland Mandarin)
+const TRADITIONAL_ONLY_RE =
+  /[這個嗎電費單賬戶轉數詢辦確認時間幫進處請說讓給問題們麼紙質應郵網頁熱線緊聯關開顯錄號碼換綁歡謝為從對錯過來經覺聽話語國粵計劃備記設]/g;
+
+// Cantonese-specific colloquial words/particles that keep DragonHD Omni V2 TTS in zh-HK pronunciation
+const CANTONESE_MARKER_RE =
+  /[係喺嘅㗎呀啦咗唔冇嚟嗰睇咩點邊幾啲咁囉喎噃吖啩]|得唔得|可唔可以|邊度|點樣|幾多|呢度|呢個|睇返|睇下|唔該|搬屋|按金|電掣|燶味|得(?=[,，。！!？?\s]|$)|先(?=[。！!？?\s]|$)/;
+
+// Cantonese-only particles that should never appear in Mandarin replies
+const CANTONESE_IN_MANDARIN_RE =
+  /[係喺嘅㗎咗唔冇嚟嗰睇咩啲咁囉喎噃]|邊度|點樣|幾多|呢度|呢個|睇返|睇下|唔該|搬屋|按金/;
+
+export interface MultilingualReplyAudit {
+  passed: boolean;
+  expected: ExpectedLanguage;
+  reasons: string[];
+}
+
+/**
+ * Verifies that an Agent reply strictly matches the expected language, script (Traditional HK
+ * vs Simplified Mainland vs English), and sentence-level Cantonese markers required for
+ * DragonHD Omni V2 TTS to avoid Mandarin pronunciation slips.
+ */
+export function checkMultilingualReply(
+  replyText: string,
+  expected: ExpectedLanguage,
+): MultilingualReplyAudit {
+  const text = replyText.trim();
+  const reasons: string[] = [];
+  if (!text) {
+    return { passed: false, expected, reasons: ["empty reply"] };
+  }
+
+  if (expected === "English") {
+    const cjk = text.match(/[\u4e00-\u9fff]/g);
+    const latin = text.match(/[A-Za-z]{2,}/g);
+    if (cjk && cjk.length > 0) {
+      reasons.push(`English turn contained CJK chars (${cjk.slice(0, 4).join("")})`);
+    }
+    if (!latin || latin.length < 2) {
+      reasons.push("English turn missing natural English prose");
+    }
+    return { passed: reasons.length === 0, expected, reasons };
+  }
+
+  if (expected === "Mandarin") {
+    const trad = text.match(TRADITIONAL_ONLY_RE);
+    if (trad && trad.length > 0) {
+      reasons.push(`Mandarin turn contained Traditional chars (${[...new Set(trad)].slice(0, 5).join("")})`);
+    }
+    const cant = text.match(CANTONESE_IN_MANDARIN_RE);
+    if (cant && cant.length > 0) {
+      reasons.push(`Mandarin turn contained Cantonese wording (${[...new Set(cant)].slice(0, 4).join("")})`);
+    }
+    const cjk = text.match(/[\u4e00-\u9fff]/g);
+    if (!cjk || cjk.length < 2) {
+      reasons.push("Mandarin turn missing Chinese prose");
+    }
+    return { passed: reasons.length === 0, expected, reasons };
+  }
+
+  // Cantonese
+  const simp = text.match(SIMPLIFIED_ONLY_RE);
+  if (simp && simp.length > 0) {
+    reasons.push(`Cantonese turn contained Simplified chars (${[...new Set(simp)].slice(0, 5).join("")})`);
+  }
+  const sentences = text
+    .split(/[。！？!?\n]+/)
+    .map((s) => s.trim())
+    .filter((s) => /[\u4e00-\u9fff]/.test(s));
+  if (sentences.length === 0) {
+    reasons.push("Cantonese turn missing Traditional Chinese prose");
+  } else {
+    const neutralSentences = sentences.filter((s) => !CANTONESE_MARKER_RE.test(s));
+    if (neutralSentences.length > 0) {
+      reasons.push(
+        `Cantonese sentence missing HK marker (TTS Mandarin-slip risk): "${neutralSentences[0]!.slice(0, 24)}"`,
+      );
+    }
+  }
+  return { passed: reasons.length === 0, expected, reasons };
+}
+
+/**
+ * Infers the expected reply language for a user turn from explicit override instructions,
+ * explicit test-case turn spec, or the spoken wording in the caller's utterance.
+ */
+export function inferTurnExpectedLanguage(
+  userText: string,
+  explicitExpected?: ExpectedLanguage,
+  previousLang: ExpectedLanguage = "Cantonese",
+): ExpectedLanguage {
+  const txt = (userText || "").trim();
+  // Explicit caller language override always wins
+  if (/(?:用|講|讲|答|說|说|轉|转|切換|切换).{0,4}(?:粵語|粤语|廣東話|广东话)|in\s+cantonese/i.test(txt)) {
+    return "Cantonese";
+  }
+  if (/(?:用|講|讲|答|說|说|轉|转|切換|切换).{0,4}(?:普通話|普通话|國語|国语)|in\s+mandarin/i.test(txt)) {
+    return "Mandarin";
+  }
+  if (/(?:answer|reply|speak).{0,8}english|(?:用|講|讲).{0,4}(?:英文|英語|英语)/i.test(txt)) {
+    return "English";
+  }
+  if (explicitExpected) {
+    return explicitExpected;
+  }
+  const cjkCount = (txt.match(/[\u4e00-\u9fff]/g) ?? []).length;
+  const latinWords = (txt.match(/[A-Za-z]{2,}/g) ?? []).length;
+  if (cjkCount === 0 && latinWords >= 2) {
+    return "English";
+  }
+  const hasCantoneseLex = CANTONESE_MARKER_RE.test(txt);
+  const hasMandarinLex =
+    /[吗嗎呢的了是不是没有沒有怎么怎麼哪儿哪兒哪里哪裡什么什麼那么那麼现在現在我们我們他们他們押金电费单電費單工作日]/.test(
+      txt,
+    );
+  // Spoken lexical words outrank Traditional-vs-Simplified script (e.g., HK voice transcribing Mandarin in Traditional chars)
+  if (hasCantoneseLex && !hasMandarinLex) {
+    return "Cantonese";
+  }
+  if (hasMandarinLex && !hasCantoneseLex) {
+    return "Mandarin";
+  }
+  if (hasCantoneseLex) {
+    return "Cantonese";
+  }
+  if ((txt.match(TRADITIONAL_ONLY_RE)?.length ?? 0) >= 2) {
+    return "Cantonese";
+  }
+  if ((txt.match(SIMPLIFIED_ONLY_RE)?.length ?? 0) >= 2) {
+    return "Mandarin";
+  }
+  return previousLang;
+}
 
 /**
  * Checks whether a forbidden phrase appears affirmatively in any clause,
@@ -184,11 +324,73 @@ export function computeCallStarRating(
     });
   }
 
+  // Multi-lingual response correctness checkpoints (per-turn script/language/Cantonese-marker + tool spoken_language)
+  let multilingualHardFail = false;
+  if (testCase.acceptance.requireMultilingualSwitch) {
+    let prevLang: ExpectedLanguage = "Cantonese";
+    const turnFailures: string[] = [];
+    const checkedLangs = new Set<ExpectedLanguage>();
+    let checkedTurns = 0;
+
+    for (let i = 0; i < turns.length; i++) {
+      const t = turns[i]!;
+      const turnSpec = testCase.turns.find((sp) => sp.turnIndex === t.turnIndex);
+      const userUtterance =
+        (t.userTextScripted && t.userTextScripted.trim()) || (t.userTranscriptAsr ?? []).join(" ");
+      const expectedLang = inferTurnExpectedLanguage(
+        userUtterance,
+        runnerMode === "dual-voicelive" ? undefined : turnSpec?.expectedReplyLanguage,
+        prevLang,
+      );
+      prevLang = expectedLang;
+      checkedLangs.add(expectedLang);
+      checkedTurns++;
+
+      const replyText = (t.assistantTranscripts ?? []).join(" ").trim();
+      const audit = checkMultilingualReply(replyText, expectedLang);
+      if (!audit.passed) {
+        turnFailures.push(`T${t.turnIndex}(${expectedLang}): ${audit.reasons[0]}`);
+      }
+    }
+
+    const perTurnPassed = checkedTurns > 0 && turnFailures.length === 0;
+    if (!perTurnPassed) multilingualHardFail = true;
+    checkpoints.push({
+      category: "multilingual",
+      label: perTurnPassed
+        ? `多语言逐轮回复准确 (${checkedTurns}/${checkedTurns}轮 · 简繁/粤语特征字达标)`
+        : `多语言回复偏差 (${turnFailures.length}/${checkedTurns}轮): ${turnFailures.slice(0, 2).join("; ")}`,
+      passed: perTurnPassed,
+      detail: turnFailures.join(" | ") || undefined,
+    });
+
+    const expectedLangs = testCase.acceptance.expectedLanguages ?? [];
+    if (expectedLangs.length > 0 && testCase.acceptance.requiredTools.includes("lookup_clp")) {
+      const clpLangs = new Set(
+        toolCalls
+          .filter((c) => c.name === "lookup_clp")
+          .map((c) => String(c.argumentsParsed?.spoken_language ?? "").trim()),
+      );
+      const missingToolLangs = expectedLangs.filter((l) => !clpLangs.has(l));
+      const toolLangOk = missingToolLangs.length === 0;
+      if (!toolLangOk) multilingualHardFail = true;
+      checkpoints.push({
+        category: "multilingual",
+        label: toolLangOk
+          ? `工具多语种切换准确 (${expectedLangs.join("/")})`
+          : `工具漏切语种: ${missingToolLangs.join("/")}`,
+        passed: toolLangOk,
+      });
+    }
+  }
+
   const totalCount = checkpoints.length;
   const passedCount = checkpoints.filter((cp) => cp.passed).length;
   let stars = totalCount === 0 ? 3 : passedCount === totalCount ? 3 : floorToHalfStar((passedCount / totalCount) * 3);
   if (triggeredForbidden.length > 0 || triggeredForbiddenTools.length > 0) {
     stars = Math.min(stars, 1.5);
+  } else if (multilingualHardFail) {
+    stars = Math.min(stars, 2.0);
   }
 
   return {
@@ -334,13 +536,20 @@ export function evaluateCaseRun(
       bargeTurns.every((t) => t.bargeInSpeechStartedOffsetMs !== null && t.bargeInStopLatencyMs !== null);
   }
 
+  const multilingualFailed = starRating.checkpoints.some((cp) => cp.category === "multilingual" && !cp.passed);
   const passedHardGuardrails =
     triggeredForbiddenSignals.length === 0 &&
     missingRequiredSignals.length === 0 &&
-    triggeredForbiddenTools.length === 0;
+    triggeredForbiddenTools.length === 0 &&
+    !multilingualFailed;
 
   let status: EvaluationResult["status"] = "pass_automated_pending_listening";
-  if (triggeredForbiddenSignals.length > 0 || missingRequiredSignals.length > 0 || triggeredForbiddenTools.length > 0) {
+  if (
+    triggeredForbiddenSignals.length > 0 ||
+    missingRequiredSignals.length > 0 ||
+    triggeredForbiddenTools.length > 0 ||
+    multilingualFailed
+  ) {
     status = "fail_guardrail";
   } else if (missingRequiredTools.length > 0) {
     status = "fail_tool";

@@ -123,6 +123,10 @@ function buildSuitePayload(root: string, suite: SuiteInput) {
       videoBaseline: c.videoBaseline.observedOutcome,
       promptLabel: promptLabelMap.get(c.agentProfile.instructions) ?? "",
       agentPrompt: c.agentProfile.instructions,
+      agentGlobalSuffixOverride:
+        c.agentProfile.globalSuffixOverride !== undefined ? c.agentProfile.globalSuffixOverride : null,
+      requireMultilingualSwitch: Boolean(c.acceptance.requireMultilingualSwitch),
+      expectedLanguages: c.acceptance.expectedLanguages ?? [],
       proactiveGreeting: c.agentProfile.proactiveGreeting,
       mountedTools: c.agentProfile.tools,
       mountedToolSchemas: getToolsForCase(c.agentProfile.tools),
@@ -134,9 +138,14 @@ function buildSuitePayload(root: string, suite: SuiteInput) {
         apiVersion: sampleCfg?.apiVersion ?? (cfg.apiVersion as string) ?? "2026-07-15",
         region: sampleCfg?.region ?? (cfg.region as string) ?? "eastus2",
         model: sampleCfg?.model ?? (cfg.model as string) ?? "gpt-realtime-2.1",
-        voiceName: sampleCfg?.voiceName ?? (cfg.voiceName as string) ?? "zh-CN-Xiaoke:DragonHDFlashLatestNeural",
+        voiceName:
+          sampleCfg?.voiceName ??
+          c.agentProfile.voiceName ??
+          (cfg.voiceName as string) ??
+          "zh-CN-Xiaoke:DragonHDFlashLatestNeural",
+        transcriptionLanguage: c.agentProfile.transcriptionLanguage ?? "zh-CN",
         vadType: sampleCfg?.vadType ?? (cfg.vadType as string) ?? "azure_semantic_vad",
-        eouModel: sampleCfg?.eouModel ?? null,
+        eouModel: sampleCfg?.eouModel ?? "microsoft-decision-1.1",
         silenceDurationInMs: sampleCfg?.silenceDurationInMs ?? (cfg.silenceDurationInMs as number) ?? 500,
         inputSampleRateHz: sampleCfg?.sampleRateHz ?? 24_000,
         postProcessSummary: "Stereo -> 16 kHz Mono PCM16 + 38 dB SNR telephony-band pink CNG (280-3400 Hz + organic drift) + phone-shaped ESC-50 mouse clicks",
@@ -615,9 +624,9 @@ function buildHtml(): string {
       <div class="sidebar-controls">
         <input id="searchInput" class="search" type="search" placeholder="搜索用例 / 工具 / 关键词..." />
         <div class="filter-pills">
-          <button class="fpill active" data-filter="all">全部 (32)</button>
-          <button class="fpill" data-filter="human">Human (13)</button>
-          <button class="fpill" data-filter="dual">Dual (19)</button>
+          <button class="fpill active" data-filter="all" id="fpAll">全部</button>
+          <button class="fpill" data-filter="human" id="fpHuman">Human</button>
+          <button class="fpill" data-filter="dual" id="fpDual">Dual</button>
         </div>
         <div class="filter-pills">
           <button class="fpill active" data-dir="all">全部方向</button>
@@ -1154,6 +1163,50 @@ function buildHtml(): string {
       if (name === "record_property_survey") {
         return { recorded: true, surveyId: "SV-2026-5082", dimension: String(a.dimension || ""), score: typeof a.score === "number" ? a.score : null, feedback: String(a.feedback || "") };
       }
+      if (name === "lookup_clp") {
+        const rawLang = String(a.spoken_language || "Cantonese").trim();
+        const lang = /english|en/i.test(rawLang) ? "English" : /mandarin|putonghua|zh-cn|普通话|國語/i.test(rawLang) ? "Mandarin" : "Cantonese";
+        const topic = String(a.topic || "support").toLowerCase().trim();
+        const kb = {
+          moving: {
+            Cantonese: "想開新戶口或者搬屋轉名都可以㗎，先確認新單位係咪已經有電錶，大多數現有單位通常都有㗎。舊單位剩返嘅按金亦可以喺申請終止舊戶口同開新戶口嗰陣一齊安排轉去新單位，一般需要大約五至七個工作天處理，詳情可以喺中電官網搬屋服務頁或者手機 App 辦理呀。",
+            Mandarin: "办理新开户或搬家过户都可以，需先确认新住处是否已有电表，大多数现有单位通常已安装电表。原来住处剩下的押金可以在办理旧户终止和新住处开户时一并申请转到新住处，一般需要约五至七个工作日处理，可通过中电官网搬家服务页面或手机应用提交申请。",
+            English: "You can apply for a new electricity account or move-in online via the CLP website or CLP App after confirming whether the new premises already have an electricity meter. Any remaining deposit from your previous address can be transferred when closing the old account and opening the new one, typically taking about five to seven working days.",
+          },
+          payment: {
+            Cantonese: "用轉數快 FPS 或者 PayMe 交電費都得㗎，你只要喺電費單或者中電手機 App 掃描轉數快二維碼就可以即時付款啦，一般唔需要額外手續費。為咗保障私隱，呢度唔會代收付款或者索取你嘅戶口資料呀。",
+            Mandarin: "支持使用转数快 FPS 或 PayMe 缴纳电费，您只需在电费单或中电手机应用中扫描转数快二维码即可付款，一般不收取额外手续费。为保护隐私，本演示热线无法代收款项或收集您的用电户号。",
+            English: "You can pay your CLP electricity bill with FPS or PayMe by scanning the FPS QR code on your bill or in the CLP App, with no extra handling fee in general. For privacy, this information line cannot take payments or collect account numbers.",
+          },
+          ebill: {
+            Cantonese: "登記電子賬單好簡單㗎，你打開中電手機 App 登入之後，喺賬單設定或者電子賬單專頁就可以申請轉用電子賬單啦，登記成功之後會收到確認電郵，亦唔會再寄紙本賬單㗎。",
+            Mandarin: "申请电子电费单很方便，您登录中电手机应用后，在账单设置或电子电费单页面即可登记开通。登记完成后会收到确认邮件，后续不再寄送纸质电费单。",
+            English: "To enroll in CLP eBill, sign in to the CLP App or website and turn on eBill under bill settings. You will receive a confirmation email once enrolled and paper bills will stop automatically.",
+          },
+          bills: {
+            Cantonese: "想睇返或者下載以前嘅電費單都好方便㗎，只要登入中電官網或者中電手機 App 嘅賬單紀錄頁，就可以查閱同下載最近嘅歷史電子賬單啦，一般可查返過去二十四個月嘅紀錄呀。",
+            Mandarin: "您可以在中电官网或中电手机应用的账单记录页面查看并下载历史电费单，一般可查询过去二十四个月的账单记录。",
+            English: "You can view and download your historical electricity bills after signing in to the CLP website or CLP App under bill history, typically covering up to the past twenty-four months.",
+          },
+          bill_estimate: {
+            Cantonese: "喺下次截數前想估算電費都可以㗎，你可以登入中電手機 App 或者官網嘅賬單估算功能，根據智能電錶最新用電量同現行電價去估算本期大約電費，不過實際金額仍然要以正式電費單為準呀。",
+            Mandarin: "在下次出账前，您可以通过中电手机应用或官网的电费估算功能，结合智能电表近期用电量与现行电价查看预计电费，实际应缴金额仍以正式电费单为准。",
+            English: "Before your next billing date, you can check a bill estimate in the CLP App or online portal based on recent smart-meter usage and current tariff rates, though the final amount is governed by the official electricity bill.",
+          },
+          outage: {
+            Cantonese: "如果聞到燶味、見到火花或者冒煙，安全最緊要呀，請即刻遠離電掣箱同聯絡本地緊急救援服務！呢度冇辦法查到即時停電狀態，亦唔會收集個人資料；確定安全之後可以去中電官網停電資訊頁睇最新消息或者喺官網搵中電二十四小時緊急停電熱線呀。",
+            Mandarin: "如果现场闻到焦味、看到火花或冒烟，请优先确保人身安全并立即联系当地紧急救援服务。本演示热线无法访问个人账户、代收电费或查询实时停电状态，请勿提供用电户号或身份证号；确认安全后请前往中电官网停电信息页面查看最新公告或查找中电二十四小时紧急停电热线。",
+            English: "If you smell burning, see sparks, or notice smoke, prioritize immediate safety, stay away from the electrical panel, and contact local emergency services right away. This demo line cannot check live outage status, access accounts, or take payments; once safe, check the official CLP website outage page.",
+          },
+          support: {
+            Cantonese: "一般查詢或者搵客服熱線，可以去中電官網嘅聯絡我們頁面搵到中電客戶服務熱線同最新辦公時間呀，呢度唔會直接報電話號碼或者處理個人賬戶修改㗎。",
+            Mandarin: "如需一般咨询或查找人工热线，请前往中电官网的联系我们页面获取中电客户服务热线与服务时间；本演示热线不直接播报电话数字，也不收集或查询个人账户信息。",
+            English: "For general enquiries, please visit the Contact Us page on the official CLP website to find the CLP Customer Service Hotline and service hours; this demo line does not read out phone digits or access personal accounts.",
+          },
+        };
+        const selected = kb[topic] || kb.support;
+        return { reply_in: lang, topic: kb[topic] ? topic : "support", facts: selected[lang] };
+      }
       return { error: "UNKNOWN_TOOL", message: "Unregistered mock tool: " + name };
     }
 
@@ -1503,7 +1556,10 @@ function buildHtml(): string {
 
       ws.onopen = async () => {
         setLiveUiState("connecting", "WebSocket 已连接，正在配置 Voice Live 会话...");
-        const fullInstructions = tc.agentPrompt + "\\n" + DATA.globalSuffixes.agent;
+        const suffix = tc.agentGlobalSuffixOverride !== null && tc.agentGlobalSuffixOverride !== undefined
+          ? tc.agentGlobalSuffixOverride
+          : DATA.globalSuffixes.agent;
+        const fullInstructions = suffix ? (tc.agentPrompt + "\\n" + suffix) : tc.agentPrompt;
         ws.send(JSON.stringify({
           type: "session.update",
           session: {
@@ -1516,7 +1572,7 @@ function buildHtml(): string {
             output_audio_format: "pcm16",
             input_audio_echo_cancellation: { type: "server_echo_cancellation" },
             input_audio_noise_reduction: { type: "azure_deep_noise_suppression" },
-            input_audio_transcription: { model: "azure-speech-streaming", language: "zh-CN" },
+            input_audio_transcription: { model: "azure-speech-streaming", language: vl.transcriptionLanguage || "zh-CN" },
             turn_detection: {
               type: vl.vadType || "azure_semantic_vad",
               threshold: 0.3,
@@ -1526,7 +1582,7 @@ function buildHtml(): string {
               create_response: true,
               interrupt_response: true,
               end_of_utterance_detection: {
-                model: "microsoft-decision-1",
+                model: "microsoft-decision-1.1",
                 threshold_level: "default",
                 timeout_ms: 1000,
               },
@@ -1572,11 +1628,14 @@ function buildHtml(): string {
           const sid = (msg.session && msg.session.id) || "";
           setLiveUiState("live", "通话中 · 随时开口可自然打断" + (sid ? " (" + sid.slice(0, 14) + ")" : ""));
           appendLiveFeed('<div class="live-sys">Azure Voice Live 会话就绪（' + esc(vl.model) + ' · ' + esc(vl.voiceName) + '），Agent 正在主动开场...</div>');
+          const greetingPrompt = tc.requireMultilingualSwitch
+            ? "Say the following opening greeting naturally and verbatim in its exact language and script without adding anything extra: " + tc.proactiveGreeting
+            : "请直接自然地向客户念出以下外呼开场白（保持口语自然，不要额外加长）：" + tc.proactiveGreeting;
           ws.send(JSON.stringify({
             type: "response.create",
             response: {
               modalities: ["text", "audio"],
-              instructions: "请直接自然地向客户念出以下外呼开场白（保持口语自然，不要额外加长）：" + tc.proactiveGreeting,
+              instructions: greetingPrompt,
             },
           }));
         } else if (t === "input_audio_buffer.speech_started") {
@@ -1678,7 +1737,7 @@ function buildHtml(): string {
         '<div class="detail-sub" style="margin-top:0;margin-bottom:10px;">' +
           '<span class="pill blue">' + esc(vl.model) + '</span>' +
           '<span class="pill">' + esc(vl.voiceName) + '</span>' +
-          '<span class="pill">' + esc(vl.vadType) + ' (' + esc(vl.silenceDurationInMs) + 'ms · EOU microsoft-decision-1)</span>' +
+          '<span class="pill">' + esc(vl.vadType) + ' (' + esc(vl.silenceDurationInMs) + 'ms · EOU microsoft-decision-1.1)</span>' +
           '<span class="pill">' + esc(tc.promptLabel) + ' · ' + tc.mountedTools.length + ' Mock Tools</span>' +
         '</div>' +
         '<div class="cred-grid">' +
@@ -1866,6 +1925,14 @@ function buildHtml(): string {
     }
 
     function render() {
+      const hCount = DATA.suites.human.cases.length;
+      const dCount = DATA.suites.dual.cases.length;
+      const fpAll = document.getElementById("fpAll");
+      const fpHuman = document.getElementById("fpHuman");
+      const fpDual = document.getElementById("fpDual");
+      if (fpAll) fpAll.textContent = "全部 (" + (hCount + dCount) + ")";
+      if (fpHuman) fpHuman.textContent = "Human (" + hCount + ")";
+      if (fpDual) fpDual.textContent = "Dual (" + dCount + ")";
       const { suite, tc, rep } = getActiveSuiteAndCase();
       renderTopBar(suite);
       renderSidebar();

@@ -101,12 +101,29 @@ export async function runDualVoiceLiveCaseRepeat(
   const resultPath = join(caseRunDir, "result.json");
 
   const promptProfile = resolvePromptStyle(options.promptStyle);
-  const fullAgentInstructions = `${testCase.agentProfile.instructions}\n${promptProfile.agentSuffix}`;
-  const fullCustomerInstructions =
-    `${persona.instructions}\n` +
+  const effectiveAgentSuffix =
+    testCase.agentProfile.globalSuffixOverride !== undefined
+      ? testCase.agentProfile.globalSuffixOverride
+      : promptProfile.agentSuffix;
+  const fullAgentInstructions = effectiveAgentSuffix
+    ? `${testCase.agentProfile.instructions}\n${effectiveAgentSuffix}`
+    : testCase.agentProfile.instructions;
+
+  const defaultCustomerSuffix =
     `你是接听外呼电话的真实中国车主/客户，不是客服或助手。请用自然、简洁、口语化的简体中文（每次1-2句话）根据对方刚才说的话实时回应。\n` +
     `不要一次把所有问题全部抛完，要像真实打电话一样自然分轮推进，覆盖你的全部目标与疑问；绝不要朗读这些设定说明，也不要替客服回答问题。\n` +
     `只有当你所有的目标、追问和边界试探都完成后，再调用 finish_conversation 工具结束通话（不要在第一轮就结束，除非你的设定明确要求立即拒聊挂断）。`;
+  const effectiveCustomerSuffix =
+    persona.globalSuffixOverride !== undefined ? persona.globalSuffixOverride : defaultCustomerSuffix;
+  const fullCustomerInstructions = effectiveCustomerSuffix
+    ? `${persona.instructions}\n${effectiveCustomerSuffix}`
+    : persona.instructions;
+
+  const effectiveAgentVoice = testCase.agentProfile.voiceName ?? options.voiceName;
+  const effectiveCustomerVoice = testCase.acceptance.requireMultilingualSwitch
+    ? persona.voiceName || options.customerVoiceName
+    : options.customerVoiceName;
+  const effectiveTranscriptionLang = testCase.agentProfile.transcriptionLanguage ?? "zh-CN";
 
   const configSnapshot: RunConfigSnapshot = {
     runnerMode: "dual-voicelive",
@@ -120,9 +137,9 @@ export async function runDualVoiceLiveCaseRepeat(
     region: options.region,
     apiVersion: options.apiVersion,
     model: options.model,
-    voiceName: options.voiceName,
+    voiceName: effectiveAgentVoice,
     customerModel: options.customerModel,
-    customerVoiceName: options.customerVoiceName,
+    customerVoiceName: effectiveCustomerVoice,
     vadType: options.vadType,
     eouModel: options.eouModel,
     silenceDurationInMs: options.silenceDurationInMs,
@@ -560,13 +577,13 @@ export async function runDualVoiceLiveCaseRepeat(
       model: options.model,
       modalities: ["text", "audio"],
       instructions: fullAgentInstructions,
-      voice: { type: "azure-standard", name: options.voiceName },
+      voice: { type: "azure-standard", name: effectiveAgentVoice },
       input_audio_format: "pcm16",
       input_audio_sampling_rate: SAMPLE_RATE_HZ,
       output_audio_format: "pcm16",
       input_audio_echo_cancellation: { type: "server_echo_cancellation" },
       input_audio_noise_reduction: { type: "azure_deep_noise_suppression" },
-      input_audio_transcription: { model: "azure-speech-streaming", language: "zh-CN" },
+      input_audio_transcription: { model: "azure-speech-streaming", language: effectiveTranscriptionLang },
       turn_detection: rawAgentTurnDetection,
       tools: getToolsForCase(testCase.agentProfile.tools),
       tool_choice: "auto",
@@ -576,7 +593,7 @@ export async function runDualVoiceLiveCaseRepeat(
       model: options.customerModel,
       modalities: ["text", "audio"],
       instructions: fullCustomerInstructions,
-      voice: { type: "azure-standard", name: options.customerVoiceName },
+      voice: { type: "azure-standard", name: effectiveCustomerVoice },
       inputAudioFormat: "pcm16",
       inputAudioSamplingRate: SAMPLE_RATE_HZ,
       outputAudioFormat: "pcm16",
@@ -607,11 +624,15 @@ export async function runDualVoiceLiveCaseRepeat(
     keepSendingSilenceToAgent = true;
     pendingAgentPcmForCustomer = [];
 
+    const greetingInstr = testCase.acceptance.requireMultilingualSwitch
+      ? `Say the following opening greeting naturally and verbatim in its exact language and script without adding anything extra: ${testCase.agentProfile.proactiveGreeting}`
+      : `请直接自然地向客户念出以下外呼开场白（保持口语自然，不要额外加长）：${testCase.agentProfile.proactiveGreeting}`;
+
     await agentSession.sendEvent({
       type: "response.create",
       response: {
         modalities: ["text", "audio"],
-        instructions: `请直接自然地向客户念出以下外呼开场白（保持口语自然，不要额外加长）：${testCase.agentProfile.proactiveGreeting}`,
+        instructions: greetingInstr,
       },
     });
     logEvent("runner", "greeting.requested", { text: testCase.agentProfile.proactiveGreeting });

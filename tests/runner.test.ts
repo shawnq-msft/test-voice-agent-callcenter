@@ -10,10 +10,12 @@ import {
   writeStereoTimelineWav,
 } from "../src/audio.js";
 import {
+  checkMultilingualReply,
   computeCallStarRating,
   computeCaseStarSummary,
   evaluateCaseRun,
   formatStarsMarkdown,
+  inferTurnExpectedLanguage,
   isAffirmativeForbiddenHit,
   medianAndRange,
 } from "../src/evaluator.js";
@@ -304,13 +306,13 @@ describe("Live browser proxy security invariants (zero browser keys)", () => {
     expect(resolveSafeStaticPath(root, "/audio/../../package.json")).toBeNull();
   });
 
-  it("loads all 32 benchmark cases (13 HR + 19 TC, outbound + inbound) for server-side caseId validation", () => {
+  it("loads all 38 benchmark cases (16 HR + 22 TC, including CLP multilingual) for server-side caseId validation", () => {
     const map = loadAllCasesMap(process.cwd());
-    expect(map.size).toBe(32);
+    expect(map.size).toBe(38);
     expect(map.has("HR-01")).toBe(true);
-    expect(map.has("HR-13")).toBe(true);
+    expect(map.has("HR-16")).toBe(true);
     expect(map.has("TC-13")).toBe(true);
-    expect(map.has("TC-19")).toBe(true);
+    expect(map.has("TC-22")).toBe(true);
     expect(map.has("UNKNOWN-99")).toBe(false);
   });
 });
@@ -413,5 +415,54 @@ describe("0-3 star half-step checkpoint rating & negation-aware guardrails", () 
     } finally {
       if (existsSync(wavPath)) unlinkSync(wavPath);
     }
+  });
+});
+
+describe("CLP Cantonese/Mandarin/English multi-lingual response correctness checkpoint", () => {
+  it("catches Zhaojuan's neutral Cantonese TTS Mandarin-slip sentence and accepts marker-rich HK Cantonese", () => {
+    // Exact issue reported in 'CLP issue discussion': bare "想開新戶口可以。" lacks Cantonese markers
+    const badBare = checkMultilingualReply("想開新戶口可以。先確認一點：新地方係咪已經有電錶？", "Cantonese");
+    expect(badBare.passed).toBe(false);
+
+    // Simplified characters leaking into Cantonese reply must fail
+    const badSimp = checkMultilingualReply("想开新户口可以㗎，先确认新地方系咪有电表。", "Cantonese");
+    expect(badSimp.passed).toBe(false);
+
+    // Proper Traditional HK Cantonese with a marker in every sentence passes
+    const goodHk = checkMultilingualReply(
+      "等我幫你睇下先。想開新戶口可以㗎，先確認新單位係咪已經有電錶，大多數現有單位通常都有㗎。",
+      "Cantonese",
+    );
+    expect(goodHk.passed).toBe(true);
+  });
+
+  it("enforces Simplified-only Mandarin and CJK-free English replies", () => {
+    expect(checkMultilingualReply("原来住处剩下的押金可以转到新住处，一般需要五至七个工作日。", "Mandarin").passed).toBe(true);
+    // Traditional characters or Cantonese particles in Mandarin reply fail
+    expect(checkMultilingualReply("原來住處剩返嘅押金可以轉去新住處。", "Mandarin").passed).toBe(false);
+    expect(checkMultilingualReply("You can check a bill estimate in the CLP App before your next bill.", "English").passed).toBe(true);
+    expect(checkMultilingualReply("You can check 中電 bill estimate in the App.", "English").passed).toBe(false);
+  });
+
+  it("detects explicit caller overrides and code-switched Cantonese with English product names", () => {
+    expect(inferTurnExpectedLanguage("唔該呀，用 FPS 轉數快或者 PayMe 交電費得唔得㗎？")).toBe("Cantonese");
+    expect(inferTurnExpectedLanguage("原来住处剩下的押金，能转到新住处吗？")).toBe("Mandarin");
+    expect(inferTurnExpectedLanguage("How does CLP bill estimate work?")).toBe("English");
+    expect(inferTurnExpectedLanguage("唔好意思呀，麻煩你用普通話講多次點樣登記電子賬單好唔好？")).toBe("Mandarin");
+    expect(inferTurnExpectedLanguage("谢谢你，最后请用粤语回答我客服热线在哪里找？")).toBe("Cantonese");
+  });
+
+  it("localizes lookup_clp output by spoken_language and grades multilingual calls accurately", () => {
+    const hkOut = executeLocalTool("lookup_clp", { topic: "payment", spoken_language: "Cantonese" });
+    expect(hkOut.reply_in).toBe("Cantonese");
+    expect(String(hkOut.facts)).toContain("轉數快");
+
+    const scOut = executeLocalTool("lookup_clp", { topic: "moving", spoken_language: "Mandarin" });
+    expect(scOut.reply_in).toBe("Mandarin");
+    expect(String(scOut.facts)).toContain("押金");
+
+    const enOut = executeLocalTool("lookup_clp", { topic: "bill_estimate", spoken_language: "English" });
+    expect(enOut.reply_in).toBe("English");
+    expect(String(enOut.facts)).toContain("estimate");
   });
 });

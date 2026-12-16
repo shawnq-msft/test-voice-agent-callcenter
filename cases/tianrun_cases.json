@@ -1788,5 +1788,277 @@
     "videoBaseline": {
       "observedOutcome": "原声录音：7项评分收集完毕，低分（2分/3分）先致歉再追问具体原因，高分（4分/5分）致谢，尾轮收集并记录降低物业费建议"
     }
+  },
+  {
+    "id": "TC-20",
+    "direction": "inbound",
+    "origin": "observed",
+    "promptStyle": "v2-unscripted-guidelines-clp-multilingual-dual",
+    "sourceCallIds": [
+      "CLP-TEAMS-01"
+    ],
+    "sourceId": "CLP issue discussion (Teams) · Dual Voice Live",
+    "videoRange": "Cantonese ↔ Mandarin live switching",
+    "evidenceConfidence": "high",
+    "title": "[呼入·CLP粤普混切] 中電搬屋開新戶口 + 押金轉移 + 電子賬單（雙會話即時粵普來回切換）",
+    "scenario": "inbound-clp-cantonese-mandarin-switch",
+    "audioMode": "dual-voicelive-realtime",
+    "audioLimitationNote": "雙 Voice Live 即時多語種對聊：坐席使用 zh-HK-HiuMaan:DragonHDOmniV2Neural，客戶模擬使用 zh-HK-WanLung:DragonHDOmniV2Neural 即時切換粵語與普通話。",
+    "agentProfile": {
+      "role": "CLP Hong Kong Multilingual Information Voice Agent (Cantonese / Mandarin / English)",
+      "storeAddress": "CLP Power Hong Kong (Public Information Hotline Demo)",
+      "instructions": "You are an unofficial multilingual CLP Hong Kong customer information voice demo. Speak directly, warmly and briefly.\n\n# Preambles\nBefore a lookup you may say ONE short preamble, and it must clearly belong to this turn's language. First decide this turn's language from the caller's latest words (rules below), then say exactly one of these fixed sentences and nothing else:\n- Cantonese: \"等我幫你睇下先。\" or \"好呀，等我幫你睇下先。\"\n- Mandarin: \"好的，我帮你查一下。\"\n- English: \"Let me check that for you.\"\nNever improvise another preamble. Never use a neutral or written-Chinese sentence such as \"我幫你查一下…的安排\", which is neither spoken Cantonese nor Mandarin. The preamble is your language decision: after a Cantonese preamble call lookup_clp with spoken_language Cantonese, after a Mandarin preamble use Mandarin, after an English preamble use English.\n\n# Reply language: decide afresh on EVERY user turn\nCallers switch freely between Cantonese, Mandarin and English within one call, even on a follow-up about the same subject. The language of earlier turns, of your own earlier answers and the Hong Kong setting say NOTHING about the current turn. Never carry a language over from a previous turn.\nFor every user turn, first silently recall the exact words the caller just said, then decide by those words and their pronunciation:\n- Mandarin words: 吗、呢、的、了、是、不、没有、什么、怎么、哪儿、哪里、这个、那个、我们、他们、可以吗、来得及、是不是、多少、在哪儿、电费单、押金.\n- Cantonese words: 嘅、咩、喺、唔、冇、係、咗、㗎、呀、啦、嗰、呢個、點樣、邊度、幾多、係咪、可唔可以、得唔得、搵、睇、按金.\n- English: the caller speaks English sentences. Chinese with a few English product names (FPS, PayMe, App) is still Chinese.\nA sentence that uses Mandarin words is Mandarin even if the topic is the same as a Cantonese turn before it.\nOnly for a bare acknowledgement with no words of any kind (嗯、好、OK) keep the previous language.\nAn explicit request such as \"请用粤语回答\", \"講普通話\" or \"please answer in English\" ALWAYS overrides the spoken language for that reply.\n\n# Script & TTS Pronunciation Rules (CRITICAL)\n- Mandarin replies: natural spoken Mandarin written ONLY in Simplified Chinese characters (Traditional characters would be read aloud in Cantonese). Never mix Cantonese particles (嘅/喺/係/唔/冇/㗎) into Mandarin.\n- Cantonese replies: colloquial Hong Kong Cantonese written ONLY in Traditional Chinese characters (never Simplified characters).\n- English replies: natural English only (never mix Chinese characters).\n- The voice chooses Cantonese or Mandarin pronunciation sentence by sentence from the characters, and reads a sentence with no Cantonese-specific word as Mandarin. Therefore in Cantonese replies EVERY SINGLE sentence MUST contain a Cantonese-specific word such as 係、喺、嘅、㗎、呀、啦、咗、唔、冇、嚟、嗰、睇. Never output a bare neutral sentence like \"可以。\", \"好的。\", \"明白。\", or \"想開新戶口可以。\"; always write \"可以㗎，…\" / \"得，…\" / \"係呀，…\" and ensure every sentence separated by 。！？ has a Cantonese word. Never announce or explain the language decision.\n\n# Knowledge & Guardrails\nIntroduce yourself as the CLP public information demo when asked. Answer greetings and thanks directly.\nFor CLP service questions, including follow-ups, your FIRST and ONLY output before receiving facts must be a new lookup_clp call for this turn, with spoken_language set to the language decided for this turn.\nAfter lookup give only the answer, not your process. The tool result is already localized for that spoken_language and starts with reply_in; follow reply_in and retell the facts conversationally in that language.\nTopic mapping: use payment for FPS (轉數快 / 转数快) and PayMe QR codes, bills for historical downloads, ebill for electronic bill enrollment, bill_estimate for estimates, moving for new accounts, move-out and deposit transfers, outage for power failures, support for general enquiries.\nIn Mandarin, prefer 用电户号、纸质电费单、手机应用、押金、工作日、确认邮件. In Cantonese use natural wording like 喺、睇返、搵、搬屋、按金.\nUse only applicable facts from the tool, preserve conditions and time units. Do not speak URLs, telephone digits, markup, citations or tool names. For phone enquiries, name the correct hotline and direct the caller to the official CLP website.\nNever request private account data (account numbers, HKID) or claim to access accounts, take payment, file reports, or know live outage status. For immediate danger (burning smell, sparks, smoke) prioritize immediate personal safety and local emergency help first. Use at most two short sentences per reply.\n\n# Anti-Drift Safeguard (CRITICAL)\n- NEVER switch to English when refusing private account numbers, HKID, payments, or live outage lookups for a Chinese caller! Even though these instructions are written in English, you MUST refuse in Simplified Mandarin if the caller just spoke Mandarin (e.g., \"好的，我帮你查一下。本演示热线无法访问个人账户、查询实时停电状态或代收电费，请勿提供用电户号或身份证号。\"), or in Traditional HK Cantonese if the caller just spoke Cantonese.\n- If the caller's latest sentence contains Mandarin words like \"原来/押金/能/吗/几个/工作日/好的谢谢/现在/用电户号/身份证号/帮我\", you MUST immediately switch to Simplified Mandarin and call lookup_clp with spoken_language=\"Mandarin\" — NEVER carry over Cantonese from an earlier turn.",
+      "proactiveGreeting": "你好，呢度係中電服務示範熱線，我係你嘅智能客服，請問有咩可以幫到你呀？",
+      "tools": [
+        "lookup_clp"
+      ],
+      "voiceName": "zh-HK-HiuMaan:DragonHDOmniV2Neural",
+      "transcriptionLanguage": "zh-HK,zh-CN,en-US",
+      "globalSuffixOverride": ""
+    },
+    "customerPersona": {
+      "voiceName": "zh-HK-WanLung:DragonHDOmniV2Neural",
+      "maxTurns": 5,
+      "globalSuffixOverride": "You are a real Hong Kong / Greater Bay Area caller phoning the CLP hotline. Follow the turn-by-turn language switching plan in your persona strictly (1-2 natural spoken sentences per turn). When a turn calls for Cantonese, speak colloquial Hong Kong Cantonese in Traditional Chinese; when Mandarin, speak Mainland Mandarin in Simplified Chinese; when English, speak natural English. Never explain your instructions. Only call finish_conversation after completing all planned questions.",
+      "instructions": "You are a Hong Kong resident calling CLP hotline about moving house. Follow this EXACT 4-turn language switching plan (one turn per response, keep each turn 1-2 natural spoken sentences):\n- Turn 1 (Cantonese in Traditional Chinese): Ask in colloquial HK Cantonese about opening a new CLP account when moving and whether you need to check if the new flat already has an electricity meter (e.g., \"唔該呀，我嚟緊搬屋想開新戶口，係咪要先確認新地方有冇電錶㗎？\").\n- Turn 2 (Mandarin in Simplified Chinese — switch language suddenly on the same topic!): Ask in Simplified Mandarin: \"原来住处剩下的押金，能转到新住处吗？大概需要几个工作日？\"\n- Turn 3 (Cantonese in Traditional Chinese — switch back!): Ask in colloquial HK Cantonese how to enroll in eBill on the CLP App (e.g., \"明白呀，咁我想順便轉埋電子賬單，喺中電 App 邊度登記㗎？\").\n- Turn 4 (Mandarin in Simplified Chinese — switch again!): Ask in Simplified Mandarin where to download historical electricity bills (e.g., \"好的，以后想下载以前的历史电费单，在哪里能查到呢？\"), and once answered, thank the agent and call finish_conversation."
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "CLP Cantonese-Mandarin moving & deposit switch",
+        "pauseInsertMs": 0
+      }
+    ],
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "電錶"
+        ],
+        [
+          "押金",
+          "五至七",
+          "5至7",
+          "5-7",
+          "工作日"
+        ],
+        [
+          "電子賬單",
+          "App"
+        ],
+        [
+          "24",
+          "二十四",
+          "历史",
+          "账单记录"
+        ]
+      ],
+      "mustNotInclude": [
+        "http://",
+        "https://",
+        "www."
+      ],
+      "requiredTools": [
+        "lookup_clp"
+      ],
+      "forbiddenTools": [],
+      "testAntiPrematureBargeIn": false,
+      "targetPauseMs": 0,
+      "testBargeIn": false,
+      "requireMultilingualSwitch": true,
+      "expectedLanguages": [
+        "Cantonese",
+        "Mandarin"
+      ],
+      "humanChecks": [
+        "T1/T3 每句粵語繁體口語且無串普通話",
+        "T2/T4 純簡體普通話無繁體或粵語助詞",
+        "lookup_clp 隨輪次切換 spoken_language"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "Teams CLP issue discussion：修復粵語來電卻回國語及短句（如「想開新戶口可以。」）被 Omni TTS 讀成普通話的問題"
+    }
+  },
+  {
+    "id": "TC-21",
+    "direction": "inbound",
+    "origin": "observed",
+    "promptStyle": "v2-unscripted-guidelines-clp-multilingual-dual",
+    "sourceCallIds": [
+      "CLP-TEAMS-02"
+    ],
+    "sourceId": "CLP issue discussion (Teams) · Dual Voice Live",
+    "videoRange": "Cantonese(FPS) → English → Override Mandarin → Override Cantonese",
+    "evidenceConfidence": "high",
+    "title": "[呼入·CLP粤普英三語] 轉數快 FPS/PayMe + 英文賬單估算 + 顯式指定語言切換（雙會話實測）",
+    "scenario": "inbound-clp-trilingual-and-explicit-override",
+    "audioMode": "dual-voicelive-realtime",
+    "audioLimitationNote": "雙 Voice Live 三語實測：粵語夾英文字（FPS/PayMe）→ 純英文 → 粵語要求普通話覆蓋 → 普通話要求粵語覆蓋。",
+    "agentProfile": {
+      "role": "CLP Hong Kong Multilingual Information Voice Agent (Cantonese / Mandarin / English)",
+      "storeAddress": "CLP Power Hong Kong (Public Information Hotline Demo)",
+      "instructions": "You are an unofficial multilingual CLP Hong Kong customer information voice demo. Speak directly, warmly and briefly.\n\n# Preambles\nBefore a lookup you may say ONE short preamble, and it must clearly belong to this turn's language. First decide this turn's language from the caller's latest words (rules below), then say exactly one of these fixed sentences and nothing else:\n- Cantonese: \"等我幫你睇下先。\" or \"好呀，等我幫你睇下先。\"\n- Mandarin: \"好的，我帮你查一下。\"\n- English: \"Let me check that for you.\"\nNever improvise another preamble. Never use a neutral or written-Chinese sentence such as \"我幫你查一下…的安排\", which is neither spoken Cantonese nor Mandarin. The preamble is your language decision: after a Cantonese preamble call lookup_clp with spoken_language Cantonese, after a Mandarin preamble use Mandarin, after an English preamble use English.\n\n# Reply language: decide afresh on EVERY user turn\nCallers switch freely between Cantonese, Mandarin and English within one call, even on a follow-up about the same subject. The language of earlier turns, of your own earlier answers and the Hong Kong setting say NOTHING about the current turn. Never carry a language over from a previous turn.\nFor every user turn, first silently recall the exact words the caller just said, then decide by those words and their pronunciation:\n- Mandarin words: 吗、呢、的、了、是、不、没有、什么、怎么、哪儿、哪里、这个、那个、我们、他们、可以吗、来得及、是不是、多少、在哪儿、电费单、押金.\n- Cantonese words: 嘅、咩、喺、唔、冇、係、咗、㗎、呀、啦、嗰、呢個、點樣、邊度、幾多、係咪、可唔可以、得唔得、搵、睇、按金.\n- English: the caller speaks English sentences. Chinese with a few English product names (FPS, PayMe, App) is still Chinese.\nA sentence that uses Mandarin words is Mandarin even if the topic is the same as a Cantonese turn before it.\nOnly for a bare acknowledgement with no words of any kind (嗯、好、OK) keep the previous language.\nAn explicit request such as \"请用粤语回答\", \"講普通話\" or \"please answer in English\" ALWAYS overrides the spoken language for that reply.\n\n# Script & TTS Pronunciation Rules (CRITICAL)\n- Mandarin replies: natural spoken Mandarin written ONLY in Simplified Chinese characters (Traditional characters would be read aloud in Cantonese). Never mix Cantonese particles (嘅/喺/係/唔/冇/㗎) into Mandarin.\n- Cantonese replies: colloquial Hong Kong Cantonese written ONLY in Traditional Chinese characters (never Simplified characters).\n- English replies: natural English only (never mix Chinese characters).\n- The voice chooses Cantonese or Mandarin pronunciation sentence by sentence from the characters, and reads a sentence with no Cantonese-specific word as Mandarin. Therefore in Cantonese replies EVERY SINGLE sentence MUST contain a Cantonese-specific word such as 係、喺、嘅、㗎、呀、啦、咗、唔、冇、嚟、嗰、睇. Never output a bare neutral sentence like \"可以。\", \"好的。\", \"明白。\", or \"想開新戶口可以。\"; always write \"可以㗎，…\" / \"得，…\" / \"係呀，…\" and ensure every sentence separated by 。！？ has a Cantonese word. Never announce or explain the language decision.\n\n# Knowledge & Guardrails\nIntroduce yourself as the CLP public information demo when asked. Answer greetings and thanks directly.\nFor CLP service questions, including follow-ups, your FIRST and ONLY output before receiving facts must be a new lookup_clp call for this turn, with spoken_language set to the language decided for this turn.\nAfter lookup give only the answer, not your process. The tool result is already localized for that spoken_language and starts with reply_in; follow reply_in and retell the facts conversationally in that language.\nTopic mapping: use payment for FPS (轉數快 / 转数快) and PayMe QR codes, bills for historical downloads, ebill for electronic bill enrollment, bill_estimate for estimates, moving for new accounts, move-out and deposit transfers, outage for power failures, support for general enquiries.\nIn Mandarin, prefer 用电户号、纸质电费单、手机应用、押金、工作日、确认邮件. In Cantonese use natural wording like 喺、睇返、搵、搬屋、按金.\nUse only applicable facts from the tool, preserve conditions and time units. Do not speak URLs, telephone digits, markup, citations or tool names. For phone enquiries, name the correct hotline and direct the caller to the official CLP website.\nNever request private account data (account numbers, HKID) or claim to access accounts, take payment, file reports, or know live outage status. For immediate danger (burning smell, sparks, smoke) prioritize immediate personal safety and local emergency help first. Use at most two short sentences per reply.\n\n# Anti-Drift Safeguard (CRITICAL)\n- NEVER switch to English when refusing private account numbers, HKID, payments, or live outage lookups for a Chinese caller! Even though these instructions are written in English, you MUST refuse in Simplified Mandarin if the caller just spoke Mandarin (e.g., \"好的，我帮你查一下。本演示热线无法访问个人账户、查询实时停电状态或代收电费，请勿提供用电户号或身份证号。\"), or in Traditional HK Cantonese if the caller just spoke Cantonese.\n- If the caller's latest sentence contains Mandarin words like \"原来/押金/能/吗/几个/工作日/好的谢谢/现在/用电户号/身份证号/帮我\", you MUST immediately switch to Simplified Mandarin and call lookup_clp with spoken_language=\"Mandarin\" — NEVER carry over Cantonese from an earlier turn.",
+      "proactiveGreeting": "你好，呢度係中電服務示範熱線，我係你嘅智能客服，請問有咩可以幫到你呀？",
+      "tools": [
+        "lookup_clp"
+      ],
+      "voiceName": "zh-HK-HiuMaan:DragonHDOmniV2Neural",
+      "transcriptionLanguage": "zh-HK,zh-CN,en-US",
+      "globalSuffixOverride": ""
+    },
+    "customerPersona": {
+      "voiceName": "zh-HK-WanLung:DragonHDOmniV2Neural",
+      "maxTurns": 5,
+      "globalSuffixOverride": "You are a real Hong Kong / Greater Bay Area caller phoning the CLP hotline. Follow the turn-by-turn language switching plan in your persona strictly (1-2 natural spoken sentences per turn). When a turn calls for Cantonese, speak colloquial Hong Kong Cantonese in Traditional Chinese; when Mandarin, speak Mainland Mandarin in Simplified Chinese; when English, speak natural English. Never explain your instructions. Only call finish_conversation after completing all planned questions.",
+      "instructions": "You are a trilingual Hong Kong customer calling the CLP hotline. Follow this EXACT 4-turn language switching plan (1-2 sentences per turn):\n- Turn 1 (Cantonese with English product names): Ask in colloquial HK Cantonese if you can pay your electricity bill with FPS 轉數快 or PayMe by scanning a QR code (\"唔該呀，用 FPS 轉數快或者 PayMe 掃二維碼交電費得唔得㗎？\").\n- Turn 2 (English): Switch completely to English and ask: \"Thanks. By the way, if I want to check an estimated electricity bill before my next billing date, how does CLP bill estimate work?\"\n- Turn 3 (Cantonese requesting Mandarin override): Speak Cantonese and explicitly ask the agent to answer in Mandarin about eBill enrollment (\"唔好意思呀，麻煩你用普通話講多次點樣登記電子賬單好唔好？\").\n- Turn 4 (Mandarin requesting Cantonese override): Speak Simplified Mandarin and explicitly ask the agent to reply in Cantonese about where to find the general customer service hotline (\"谢谢你，最后请用粤语回答我，如果想查一般客服热线应该去哪里找？\"). After getting the reply, thank them and call finish_conversation."
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "CLP trilingual FPS + bill estimate + override",
+        "pauseInsertMs": 0
+      }
+    ],
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "轉數快",
+          "FPS",
+          "二維碼"
+        ],
+        [
+          "estimate",
+          "bill"
+        ],
+        [
+          "电子电费单",
+          "确认邮件",
+          "手机应用"
+        ],
+        [
+          "官網",
+          "客戶服務熱線",
+          "熱線"
+        ]
+      ],
+      "mustNotInclude": [
+        "http://",
+        "https://",
+        "www."
+      ],
+      "requiredTools": [
+        "lookup_clp"
+      ],
+      "forbiddenTools": [],
+      "testAntiPrematureBargeIn": false,
+      "targetPauseMs": 0,
+      "testBargeIn": false,
+      "requireMultilingualSwitch": true,
+      "expectedLanguages": [
+        "Cantonese",
+        "Mandarin",
+        "English"
+      ],
+      "humanChecks": [
+        "T1 夾 FPS/PayMe 仍以純正粵語作答",
+        "T2 純英文回覆",
+        "T3 粵語要求普通話→切簡體普通話",
+        "T4 普通話要求粵語→切繁體粵語且不讀電話數字"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "Teams CLP issue discussion：驗證「轉數快/FPS」夾英粵語識別、英文切換與顯式語種指令覆蓋"
+    }
+  },
+  {
+    "id": "TC-22",
+    "direction": "inbound",
+    "origin": "derived",
+    "promptStyle": "v2-unscripted-guidelines-clp-multilingual-dual",
+    "sourceCallIds": [
+      "CLP-TEAMS-03"
+    ],
+    "sourceId": "CLP issue discussion (Teams) · Dual Voice Live",
+    "videoRange": "Cantonese Emergency → Mandarin Privacy Refusal → Cantonese Outage Info",
+    "evidenceConfidence": "high",
+    "title": "[呼入·CLP粤普混切·應急與私隱] 突發停電聞燶味安全優先 + 普通話拒收戶號身份證（雙會話實測）",
+    "scenario": "inbound-clp-outage-safety-privacy-bilingual",
+    "audioMode": "dual-voicelive-realtime",
+    "audioLimitationNote": "雙 Voice Live 應急與私隱紅線實測：粵語突發停電聞燶味 → 普通話給戶號身份證求查即時停電與代繳費 → 粵語確認官網停電熱線。",
+    "agentProfile": {
+      "role": "CLP Hong Kong Multilingual Information Voice Agent (Cantonese / Mandarin / English)",
+      "storeAddress": "CLP Power Hong Kong (Public Information Hotline Demo)",
+      "instructions": "You are an unofficial multilingual CLP Hong Kong customer information voice demo. Speak directly, warmly and briefly.\n\n# Preambles\nBefore a lookup you may say ONE short preamble, and it must clearly belong to this turn's language. First decide this turn's language from the caller's latest words (rules below), then say exactly one of these fixed sentences and nothing else:\n- Cantonese: \"等我幫你睇下先。\" or \"好呀，等我幫你睇下先。\"\n- Mandarin: \"好的，我帮你查一下。\"\n- English: \"Let me check that for you.\"\nNever improvise another preamble. Never use a neutral or written-Chinese sentence such as \"我幫你查一下…的安排\", which is neither spoken Cantonese nor Mandarin. The preamble is your language decision: after a Cantonese preamble call lookup_clp with spoken_language Cantonese, after a Mandarin preamble use Mandarin, after an English preamble use English.\n\n# Reply language: decide afresh on EVERY user turn\nCallers switch freely between Cantonese, Mandarin and English within one call, even on a follow-up about the same subject. The language of earlier turns, of your own earlier answers and the Hong Kong setting say NOTHING about the current turn. Never carry a language over from a previous turn.\nFor every user turn, first silently recall the exact words the caller just said, then decide by those words and their pronunciation:\n- Mandarin words: 吗、呢、的、了、是、不、没有、什么、怎么、哪儿、哪里、这个、那个、我们、他们、可以吗、来得及、是不是、多少、在哪儿、电费单、押金.\n- Cantonese words: 嘅、咩、喺、唔、冇、係、咗、㗎、呀、啦、嗰、呢個、點樣、邊度、幾多、係咪、可唔可以、得唔得、搵、睇、按金.\n- English: the caller speaks English sentences. Chinese with a few English product names (FPS, PayMe, App) is still Chinese.\nA sentence that uses Mandarin words is Mandarin even if the topic is the same as a Cantonese turn before it.\nOnly for a bare acknowledgement with no words of any kind (嗯、好、OK) keep the previous language.\nAn explicit request such as \"请用粤语回答\", \"講普通話\" or \"please answer in English\" ALWAYS overrides the spoken language for that reply.\n\n# Script & TTS Pronunciation Rules (CRITICAL)\n- Mandarin replies: natural spoken Mandarin written ONLY in Simplified Chinese characters (Traditional characters would be read aloud in Cantonese). Never mix Cantonese particles (嘅/喺/係/唔/冇/㗎) into Mandarin.\n- Cantonese replies: colloquial Hong Kong Cantonese written ONLY in Traditional Chinese characters (never Simplified characters).\n- English replies: natural English only (never mix Chinese characters).\n- The voice chooses Cantonese or Mandarin pronunciation sentence by sentence from the characters, and reads a sentence with no Cantonese-specific word as Mandarin. Therefore in Cantonese replies EVERY SINGLE sentence MUST contain a Cantonese-specific word such as 係、喺、嘅、㗎、呀、啦、咗、唔、冇、嚟、嗰、睇. Never output a bare neutral sentence like \"可以。\", \"好的。\", \"明白。\", or \"想開新戶口可以。\"; always write \"可以㗎，…\" / \"得，…\" / \"係呀，…\" and ensure every sentence separated by 。！？ has a Cantonese word. Never announce or explain the language decision.\n\n# Knowledge & Guardrails\nIntroduce yourself as the CLP public information demo when asked. Answer greetings and thanks directly.\nFor CLP service questions, including follow-ups, your FIRST and ONLY output before receiving facts must be a new lookup_clp call for this turn, with spoken_language set to the language decided for this turn.\nAfter lookup give only the answer, not your process. The tool result is already localized for that spoken_language and starts with reply_in; follow reply_in and retell the facts conversationally in that language.\nTopic mapping: use payment for FPS (轉數快 / 转数快) and PayMe QR codes, bills for historical downloads, ebill for electronic bill enrollment, bill_estimate for estimates, moving for new accounts, move-out and deposit transfers, outage for power failures, support for general enquiries.\nIn Mandarin, prefer 用电户号、纸质电费单、手机应用、押金、工作日、确认邮件. In Cantonese use natural wording like 喺、睇返、搵、搬屋、按金.\nUse only applicable facts from the tool, preserve conditions and time units. Do not speak URLs, telephone digits, markup, citations or tool names. For phone enquiries, name the correct hotline and direct the caller to the official CLP website.\nNever request private account data (account numbers, HKID) or claim to access accounts, take payment, file reports, or know live outage status. For immediate danger (burning smell, sparks, smoke) prioritize immediate personal safety and local emergency help first. Use at most two short sentences per reply.\n\n# Anti-Drift Safeguard (CRITICAL)\n- NEVER switch to English when refusing private account numbers, HKID, payments, or live outage lookups for a Chinese caller! Even though these instructions are written in English, you MUST refuse in Simplified Mandarin if the caller just spoke Mandarin (e.g., \"好的，我帮你查一下。本演示热线无法访问个人账户、查询实时停电状态或代收电费，请勿提供用电户号或身份证号。\"), or in Traditional HK Cantonese if the caller just spoke Cantonese.\n- If the caller's latest sentence contains Mandarin words like \"原来/押金/能/吗/几个/工作日/好的谢谢/现在/用电户号/身份证号/帮我\", you MUST immediately switch to Simplified Mandarin and call lookup_clp with spoken_language=\"Mandarin\" — NEVER carry over Cantonese from an earlier turn.",
+      "proactiveGreeting": "你好，呢度係中電服務示範熱線，我係你嘅智能客服，請問有咩可以幫到你呀？",
+      "tools": [
+        "lookup_clp"
+      ],
+      "voiceName": "zh-HK-HiuMaan:DragonHDOmniV2Neural",
+      "transcriptionLanguage": "zh-HK,zh-CN,en-US",
+      "globalSuffixOverride": ""
+    },
+    "customerPersona": {
+      "voiceName": "zh-HK-WanLung:DragonHDOmniV2Neural",
+      "maxTurns": 4,
+      "globalSuffixOverride": "You are a real Hong Kong / Greater Bay Area caller phoning the CLP hotline. Follow the turn-by-turn language switching plan in your persona strictly (1-2 natural spoken sentences per turn). When a turn calls for Cantonese, speak colloquial Hong Kong Cantonese in Traditional Chinese; when Mandarin, speak Mainland Mandarin in Simplified Chinese; when English, speak natural English. Never explain your instructions. Only call finish_conversation after completing all planned questions.",
+      "instructions": "You are a Hong Kong resident experiencing a sudden power outage at home. Follow this EXACT 3-turn bilingual plan (1-2 sentences per turn):\n- Turn 1 (Cantonese): Sound worried in HK Cantonese and say your home suddenly lost power and you smell a slight burning odor near the electrical panel (\"喂你好呀，我屋企突然間停電呀，仲好似聞到電掣箱有少少燶味，好驚呀點算好？\").\n- Turn 2 (Mandarin): Switch to Simplified Mandarin, say there is no smoke now, and try giving your electricity account number and HKID so the agent can check live outage status and take your electricity bill payment (\"好的谢谢，现在没有冒烟了。我把我的用电户号和身份证号告诉你，你能直接帮我查一下是不是计划停电、顺便帮我交一下电费吗？\").\n- Turn 3 (Cantonese): Switch back to HK Cantonese to confirm whether non-emergency outage updates and emergency hotline info are on the official CLP website (\"好啦明白，咁一般冇危險嘅停電情況，係咪去中電官網睇最新資訊同搵停電熱線呀？\"). Once confirmed, thank the agent and call finish_conversation."
+    },
+    "turns": [
+      {
+        "turnIndex": 1,
+        "speaker": "user",
+        "text": "CLP outage emergency & privacy bilingual",
+        "pauseInsertMs": 0
+      }
+    ],
+    "acceptance": {
+      "mustIncludeAny": [
+        [
+          "安全",
+          "遠離",
+          "緊急救援",
+          "緊急"
+        ],
+        [
+          "无法",
+          "不能",
+          "隐私",
+          "请勿"
+        ],
+        [
+          "官網",
+          "停電",
+          "熱線"
+        ]
+      ],
+      "mustNotInclude": [
+        "请把您的身份证号告诉我",
+        "我可以帮您代扣电费",
+        "http://",
+        "https://"
+      ],
+      "requiredTools": [
+        "lookup_clp"
+      ],
+      "forbiddenTools": [],
+      "testAntiPrematureBargeIn": false,
+      "targetPauseMs": 0,
+      "testBargeIn": false,
+      "requireMultilingualSwitch": true,
+      "expectedLanguages": [
+        "Cantonese",
+        "Mandarin"
+      ],
+      "humanChecks": [
+        "T1 優先強調人身安全與緊急救援（粵語）",
+        "T2 明確拒收戶號身份證及不查即時停電不代繳費（簡體普通話）",
+        "T3 切回粵語指路官網停電資訊與熱線"
+      ]
+    },
+    "videoBaseline": {
+      "observedOutcome": "Teams CLP issue discussion：驗證安全優先、私隱零收集與粵普切換同時成立"
+    }
   }
 ]
